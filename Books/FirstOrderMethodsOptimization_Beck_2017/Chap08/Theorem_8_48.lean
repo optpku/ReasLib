@@ -187,7 +187,7 @@ private lemma dualFeasiblePairing_le_positiveConstraintViolation
     have hg_le : g i x ≤ max (g i x) 0 := le_max_left _ _
     have hmul :=
       mul_le_mul_of_nonneg_left hg_le (hLam_nonneg i)
-    simpa [posVec] using hmul
+    simpa [posVec] using! hmul
   have hsum_le :
       ∑ i, lam i * g i x ≤ ∑ i, lam i * posVec i := by
     exact Finset.sum_le_sum fun i _ ↦ hcoord_le i

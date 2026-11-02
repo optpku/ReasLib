@@ -471,7 +471,7 @@ lemma example_3_3_12_continuous_on_nonzero {a b : ℝ}
     have hx0 : x ≠ 0 := hx_ne x hx
     have hcont :=
         (Real.continuous_sin.continuousAt).comp (continuousAt_inv₀ hx0)
-    simpa [example_3_3_12_function_of_ne hx0] using hcont.continuousWithinAt
+    simpa [example_3_3_12_function_of_ne hx0] using! hcont.continuousWithinAt
   have hEq :
       Set.EqOn (fun x : ℝ => Real.sin (1 / x)) example_3_3_12_function
         (Set.Icc a b) := by

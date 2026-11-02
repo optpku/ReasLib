@@ -47,7 +47,7 @@ local instance zero_isProperExtendedRealFunction :
 omit [InnerProductSpace ℝ E] [ProperSpace E] in
 local instance zero_factLowerSemicontinuous : Fact (LowerSemicontinuous (0 : E → EReal)) := by
   refine ⟨?_⟩
-  simpa using (lowerSemicontinuous_const : LowerSemicontinuous (fun _ : E ↦ (0 : EReal)))
+  simpa using! (lowerSemicontinuous_const : LowerSemicontinuous (fun _ : E ↦ (0 : EReal)))
 
 omit [ProperSpace E] in
 local instance zero_factIsConvexFunction : Fact (is_convex_function (0 : E → EReal)) := by

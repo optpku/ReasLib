@@ -452,7 +452,7 @@ lemma primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero
   rw [mem_strongDualSubdifferential, mem_subdifferential] at hSub
   intro perturb
   -- Rewrite the owner subgradient inequality at the origin into the source-facing support bound.
-  simpa only [hzero, ge_iff_le, sub_zero] using hSub.2 perturb
+  simpa only [hzero, ge_iff_le, sub_zero] using! hSub.2 perturb
 
 /-- Helper for Theorem 3.24: a subgradient of `valueFunction` at the origin forces the inequality
 multiplier `y` to be coordinatewise nonnegative. -/

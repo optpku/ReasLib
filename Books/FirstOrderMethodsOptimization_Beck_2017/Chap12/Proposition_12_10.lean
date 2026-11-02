@@ -69,7 +69,7 @@ def pair_difference_prox_point (lam y z : ℝ) : E2 :=
 
 private lemma pair_difference_posPart_scale (lam t : ℝ) (hlam : 0 ≤ lam) :
     (lam * t)⁺ = lam * t⁺ := by
-  simpa [mul_comm] using (max_mul_of_nonneg t 0 hlam).symm
+  simpa [mul_comm] using! (max_mul_of_nonneg t 0 hlam).symm
 
 private lemma pair_difference_sign_scale (lam y z : ℝ) (hlam : 0 < lam) :
     Real.sign (lam * y - lam * z) = Real.sign (y - z) := by

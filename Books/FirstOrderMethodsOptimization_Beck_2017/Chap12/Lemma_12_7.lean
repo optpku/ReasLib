@@ -367,7 +367,7 @@ lemma shifted_objective_gap_ge_half_sigma_sqdist_of_mem_primal_argmax
   exact
     (EReal.le_sub_iff_add_le
       (.inl (hne_bot_shift xBar))
-      (.inr (ne_of_lt hxShift))).2 (by simpa [add_comm] using hquad)
+      (.inr (ne_of_lt hxShift))).2 (by simpa [add_comm] using! hquad)
 
 /-- Helper for Lemma 12.7: the value attained by any primal minimizer is the dual problem value
 `qOpt`, by primal attainment plus strong duality. -/
@@ -382,7 +382,7 @@ lemma primal_minimizer_value_eq_dual_problem_value
       IsGLB
         (Set.range (composite_model_objective f (g ∘ A)))
         (composite_model_objective f (g ∘ A) xStar) := by
-    simpa using hxStar.isGLB (by simp : xStar ∈ (Set.univ : Set E))
+    simpa using! hxStar.isGLB (by simp : xStar ∈ (Set.univ : Set E))
   have hpOpt :
       dual_based_proximal_gradient_primal_optimal_value f g A =
         composite_model_objective f (g ∘ A) xStar := by

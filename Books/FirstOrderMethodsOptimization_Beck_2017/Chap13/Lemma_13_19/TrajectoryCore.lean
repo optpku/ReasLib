@@ -237,7 +237,7 @@ theorem polytope_quadratic_optimal_value_eq_of_mem_constrained_problem_solutions
   have hglb :
       IsGLB (Set.range (polytope_quadratic_problem Q b a))
         (polytope_quadratic_problem Q b a y) := by
-    simpa using hy_min.isGLB (by simp : y ∈ (Set.univ : Set E))
+    simpa using! hy_min.isGLB (by simp : y ∈ (Set.univ : Set E))
   rw [polytope_quadratic_optimal_value_eq_sInf]
   calc
     sInf (Set.range (polytope_quadratic_problem Q b a)) =

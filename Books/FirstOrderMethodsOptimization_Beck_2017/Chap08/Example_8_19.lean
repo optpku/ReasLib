@@ -38,7 +38,7 @@ theorem example_8_19_objective_eq_l1_matrix_norm (x : E) :
       ‖toLp 1 (fun i : Fin 2 ↦ (example_8_19_matrix.toEuclideanLin x) i)‖ := by
   -- Rewrite the Euclidean `ℓ¹` norm of `A x` into the sum of its two coordinate absolute values.
   simpa [EuclideanSpace.l1Norm, example_8_19_objective, example_8_19_matrix,
-    Matrix.toLpLin_apply, Fin.sum_univ_two] using
+    Matrix.toLpLin_apply, Fin.sum_univ_two] using!
     (EuclideanSpace.l1Norm_eq_sum_abs (example_8_19_matrix.toEuclideanLin x)).symm
 
 -- Proof sketch: evaluate the objective at the origin and simplify the two absolute values.
@@ -130,7 +130,7 @@ instance example_8_19_isConstrainedConvexProblem :
     have hconv :
         ConvexOn ℝ Set.univ (fun x : E ↦ ‖l1Linear x‖) := by
       -- The norm of a linear image is convex on the whole space.
-      simpa [l1Linear, LinearMap.comp_apply] using convexOn_univ_norm.comp_linearMap l1Linear
+      simpa [l1Linear, LinearMap.comp_apply] using! convexOn_univ_norm.comp_linearMap l1Linear
     -- Rewrite the norm expression to the source-facing objective.
     simpa [hl1Linear_eq] using hconv
   have hminEReal : IsMinOn fE Set.univ (0 : E) := by
@@ -278,13 +278,13 @@ theorem example_8_19_subgradient_norm_le
       z ∈ euclideanSubdifferentialAt example_8_19_objective x := by
     -- Transport the strong-dual witness back to the Euclidean-side subdifferential.
     rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt]
-    simpa using hg
+    simpa using! hg
   have hz_affine :
       z ∈ euclideanSubdifferentialAt
         (fun y : E ↦ ∑ i : Fin 2, |(example_8_19_matrix.toEuclideanLin y + 0) i|) x := by
     -- Rewrite the objective into the affine `ℓ¹` normal form with zero offset.
     simpa [example_8_19_objective, example_8_19_matrix, Matrix.toLpLin_apply,
-      Fin.sum_univ_two] using hz
+      Fin.sum_univ_two] using! hz
   rcases
       (mem_euclidean_subdifferentialAt_affine_l1_iff example_8_19_matrix (0 : E) x z).mp
         hz_affine with
@@ -363,7 +363,7 @@ theorem example_8_19_subgradient_direction_mem (x : E) :
       euclideanSubdifferentialAt example_8_19_objective x := by
   -- Proposition 3.19 provides the sign-vector subgradient for the affine `ℓ¹` representation.
   simpa [example_8_19_subgradient_direction, example_8_19_objective, example_8_19_matrix,
-    Matrix.toLpLin_apply, Fin.sum_univ_two] using
+    Matrix.toLpLin_apply, Fin.sum_univ_two] using!
     transpose_sgn_mem_subdifferentialAt_affine_l1 example_8_19_matrix (0 : E) x
 
 -- Proof sketch: the two sign coordinates in `sgn (A x)` each take only the values `±1`, so the

@@ -838,7 +838,7 @@ private lemma objective_gap_tendsto_zero_of_antitone_bddBelow
         Filter.Tendsto (fun k : ℕ ↦ k + 1) Filter.atTop Filter.atTop :=
       (show StrictMono (fun k : ℕ ↦ k + 1) from
         fun a b hab ↦ Nat.add_lt_add_right hab 1).tendsto_atTop
-    simpa [ℓ] using hobj.comp hshift
+    simpa [ℓ] using! hobj.comp hshift
   -- Subtracting the shifted copy leaves a sequence converging to `ℓ - ℓ = 0`.
   simpa [ℓ] using hobj.sub hobj_shift
 
@@ -1112,7 +1112,7 @@ private lemma tendsto_zero_of_scaled_sq_norm_tendsto_zero
   have hsqrt_tendsto_zero :
       Filter.Tendsto (fun k ↦ Real.sqrt (‖u k‖ ^ (2 : ℕ))) Filter.atTop (nhds 0) := by
     let hsqrt_cont : ContinuousAt Real.sqrt 0 := Real.continuous_sqrt.continuousAt
-    simpa only [Function.comp, Real.sqrt_zero] using hsqrt_cont.tendsto.comp hsq_tendsto_zero
+    simpa only [Function.comp, Real.sqrt_zero] using! hsqrt_cont.tendsto.comp hsq_tendsto_zero
   have hnorm_eq_sqrt :
       ∀ k, ‖u k‖ = Real.sqrt (‖u k‖ ^ (2 : ℕ)) := by
     intro k
@@ -1662,7 +1662,7 @@ lemma proximal_gradient_step_norm_eq_gradient_mapping_norm_div_stepsize
           (1 / (L k : ℝ)) •
             G[L k] (proximal_gradient_trajectory_iterate htraj k) := by
     -- The Chapter 10 operator identity expresses the update as a scaled residual correction.
-    simpa using
+    simpa using!
       prox_grad_operator_eq_sub_gradient_mapping
         (f := f)
         (g := g)
@@ -1833,7 +1833,7 @@ lemma subseq_succ_tendsto_of_step_tendsto_zero
     Filter.Tendsto (fun n ↦ x (ψ n + 1)) Filter.atTop (nhds xBar) := by
   have hstep_subseq :
       Filter.Tendsto (fun n ↦ x (ψ n + 1) - x (ψ n)) Filter.atTop (nhds 0) := by
-    simpa using hstep.comp hψmono.tendsto_atTop
+    simpa using! hstep.comp hψmono.tendsto_atTop
   have hsum :
       Filter.Tendsto
         (fun n ↦ x (ψ n) + (x (ψ n + 1) - x (ψ n)))
@@ -1931,7 +1931,7 @@ lemma proximal_gradient_shifted_subseq_regularizer_eventually_le_const
     let w : E := yRef - x (ψ n + 1)
     have hinner :
         inner ℝ u w ≤ (g yRef).toReal - (g (x (ψ n + 1))).toReal := by
-      simpa [gradFun, xk, u, w, hsucc] using hsupport
+      simpa [gradFun, xk, u, w, hsucc] using! hsupport
     -- Bound the support-inequality inner product by the product of the residual-plus-gradient norm
     -- and the distance to the fixed anchor `yRef`.
     have hneg_inner :
@@ -2213,7 +2213,7 @@ lemma cluster_point_gradient_mapping_eq_zero_of_lipschitz
           ‖G[d] ⟨xBar, hxBar_int⟩ -
               G[d] (proximal_gradient_trajectory_iterate htraj (ψ n))‖ ≤
             (((2 : ℝ) * (d : ℝ)) + (Lf : ℝ)) * ‖x (ψ n) - xBar‖ := by
-        simpa [Subtype.dist_eq, dist_eq_norm, norm_sub_rev] using
+        simpa [Subtype.dist_eq, dist_eq_norm, norm_sub_rev] using!
           hLip.dist_le_mul
             ⟨xBar, hxBar_int⟩
             (proximal_gradient_trajectory_iterate htraj (ψ n))

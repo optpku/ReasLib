@@ -83,7 +83,7 @@ lemma antitone_descendingRearrangement (x : Fin n → ℝ) :
 lemma descendingRearrangement_idem (x : Fin n → ℝ) :
     (x↓)↓ = x↓ := by
   -- After one sorting pass, a second pass leaves the tuple unchanged.
-  simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using
+  simpa [descendingRearrangement, Function.comp_def, Equiv.Perm.coe_mul] using!
     (descendingRearrangement_comp_perm x (Tuple.sort x * Fin.revPerm))
 
 /-- Helper for Theorem 7.2: an antitone vector is already equal to its decreasing rearrangement. -/
@@ -112,7 +112,7 @@ lemma dotProduct_le_dotProduct_descendingRearrangement
   have hmono : Monovary y x↓ := hy.monovary (antitone_descendingRearrangement x)
   have hσ := Monovary.sum_mul_comp_perm_le_sum_mul (σ := σ) hmono
   rw [dotProduct, dotProduct]
-  convert hσ using 1
+  convert! hσ using 1
   · apply Finset.sum_congr rfl
     intro i hi
     rw [hx i, mul_comm]
@@ -167,10 +167,8 @@ lemma diagonal_eigenvalues_zero_indexed_of_antitone
   have hcast_anti :
       Antitone (fun j : Fin (Fintype.card (Fin n)) ↦ x (Fin.cast (by simp) j)) := by
     -- Transport the monotonicity across the canonical `Fin.cast`.
-    simpa using hx.comp_monotone
-      (show Monotone (fun j : Fin (Fintype.card (Fin n)) ↦ Fin.cast (by simp) j) by
-        intro a b hab
-        simpa using hab)
+    intro a b hab
+    exact hx (by simpa using hab)
   have hroots :
       A.charpoly.roots =
         Multiset.map
@@ -264,8 +262,9 @@ lemma exists_orthogonal_diagonalization_with_eigenvalues (Y : 𝕊) :
   let hY : (Y : Mₙ).IsHermitian := Y.property.isHermitian
   refine ⟨hY.eigenvectorUnitary, ?_⟩
   -- Rewrite the Hermitian spectral theorem over `ℝ` into the orthogonal form.
-  simpa [hY, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-    Function.comp_apply, mul_assoc] using hY.spectral_theorem
+  simpa [hY, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
+    Matrix.conjTranspose_eq_transpose_of_trivial,
+    Function.comp_apply, mul_assoc] using! hY.spectral_theorem
 
 /-- Helper for Theorem 7.2: mathlib's `eigenvalues` coordinate system differs from
 `symmetric_eigenvalue_function` only by a fixed permutation of `Fin n`. -/
@@ -313,12 +312,14 @@ lemma fan_inequality_trace_le_dotProduct_symmetric_eigenvalue_function
     rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
   have hdiagX : (X : Mₙ) = (U : Mₙ) * Matrix.diagonal hX.eigenvalues * (U : Mₙ)ᵀ := by
     -- Use the Hermitian spectral theorem in real coordinates.
-    simpa [hX, U, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using hX.spectral_theorem
+    simpa [hX, U, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
+      Matrix.conjTranspose_eq_transpose_of_trivial,
+      Function.comp_apply, mul_assoc] using! hX.spectral_theorem
   have hdiagY : (Y : Mₙ) = (W : Mₙ) * Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ := by
     -- The same diagonalization applies to `Y`.
-    simpa [hY, W, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using hY.spectral_theorem
+    simpa [hY, W, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
+      Matrix.conjTranspose_eq_transpose_of_trivial,
+      Function.comp_apply, mul_assoc] using! hY.spectral_theorem
   have htrace : Matrix.trace ((X : Mₙ) * (Y : Mₙ)) =
       Matrix.trace (Matrix.diagonal hX.eigenvalues * (Q : Mₙ) *
         Matrix.diagonal hY.eigenvalues * ((Q : Mₙ)ᵀ)) := by

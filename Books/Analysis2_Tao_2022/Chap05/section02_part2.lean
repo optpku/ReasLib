@@ -375,7 +375,7 @@ lemma continuous_periodic_expMode
   · have hPhase :
       Continuous (fun x : ℝ => ((n : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ)) :=
       continuous_const.mul Complex.continuous_ofReal
-    simpa using Complex.continuous_exp.comp hPhase
+    simpa using! Complex.continuous_exp.comp hPhase
   · intro x
     have hArg :
         ((n : ℂ) * (2 * Real.pi * Complex.I)) * (((x + 1 : ℝ) : ℂ))

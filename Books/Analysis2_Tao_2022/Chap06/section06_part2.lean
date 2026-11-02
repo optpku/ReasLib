@@ -136,7 +136,7 @@ theorem contraction_perturbation_injective_and_ball_half_subset_range
       calc
         dist (T x) (T z) = ‖g (toBall x) - g (toBall z)‖ := hdist_eq
         _ ≤ (1 / 2 : ℝ) * dist x z := by
-          simpa [toBall, dist_eq_norm] using hcontract (toBall x) (toBall z)
+          simpa [toBall, dist_eq_norm] using! hcontract (toBall x) (toBall z)
     have hT_strict :
         ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧
           ∀ x z : Metric.closedBall (0 : E) ρ, dist (T x) (T z) ≤ c * dist x z := by

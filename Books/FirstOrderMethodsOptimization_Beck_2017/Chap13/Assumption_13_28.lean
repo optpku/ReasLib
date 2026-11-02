@@ -318,7 +318,7 @@ private theorem block_update_hasFDerivAt
           (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm z)
         (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm.toContinuousLinearMap
         (Pi.single i (0 : Ei i)) := by
-    simpa using
+    simpa using!
       (((PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm.toContinuousLinearMap).hasFDerivAt :
         HasFDerivAt
           (fun z : (j : ι) → Ei j ↦
@@ -523,10 +523,10 @@ end IsGeneralizedBlockConditionalGradientProblem
 
 /-- A generalized block conditional-gradient problem canonically makes the smooth term `f` a
 proper extended-real-valued function. -/
-instance instIsProperExtendedRealFunctionSmoothTerm
+theorem instIsProperExtendedRealFunctionSmoothTerm
     {f : X → EReal} {g : (i : ι) → Ei i → EReal}
     {Li : (i : ι) → PosReal}
-    (h : IsGeneralizedBlockConditionalGradientProblem f g Li) :
+    [h : IsGeneralizedBlockConditionalGradientProblem f g Li] :
     IsProperExtendedRealFunction f where
   ne_bot := h.f_ne_bot
   effective_domain_nonempty := by
@@ -541,10 +541,10 @@ instance instIsProperExtendedRealFunctionSmoothTerm
 
 /-- Each block penalty is proper by the source-facing owner field
 `block_g_proper`. -/
-instance instIsProperExtendedRealFunctionBlockPenalty
+theorem instIsProperExtendedRealFunctionBlockPenalty
     {f : X → EReal} {g : (i : ι) → Ei i → EReal}
     {Li : (i : ι) → PosReal}
-    (h : IsGeneralizedBlockConditionalGradientProblem f g Li) (i : ι) :
+    [h : IsGeneralizedBlockConditionalGradientProblem f g Li] (i : ι) :
     IsProperExtendedRealFunction (g i) :=
   h.block_g_proper i
 

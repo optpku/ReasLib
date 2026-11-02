@@ -35,7 +35,7 @@ private lemma optimal_point_value_eq_fOpt
     simpa [h_problem.optimal_set_eq] using hxStar
   -- The minimizer-induced GLB must agree with the problem's stored optimal value.
   exact IsGLB.unique
-    (by simpa [Set.mem_image] using (hxStar_data.2.isGLB hxStar_data.1))
+    (by simpa [Set.mem_image] using! (hxStar_data.2.isGLB hxStar_data.1))
     h_problem.optimal_value_isGLB
 
 /-- Helper for Lemma 8.11: every point of the optimal set has real value equal to the recorded

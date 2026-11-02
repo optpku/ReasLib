@@ -411,13 +411,22 @@ lemma helperForProposition_4_2_14_triangular_reindex_tsum_via_prod
     (hK : Summable (fun p : ℕ × ℕ => K p.1 p.2)) :
     (∑' n : ℕ, Finset.sum (Finset.range (n + 1)) (fun m => K m (n - m))) =
       ∑' p : ℕ × ℕ, K p.1 p.2 := by
+  let e : (Σ n : ℕ, ↥(Finset.antidiagonal n)) ≃ ℕ × ℕ :=
+    { toFun := fun x => x.2.1
+      invFun := fun p => ⟨p.1 + p.2, ⟨p, by simp⟩⟩
+      left_inv := by
+        rintro ⟨n, ⟨⟨i, j⟩, h⟩⟩
+        have hij : i + j = n := by simpa using h
+        subst n
+        rfl
+      right_inv := by intro p; rfl }
   let F : (Σ n : ℕ, ↥(Finset.antidiagonal n)) → ℝ :=
     fun x => K x.2.1.1 x.2.1.2
   have hSigma : Summable F := by
     have hComp :
-        Summable ((fun p : ℕ × ℕ => K p.1 p.2) ∘ Finset.sigmaAntidiagonalEquivProd) := by
-      exact (Finset.sigmaAntidiagonalEquivProd.summable_iff).2 hK
-    simpa [F] using hComp
+        Summable ((fun p : ℕ × ℕ => K p.1 p.2) ∘ e) := by
+      exact (e.summable_iff).2 hK
+    simpa [F, e] using! hComp
   have hRows :
       ∀ n : ℕ, Summable (fun ij : ↥(Finset.antidiagonal n) => K ij.1.1 ij.1.2) := by
     intro n
@@ -429,8 +438,8 @@ lemma helperForProposition_4_2_14_triangular_reindex_tsum_via_prod
   have hSigmaProd :
       (∑' x : (Σ n : ℕ, ↥(Finset.antidiagonal n)), K x.2.1.1 x.2.1.2) =
         ∑' p : ℕ × ℕ, K p.1 p.2 := by
-    simpa [F] using
-      (Finset.sigmaAntidiagonalEquivProd.tsum_eq (fun p : ℕ × ℕ => K p.1 p.2))
+    simpa [e] using
+      (e.tsum_eq (fun p : ℕ × ℕ => K p.1 p.2))
   have hInner :
       (fun n : ℕ => ∑' ij : ↥(Finset.antidiagonal n), K ij.1.1 ij.1.2) =
         fun n : ℕ => Finset.sum (Finset.range (n + 1)) (fun m => K m (n - m)) := by
@@ -702,7 +711,7 @@ lemma helperForProposition_4_2_14_summable_prod_shifted_kernel_at_point
             rw [← mul_pow]
             ring
       _ = (C * ρ * (s - ε)⁻¹) * q ^ m := by
-            simp [q, mul_assoc, mul_left_comm, mul_comm]
+            simp [q, mul_left_comm, mul_comm]
   have hMajorantSummable : Summable (fun m : ℕ => (C * ρ * (s - ε)⁻¹) * q ^ m) := by
     have hGeom : Summable (fun m : ℕ => q ^ m) :=
       summable_geometric_of_abs_lt_one hqAbsLtOne
@@ -774,7 +783,7 @@ lemma helperForProposition_4_2_14_triangular_tsum_to_shifted_coeff_tsum
     intro m hm
     have hmle : m ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hm)
     have hmn : m + (n - m) = n := Nat.add_sub_of_le hmle
-    simp [K, hmn, mul_assoc, mul_left_comm, mul_comm]
+    simp [K, hmn, mul_left_comm, mul_comm]
   have hRows : ∀ m : ℕ, (∑' n : ℕ, K m n) = d m * (x - b) ^ m := by
     intro m
     simpa [K, mul_assoc, mul_left_comm, mul_comm, add_comm, add_left_comm, add_assoc] using

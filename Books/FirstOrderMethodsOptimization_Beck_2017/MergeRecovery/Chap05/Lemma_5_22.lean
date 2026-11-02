@@ -116,9 +116,9 @@ theorem source0_exists_subgradient_selection_of_absolutelyContinuousToReal
           simp [hsingle]
         rw [mem_innerProductSubdifferential_iff]
         simpa [g, gradient_eq_deriv', InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hstrong
-      simpa only [h, htdiff] using hmem
+      simpa only [h, htdiff] using! hmem
     · -- At the exceptional interior points, use the arbitrary Euclidean subgradient witness.
-      simpa only [h, htdiff, ht] using
+      simpa only [h, htdiff, ht] using!
         Classical.choose_spec (source0_euclideanSubdifferential_nonempty_of_mem_Ioo f h_convex hdom ht)
   have hh_eq_deriv :
       h =ᵐ[MeasureTheory.volume.restrict (Ι a b)] deriv g := by

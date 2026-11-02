@@ -587,7 +587,7 @@ theorem proximal_gradient_constant_or_backtracking_B2_stepsize_accepts
   refine (proximal_gradient_backtracking_B2_accepts_iff f g (L k) xk).2 ?_
   -- Rewrite the base value through `toReal` and identify the realized successor iterate.
   rw [hfxk_val]
-  simpa [xk, proximal_gradient_trajectory_succ_eq_operator htraj k, EReal.coe_add, add_assoc] using
+  simpa [xk, proximal_gradient_trajectory_succ_eq_operator htraj k, EReal.coe_add, add_assoc] using!
     hmodel
 
 /-- Helper for Remark 10.19: under the omitted `f_ne_bot` clause from Assumption 10.1, any trial

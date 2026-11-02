@@ -101,6 +101,7 @@ lemma integral_mul_cos_square_root_pi :
     have hzero : (fun x : ℝ => x^2) 0 = 0 := by norm_num
     have hsq : (fun x : ℝ => x^2) (Real.sqrt Real.pi) = Real.pi := by
       simpa using (Real.sq_sqrt (hpi0))
+    dsimp only at hzero hsq
     rw [hzero, hsq] at h
     have hcongr :
         ∀ᵐ x : ℝ,

@@ -166,7 +166,7 @@ theorem alternative_trajectory_coordinate_before_own_update
           _ = x k i := by
                 simpa [b] using ihn (Nat.le_of_succ_le hn)
   -- Specialize the prefix invariance at the exact step before block `i` is updated.
-  simpa using hprefix i.1 (le_rfl : i.1 ≤ i.1)
+  simpa using! hprefix i.1 (le_rfl : i.1 ≤ i.1)
 
 /-- Helper for Algorithm 14.2: after block `i` is updated, later block updates preserve its
 coordinate all the way to the terminal inner state `x^{k,p}`. -/
@@ -219,7 +219,7 @@ theorem alternative_trajectory_coordinate_preserved_to_last
         xAux k i.succ i :=
     hsuffix (p - (i.1 + 1)) (by
       simp [Nat.add_sub_of_le hi])
-  simpa [Nat.add_assoc, Nat.add_sub_of_le hi] using hlast
+  simpa [Nat.add_assoc, Nat.add_sub_of_le hi] using! hlast
 
 /-- Helper for Algorithm 14.2: the block value chosen when updating block `i` is exactly the
 `i`-th coordinate of the next outer iterate `x^(k+1)`. -/

@@ -243,7 +243,7 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
             (∇ (fun yi : Ei i ↦ f (Function.update z i yi)) (z i)))
           (z i) := by
       -- The one-block slice has a unique ambient gradient at the base point.
-      simpa using
+      simpa only using!
         ((target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_5.0.alternatingMinimizationCoordinateUpdateHasFDerivAt")
           (f := f)
           (g := g)
@@ -272,7 +272,8 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
   rw [mem_innerProductSubdifferential_iff]
-  simpa [hnegDual] using hstationary.2
+  simpa only [alternating_minimization_block_objective_base_apply, Function.toEReal,
+    Function.comp_def, EReal.toReal_coe, hnegDual] using! hstationary.2
 
 /- Helper for Theorem 14.5: a convex differentiable real-valued function on the whole product
 space satisfies the first-order support inequality at the chosen base point. -/

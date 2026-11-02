@@ -25,7 +25,7 @@ lemma helperForTheorem_5_4_1_dense_span_witness
       f ∈ closure
         (↑(Submodule.span ℂ (Set.range (fourier (T := (1 : ℝ)))) ) :
           Set (C(AddCircle (1 : ℝ), ℂ))) := by
-    simpa [Submodule.topologicalClosure_coe] using hf_mem_submodule_closure
+    simpa [Submodule.topologicalClosure_coe] using! hf_mem_submodule_closure
   rcases Metric.mem_closure_iff.mp hf_mem_set_closure ε hε with ⟨P, hPspan, hdist⟩
   refine ⟨P, hPspan, ?_⟩
   simpa [dist_eq_norm] using hdist
@@ -314,7 +314,7 @@ lemma periodicConvolution_bilinearity
         (fun t : AddCircle (1 : ℝ) => h t)
         (ContinuousLinearMap.mul ℂ ℂ)
         (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))) := by
-    simpa [Pi.add_apply] using
+    simpa [Pi.add_apply] using!
       (MeasureTheory.ConvolutionExists.distrib_add
         (L := (ContinuousLinearMap.mul ℂ ℂ))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))))
@@ -332,7 +332,7 @@ lemma periodicConvolution_bilinearity
         (fun t : AddCircle (1 : ℝ) => h t)
         (ContinuousLinearMap.mul ℂ ℂ)
         (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))) := by
-    simpa [Pi.add_apply] using
+    simpa [Pi.add_apply] using!
       (MeasureTheory.ConvolutionExists.add_distrib
         (L := (ContinuousLinearMap.mul ℂ ℂ))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))))
@@ -346,7 +346,7 @@ lemma periodicConvolution_bilinearity
         (fun t : AddCircle (1 : ℝ) => g t)
         (ContinuousLinearMap.mul ℂ ℂ)
         (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))) := by
-    simpa [Pi.smul_apply] using
+    simpa [Pi.smul_apply] using!
       (MeasureTheory.smul_convolution
         (L := (ContinuousLinearMap.mul ℂ ℂ))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))))
@@ -362,7 +362,7 @@ lemma periodicConvolution_bilinearity
         (fun t : AddCircle (1 : ℝ) => g t)
         (ContinuousLinearMap.mul ℂ ℂ)
         (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))) := by
-    simpa [Pi.smul_apply] using
+    simpa [Pi.smul_apply] using!
       (MeasureTheory.convolution_smul
         (L := (ContinuousLinearMap.mul ℂ ℂ))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (AddCircle (1 : ℝ))))

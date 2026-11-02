@@ -344,7 +344,7 @@ private lemma convexSupportToRealAtBasepoint
   have hφ_convex :
       ConvexOn ℝ (line ⁻¹' effective_domain f) φ := by
     -- Restrict the convex real-valued model to the segment from `xBase` to `y`.
-    simpa [φ, line] using hconv.comp_affineMap line
+    simpa [φ, line] using! hconv.comp_affineMap line
   have hφ_zero :
       (0 : ℝ) ∈ line ⁻¹' effective_domain f := by
     simpa [line] using hxBase
@@ -366,16 +366,13 @@ private lemma convexSupportToRealAtBasepoint
         simpa [line] using
           (show HasDerivAt (AffineMap.lineMap xBase y) (y - xBase) (0 : ℝ) from
             AffineMap.hasDerivAt_lineMap)
-      simpa [φ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      simpa [φ, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ (fun z ↦ (f z).toReal) xBase (y - xBase) =
           inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) := by
-      simpa using
-        (show
-            fderiv ℝ (fun z ↦ (f z).toReal) xBase (y - xBase) =
-              inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) from
-          HasGradientAt.fderiv_apply hxDiff.hasGradientAt)
-    simpa [hgrad] using hcomp
+      exact HasGradientAt.fderiv_apply hxDiff.hasGradientAt
+    rw [hgrad] at hcomp
+    exact hcomp
   have hsecant :
       inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) ≤ slope φ 0 1 := by
     -- Convexity bounds the left derivative by the segment secant slope.
@@ -467,8 +464,13 @@ private lemma proximalGradientStepSqdistLe
     have hupper :=
       hproblem.upper_model_of_constantOrBacktrackingB2Rule htraj hrule k
     rw [hxNext_f_val, hxk_val] at hupper
+    have hpair :
+        fderiv ℝ (fun z ↦ (f z).toReal) xk (xNext - xk) =
+          inner ℝ gradk (xNext - xk) :=
+      HasGradientAt.fderiv_apply hxk_diff.hasGradientAt
+    rw [← hpair]
     exact EReal.coe_le_coe_iff.mp <| by
-      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hupper
+      simpa [EReal.coe_add, map_sub, xk, xNext, add_assoc, add_left_comm, add_comm] using! hupper
   have hopt_real :
       (f xStar).toReal + (g xStar).toReal ≤ (f xNext).toReal + (g xNext).toReal := by
     -- Optimality of `xStar` makes its objective value a lower bound for every iterate value.

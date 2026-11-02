@@ -149,7 +149,7 @@ theorem mem_admm_x_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferen
         (mem_effective_domain_inner_perturbation_iff h₁ (A.adjoint y) x₀).2 hx₀⟩
   rw [mem_unconstrained_problem_solutions_iff]
   exact (isMinOn_univ_iff_zero_mem_subdifferential hdom).trans <| by
-    simpa [admm_x_subproblem] using
+    simpa [admm_x_subproblem] using!
       zero_mem_subdifferential_inner_perturbation_iff_neg_mem_euclideanSubdifferential
         h₁ (A.adjoint y) x
 
@@ -177,7 +177,7 @@ theorem mem_admm_z_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferen
         (mem_effective_domain_inner_perturbation_iff h₂ (B.adjoint y) z₀).2 hz₀⟩
   rw [mem_unconstrained_problem_solutions_iff]
   exact (isMinOn_univ_iff_zero_mem_subdifferential hdom).trans <| by
-    simpa [admm_z_subproblem] using
+    simpa [admm_z_subproblem] using!
       zero_mem_subdifferential_inner_perturbation_iff_neg_mem_euclideanSubdifferential
         h₂ (B.adjoint y) z
 

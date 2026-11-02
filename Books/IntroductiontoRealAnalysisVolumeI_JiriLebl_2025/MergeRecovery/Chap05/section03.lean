@@ -141,7 +141,7 @@ lemma not_integrable_log_abs_div_x_on_neg_one_one :
     ¬ MeasureTheory.IntegrableOn (fun x : ℝ => Real.log (|x|) / x) (Set.Icc (-1 : ℝ) 1) := by
   have hlog_tendsto :
       Filter.Tendsto (fun x => ‖Real.log (|x|)‖) (𝓝[≠] (0 : ℝ)) Filter.atTop := by
-    simpa [Real.log_abs, Real.norm_eq_abs] using
+    simpa [Real.log_abs, Real.norm_eq_abs] using!
       (Filter.tendsto_abs_atBot_atTop.comp (Real.tendsto_log_nhdsNE_zero))
   have hlog_eventually :
       ∀ᶠ x in 𝓝[≠] (0 : ℝ), (1 : ℝ) ≤ ‖Real.log (|x|)‖ :=

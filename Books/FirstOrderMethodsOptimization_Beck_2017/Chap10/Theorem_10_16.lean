@@ -370,7 +370,7 @@ lemma prox_grad_finite_branch_real_gap
       quadR + tailR ≤ (g x).toReal - (g xPlus).toReal := by
     have hgapE :
         (((quadR + tailR : ℝ)) : EReal) + g xPlus ≤ g x := by
-      simpa [xPlus, grad, quadR, tailR] using
+      simpa [xPlus, grad, quadR, tailR] using!
         prox_grad_g_gap_lower_bound x y L
     have hgapE' :
         (((quadR + tailR : ℝ)) : EReal) ≤ g x - g xPlus := by

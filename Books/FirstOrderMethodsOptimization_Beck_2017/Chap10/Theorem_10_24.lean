@@ -60,7 +60,7 @@ private lemma compositeModelObjectiveLowerSemicontinuous
   have hg_ne_bot : ∀ y, g y ≠ ⊥ := hprob.g_proper.ne_bot
   have hf_ne_bot : ∀ y, f y ≠ ⊥ := hprob.f_ne_bot
   -- Lower semicontinuity is preserved under `EReal` addition because neither summand takes `⊥`.
-  simpa [composite_model_objective_apply] using
+  simpa [composite_model_objective_apply] using!
     hf_closed.add' hg_closed fun y ↦
       EReal.continuousAt_add
         (Or.inr (hg_ne_bot y))

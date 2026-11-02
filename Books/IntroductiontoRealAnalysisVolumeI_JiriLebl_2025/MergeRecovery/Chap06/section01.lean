@@ -254,7 +254,7 @@ lemma exists_x_pow_even_ge_half (N : ℕ) :
       simpa using (continuous_pow (n := 2 * N) : Continuous fun t : ℝ => t ^ (2 * N))
     have hcont_at : ContinuousAt (fun t : ℝ => t ^ (2 * N)) 1 :=
       hcont.continuousAt
-    simpa [Function.comp, one_pow] using hcont_at.tendsto.comp hx_tendsto
+    simpa [Function.comp, one_pow] using! hcont_at.tendsto.comp hx_tendsto
   have hmem : Set.Ioi (1 / 2 : ℝ) ∈ 𝓝 (1 : ℝ) := by
     refine isOpen_Ioi.mem_nhds ?_
     norm_num

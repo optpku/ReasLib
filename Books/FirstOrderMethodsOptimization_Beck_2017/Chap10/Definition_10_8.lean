@@ -185,7 +185,7 @@ theorem mem_proximal_gradient_step_iff_isMinOn_stepsize_model
           Set.univ xNext from
       mem_proximal_gradient_step_iff_isMinOn_curvature_model
         (is_differentiable_at_toEReal_of_differentiableAt hdiff)
-  simpa [PosReal.coe_inv, reciprocal_stepsize_half_eq_inv_two_mul, Function.toEReal] using
+  simpa [PosReal.coe_inv, reciprocal_stepsize_half_eq_inv_two_mul, Function.toEReal] using!
     hcurvature
 
 /-- Definition 10.8 (2): at each iteration `k`, the next iterate `x^(k+1)` globally

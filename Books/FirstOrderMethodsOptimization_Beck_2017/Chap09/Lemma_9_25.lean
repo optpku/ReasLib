@@ -88,7 +88,7 @@ lemma compositeOptimalPoint_toReal_eq_FOpt
   have hvalue :
       f xStar + g xStar = (FOpt : EReal) := by
     exact IsGLB.unique
-      (by simpa [Set.mem_range] using hxStar_min.isGLB (by simp))
+      (by simpa [Set.mem_range] using! hxStar_min.isGLB (by simp))
       h_problem.optimal_value_isGLB
   rw [hvalue]
   exact EReal.toReal_coe FOpt
@@ -255,7 +255,7 @@ lemma mirrorCLinearPenaltyData
   have hscaledConvex :
       is_convex_function (fun u : E ↦ (step : EReal) * g u) := by
     let α : Unit → NNReal := fun _ ↦ ⟨step, hstep_nonneg⟩
-    simpa [α] using
+    simpa [α] using!
       (is_convex_function_fintype_nonneg_weighted_sum
         (f := fun _ : Unit => g)
         (hf := fun _ ↦ h_problem.g_convex)
@@ -313,7 +313,7 @@ lemma secondProxOptimality_real_of_differentiableAt
         (InnerProductSpace.toDual ℝ E (∇ (fun w ↦ (ω w).toReal) b)) a := by
       simpa [inner_sub_right] using
         hlin.sub_const (inner ℝ (∇ (fun w ↦ (ω w).toReal) b) b)
-    simpa [bregmanDistance_def, map_sub] using
+    simpa [bregmanDistance_def, map_sub] using!
       (hpot.sub_const ((ω b).toReal)).sub hdisp
   have hlineDeriv : HasLineDerivAt ℝ (fun z ↦ B[ω] z b)
       (inner ℝ
@@ -334,7 +334,7 @@ lemma secondProxOptimality_real_of_differentiableAt
     simpa [Set.mem_Ioi] using
       (eventually_mem_nhdsWithin : ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ), r ∈ Set.Ioi (0 : ℝ))
   have hlt1 : ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ), r < 1 := by
-    simpa [Set.mem_Iio] using
+    simpa [Set.mem_Iio] using!
       (show Set.Iio (1 : ℝ) ∈ 𝓝[>] (0 : ℝ) from
         nhdsWithin_le_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
   have hpointwise :

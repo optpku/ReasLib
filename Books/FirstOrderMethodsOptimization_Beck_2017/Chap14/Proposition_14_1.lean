@@ -284,13 +284,13 @@ theorem alternating_minimization_counterexample_sections_isMinOn
     have h :=
       (isMinOn_iff.mp
         ((alternating_minimization_counterexample_is_coordinatewise_minimum α).isMinOn 0)) y hy
-    convert h using 1
+    convert! h using 1
   · rw [isMinOn_iff]
     intro y hy
     have h :=
       (isMinOn_iff.mp
         ((alternating_minimization_counterexample_is_coordinatewise_minimum α).isMinOn 1)) y hy
-    convert h using 1
+    convert! h using 1
 
 /-- Source-facing companion: along the distinguished line, the textbook `x₁`-section of the
 counterexample objective is globally minimized at `-4 * α`. -/

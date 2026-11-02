@@ -457,7 +457,7 @@ private lemma alternatingMinimizationCoordinateUpdateHasFDerivAt
         f
         (InnerProductSpace.toDualMap ℝ ((j : Fin p) → Ei j) (∇ f z))
         z := by
-    simpa using hdiffAt.hasGradientAt.hasFDerivAt
+    simpa only using! hdiffAt.hasGradientAt.hasFDerivAt
   have hrewrite :
       (fun yi : Ei i ↦ Function.update z i yi) =
         fun yi : Ei i ↦ z + Pi.single i (yi - z i) := by
@@ -491,7 +491,7 @@ private lemma alternatingMinimizationCoordinateUpdateHasFDerivAt
         ((InnerProductSpace.toDualMap ℝ ((j : Fin p) → Ei j) (∇ f z)).comp
           (ContinuousLinearMap.single ℝ Ei i))
         (z i) := by
-    simpa [Function.comp] using hambientAtUpdate.comp (x := z i) hupdate
+    simpa [Function.comp] using! hambientAtUpdate.comp (x := z i) hupdate
   have hdual :
       ((InnerProductSpace.toDualMap ℝ ((j : Fin p) → Ei j) (∇ f z)).comp
           (ContinuousLinearMap.single ℝ Ei i)) =
@@ -571,10 +571,10 @@ private lemma alternatingMinimizationStageStepLimitPackage
     exact hψ (hφ hab)
   have hiter' :
       Tendsto (fun m ↦ x (ψ' m)) atTop (𝓝 xBar) := by
-    simpa [ψ', Function.comp] using hiter.comp hφ.tendsto_atTop
+    simpa [ψ', Function.comp] using! hiter.comp hφ.tendsto_atTop
   have hstage' :
       Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) l.1) atTop (𝓝 z) := by
-    simpa [ψ', Function.comp] using hstage.comp hφ.tendsto_atTop
+    simpa [ψ', Function.comp] using! hstage.comp hφ.tendsto_atTop
   have hnext' :
       Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) (l.1 + 1))
         atTop (𝓝 zNext) := by
@@ -821,7 +821,7 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
             (∇ (fun yi : Ei i ↦ f (Function.update z i yi)) (z i)))
           (z i) := by
       -- The one-block slice has a unique ambient gradient at the base point.
-      simpa using
+      simpa only using!
         (alternatingMinimizationCoordinateUpdateHasFDerivAt
           (f := f)
           (g := g)
@@ -849,8 +849,9 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
     -- Rewrite the stationary dual vector into the Euclidean block-gradient spelling.
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
-  rw [mem_euclideanSubdifferential_iff]
-  simpa [hnegDual] using hstationary.2
+  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  simpa only [alternating_minimization_block_objective_base_apply, Function.toEReal,
+    Function.comp_def, EReal.toReal_coe, hnegDual] using! hstationary.2
 
 /-- Helper for Theorem 14.5: a convex differentiable real-valued function on the whole product
 space satisfies the first-order support inequality at the chosen base point. -/
@@ -1299,7 +1300,7 @@ private lemma alternatingMinimizationStageChain
       rcases MapClusterPt.tendsto_subseq hxBar with ⟨ψ, hψ, hiter⟩
       -- At stage `0`, the prefix state is the iterate itself, so the chain is constant at `xBar`.
       refine ⟨ψ, fun _ ↦ xBar, hψ, hiter, ?_, rfl, rfl, ?_⟩
-      · simpa using hiter
+      · simpa using! hiter
       · intro l hl
         exact (Nat.not_lt_zero _ hl).elim
   | succ N ih =>

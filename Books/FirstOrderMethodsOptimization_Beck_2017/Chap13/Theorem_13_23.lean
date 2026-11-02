@@ -470,7 +470,7 @@ theorem sublevelSet_strongConvex_of_nonnegative_isLSmoothOn_of_strongConvexOn
   by_cases hsublevel_nonempty : (g ⁻¹' Iic α).Nonempty
   · have hsublevel_convex : Convex ℝ (g ⁻¹' Iic α) := by
       have hg_convexOn : ConvexOn ℝ univ g := (hg_strong.strictConvexOn hσg).convexOn
-      simpa using hg_convexOn.convex_le α
+      simpa using! hg_convexOn.convex_le α
     have hsublevel_strongConvex_zero : Set.StrongConvex (g ⁻¹' Iic α) 0 := by
       intro x hx y hy t ht
       rw [show ((0 : ℝ) / 2) * t * (1 - t) * ‖x - y‖ ^ (2 : ℕ) = 0 by ring,

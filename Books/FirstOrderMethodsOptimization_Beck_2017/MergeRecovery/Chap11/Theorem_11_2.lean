@@ -35,13 +35,13 @@ section
 
 variable (i : ι) [ProperSpace (Ei i)]
 
-local instance source0_local_33a50bf810_1 : IsProperExtendedRealFunction (g i) :=
+abbrev source0_local_33a50bf810_1 : IsProperExtendedRealFunction (g i) :=
   hg_proper i
 
-local instance source0_local_33a50bf810_2 : Fact (LowerSemicontinuous (g i)) :=
+abbrev source0_local_33a50bf810_2 : Fact (LowerSemicontinuous (g i)) :=
   ⟨hg_closed i⟩
 
-local instance source0_local_33a50bf810_3 : Fact (is_convex_function (g i)) :=
+abbrev source0_local_33a50bf810_3 : Fact (is_convex_function (g i)) :=
   ⟨hg_convex i⟩
 
 /- Helper for Theorem 11.2: translating the block slice from the displacement variable `d`
@@ -140,7 +140,7 @@ lemma translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradie
   -- Once both mappings are expanded as `L • (current point - prox point)`, the prox-point bridge
   -- makes the residuals coincide.
   rw [prox_gradient_mapping_apply, gradient_mapping_apply]
-  simpa [source0_block_partial_gradient_mapping_def] using
+  simpa [source0_block_partial_gradient_mapping_def] using!
     congrArg
       (fun z : Ei i ↦ (L : ℝ) • (x i - z))
       (translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_point
@@ -462,7 +462,7 @@ lemma source0_block_partial_gradient_mapping_quadratic_bound
       (one_div_nonneg.mpr (le_of_lt L₂.2))
   have hmul := mul_le_mul_of_nonneg_left hcs hcoeff_nonneg
   exact le_trans hcore <| by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+    simpa [mul_assoc, mul_left_comm, mul_comm] using! hmul
 
 /- Helper for Theorem 11.2: the quadratic bound forces both monotonicity of
 `‖G_L^i(x)‖` and antitonicity of `‖G_L^i(x)‖ / L` in the block stepsize. -/

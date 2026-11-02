@@ -63,7 +63,7 @@ theorem euclidean_subdifferentialAt_affine_l2_norm_eq_transpose_image_subdiffere
         A.toEuclideanLin.dualMap ''
           ∂ (fun y : Em ↦ ((‖y‖ : ℝ) : EReal))(A.toEuclideanLin x + b) := by
     -- Apply the affine chain rule exactly once at the residual affine map `φ`.
-    simpa [φ, g, Function.toEReal] using
+    simpa [φ, g, Function.toEReal] using!
       (subdifferential_precompose_affineMap_eq
         (f := g.toEReal) (φ := φ) (x := x)
         (hconvex := Function.toEReal_isConvexFunction hg_convexOn)

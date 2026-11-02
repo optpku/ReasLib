@@ -88,7 +88,7 @@ theorem deriv_bound_one_on_interval_implies_nonexpanding
   constructor
   · exact hnonexp
   · intro x y
-    simpa [Set.MapsTo.restrict, Real.dist_eq, abs_sub_comm] using
+    simpa [Set.MapsTo.restrict, Real.dist_eq, abs_sub_comm] using!
       hnonexp x x.property y y.property
 
 /-- Proposition 6.14: Let `f : [a,b] → ℝ` be differentiable and assume
@@ -191,7 +191,7 @@ lemma helperForProposition_6_15_lipschitzWith_of_real_contraction_bound
   refine ⟨K, ?_⟩
   refine LipschitzWith.of_dist_le_mul ?_
   intro x y
-  simpa [K] using hdist x y
+  simpa [K] using! hdist x y
 
 /-- Helper for Proposition 6.15: any map with an `NNReal` Lipschitz bound is continuous. -/
 lemma helperForProposition_6_15_continuous_of_exists_lipschitzWith
@@ -236,7 +236,7 @@ lemma helperForTheorem_6_7_contractingWith_of_nonneg_constant
     simpa [K] using hc1
   · refine LipschitzWith.of_dist_le_mul ?_
     intro x y
-    simpa [K] using hdist x y
+    simpa [K] using! hdist x y
 
 /-- Helper for Theorem 6.7: fixed points of a `ContractingWith` map are unique. -/
 lemma helperForTheorem_6_7_fixedPoint_eq_of_contractingWith
@@ -400,7 +400,7 @@ lemma helperForTheorem_6_6_contractingWith_of_real_constant
     simpa [K] using hc1
   · refine LipschitzWith.of_dist_le_mul ?_
     intro x y
-    simpa [K] using hdist x y
+    simpa [K] using! hdist x y
 
 /-- Helper for Theorem 6.6: the local fixed-point predicate agrees with mathlib's
 `IsFixedPt`. -/

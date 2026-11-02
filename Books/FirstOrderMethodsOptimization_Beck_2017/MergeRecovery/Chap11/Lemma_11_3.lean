@@ -61,7 +61,7 @@ theorem source0_proxPointLinearTermLeToReal
   have hprox :
       prox[((((1 / M : PosReal) : EReal) • g i))] z = {xPlus} := by
     -- Expand the owner-level prox point back to the singleton proximal set.
-    simpa [x', xPlus, z] using hproblem.prox_point_eq_singleton M i x'
+    simpa [x', xPlus, z] using! hproblem.prox_point_eq_singleton M i x'
   rcases scaled_prox_singleton_support_of_proper_convex
       (f := g i)
       (μ := 1 / M)
@@ -171,7 +171,7 @@ theorem source0_block_partial_gradient_sufficient_decrease_of_block_lipschitz
     have hxPlus_eff :
         xPlus ∈ effective_domain (separableSum g) := by
       -- The one-block prox update preserves the effective domain of the block-separable penalty.
-      simpa [x', xiPlus, xPlus] using
+      simpa [x', xiPlus, xPlus] using!
         hproblem.block_coordinate_update_prox_point_mem_effective_domain M x i
     have hxPlus :
         xPlus ∈ interior (effective_domain f) :=
@@ -205,7 +205,7 @@ theorem source0_block_partial_gradient_sufficient_decrease_of_block_lipschitz
           -(M : ℝ) * ‖xiPlus - x' i‖ ^ (2 : ℕ) +
             (g i (x' i)).toReal - (g i xiPlus).toReal := by
       -- Proximal optimality contributes the block-penalty gap and the negative quadratic term.
-      simpa [x', xiPlus] using hproblem.proxPointLinearTermLeToReal i M x
+      simpa [x', xiPlus] using! hproblem.proxPointLinearTermLeToReal i M x
     have hreal_active :
         ((M : ℝ) / 2) * ‖xiPlus - x' i‖ ^ (2 : ℕ) +
             (f xPlus).toReal + (g i xiPlus).toReal ≤

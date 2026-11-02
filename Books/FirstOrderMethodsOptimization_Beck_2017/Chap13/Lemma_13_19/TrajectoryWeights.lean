@@ -135,7 +135,7 @@ theorem polytope_quadratic_exact_line_search_iterate_eq_weighted_sum
   induction k with
   | zero =>
       -- The initial point already comes with its barycentric representation from Assumption 13.18.
-      simpa only [simplex_vertex_weight_recursion] using hinit.eq_weighted_sum
+      simpa only [simplex_vertex_weight_recursion] using! hinit.eq_weighted_sum
   | succ k hk =>
       calc
         (x (k + 1) : E) = (1 - λ[k]) • (x k : E) + λ[k] • a (i k) := by

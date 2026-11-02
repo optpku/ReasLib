@@ -36,7 +36,7 @@ lemma coe_pos_mul_iSup {ι : Sort*} (f : ι → EReal) {α : ℝ} (hα : 0 < α)
     have hpair :
         ContinuousAt (fun z : EReal ↦ ((α : EReal), z)) (⨆ i, f i) := by
       fun_prop
-    simpa [g] using hmul_cont.comp hpair
+    simpa [g] using! hmul_cont.comp hpair
   have hg_mono : Monotone g := by
     intro a b hab
     exact mul_le_mul_of_nonneg_left hab hα_nonneg
@@ -57,7 +57,7 @@ lemma ereal_const_add_iSup {ι : Sort*} {c : EReal} (hc_top : c ≠ ⊤) (hc_bot
       exact EReal.continuousAt_add (.inl hc_top) (.inl hc_bot)
     have hpair : ContinuousAt (fun z : EReal ↦ (c, z)) (⨆ i, f i) := by
       fun_prop
-    simpa [g] using hadd_cont.comp hpair
+    simpa [g] using! hadd_cont.comp hpair
   have hg_mono : Monotone g := by
     intro a b hab
     simpa [g] using add_le_add_right hab c
@@ -80,7 +80,7 @@ lemma ereal_iSup_add_const {ι : Sort*} (f : ι → EReal) {c : EReal}
           ContinuousAt (fun p : EReal × EReal ↦ p.1 + p.2) (c, ⨆ i, f i))
     have hpair : ContinuousAt (fun z : EReal ↦ (c, z)) (⨆ i, f i) := by
       fun_prop
-    simpa [g] using hadd_cont.comp hpair
+    simpa [g] using! hadd_cont.comp hpair
   have hg_mono : Monotone g := by
     intro a b hab
     simpa [g] using add_le_add_left hab c

@@ -145,7 +145,7 @@ private theorem truncatedLinearPenalty_proper_closed_convex
   have hC_closed : IsClosed C := by
     -- The scalar feasible set is either `[0, ∞)` or `[0, α.toReal]`.
     by_cases hα : α = ⊤
-    · simpa [C, hα] using isClosed_Ici (a := (0 : ℝ))
+    · simpa [C, hα] using! isClosed_Ici (a := (0 : ℝ))
     · have hC_eq : C = Set.Icc (0 : ℝ) α.toReal := by
         ext y
         constructor
@@ -168,7 +168,7 @@ private theorem truncatedLinearPenalty_proper_closed_convex
   have hC_convex : Convex ℝ C := by
     -- The same geometric description gives convexity of the feasible interval.
     by_cases hα : α = ⊤
-    · simpa [C, hα] using convex_Ici (0 : ℝ)
+    · simpa [C, hα] using! convex_Ici (0 : ℝ)
     · have hC_eq : C = Set.Icc (0 : ℝ) α.toReal := by
         ext y
         constructor
@@ -306,7 +306,7 @@ theorem prox_absolute_value_box_penalty_eq_singleton
         prox[absoluteValueBoxPenalty lam α] 0 = prox[g ∘ abs] 0 := by
           exact congrArg (fun h : ℝ → EReal ↦ prox[h] 0) hcomp
         _ = {u : ℝ | |u| ∈ prox[g] 0} := by
-          simpa [Real.norm_eq_abs] using
+          simpa [Real.norm_eq_abs] using!
             prox_norm_composition_at_zero (g := g) (hproper := hproper) (hclosed := hclosed)
               (hconvex := hconvex) (hdom := hdom)
     calc
@@ -328,7 +328,7 @@ theorem prox_absolute_value_box_penalty_eq_singleton
         prox[absoluteValueBoxPenalty lam α] x = prox[g ∘ abs] x := by
           exact congrArg (fun h : ℝ → EReal ↦ prox[h] x) hcomp
         _ = (fun t : ℝ ↦ (t / ‖x‖) • x) '' prox[g] ‖x‖ := by
-          simpa [Real.norm_eq_abs] using
+          simpa [Real.norm_eq_abs] using!
             prox_norm_composition_of_ne_zero (g := g) (hproper := hproper) (hclosed := hclosed)
               (hconvex := hconvex) (hdom := hdom) hx
         _ = (fun t : ℝ ↦ (t / |x|) * x) '' prox[g] |x| := by

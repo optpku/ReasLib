@@ -82,7 +82,7 @@ private lemma convexOn_halfSqPosPart :
       ConvexOn ℝ Set.univ (fun t : ℝ ↦ (1 / 2 : ℝ) * ((max t 0) ^ (2 : ℕ))) :=
     hsqConvex.smul (by positivity)
   simpa [halfSqPosPart, one_div, div_eq_mul_inv, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
-    using hscaled
+    using! hscaled
 
 /-- Helper for Proposition 3.22: `halfSqPosPart` is monotone on `ℝ`. -/
 private lemma monotone_halfSqPosPart :

@@ -51,7 +51,7 @@ theorem alternatingMinimizationRecoverLimitArgminAlongPrefixState :
         Filter.atTop
         (nhds xBar) := by
     -- Refining the stage-`i` subsequence preserves convergence to the same base point.
-    simpa [ψ', Function.comp] using hstage.comp hφ.tendsto_atTop
+    simpa [ψ', Function.comp] using! hstage.comp hφ.tendsto_atTop
   have hnext' :
       Filter.Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) (i.1 + 1))
         Filter.atTop

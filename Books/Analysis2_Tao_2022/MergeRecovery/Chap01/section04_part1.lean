@@ -32,7 +32,7 @@ subsequence of `(x^(n))_{n=m}^infty`. -/
 lemma tendsto_subseq_of_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 : X}
     (hx : Tendsto x atTop (nhds x0)) {n : ℕ → ℕ} (hn : StrictMono n) :
     Tendsto (fun j => x (n j)) atTop (nhds x0) := by
-  simpa [Function.comp] using (hx.comp hn.tendsto_atTop)
+  simpa [Function.comp] using! (hx.comp hn.tendsto_atTop)
 
 /- Definition 1.17 (Limit point of a sequence): Let `(X,d)` be a metric space, let `m` be a
 starting index, and let `(x^(n))_{n=m}^infty` be a sequence in `X`. A point `L ∈ X` is called a

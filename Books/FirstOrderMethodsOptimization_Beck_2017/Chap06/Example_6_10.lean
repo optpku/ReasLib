@@ -51,7 +51,7 @@ have the same proximal mapping, because they differ only by the additive constan
 theorem prox_mul_l0Indicator_eq_hardThresholdPenalty (lam : ℝ) :
     prox[fun t : ℝ ↦ (lam * l0Indicator t : EReal)] =
       prox[hardThresholdPenalty lam] := by
-  simpa [hardThresholdPenalty, add_comm, add_left_comm, add_assoc] using
+  simpa [hardThresholdPenalty, add_comm, add_left_comm, add_assoc] using!
     (prox_add_const (fun t : ℝ ↦ (lam * l0Indicator t : EReal)) (-lam)).symm
 
 /-- Helper for Example 6.10: at the exceptional candidate `t = 0`, the proximal objective of the

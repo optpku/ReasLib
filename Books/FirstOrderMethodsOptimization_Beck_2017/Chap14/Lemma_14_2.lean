@@ -255,7 +255,7 @@ private lemma coordinateUpdate_toReal_hasFDerivAt
         x := by
     -- Rewrite the ambient differentiability witness into the `HasFDerivAt` form used for
     -- restriction along the active block direction.
-    simpa using hdiffAt.hasGradientAt.hasFDerivAt
+    convert! hdiffAt.hasGradientAt.hasFDerivAt using 1
   have hupdate :
       block_coordinate_update x i (x i - x i) = x := by
     ext j
@@ -286,7 +286,7 @@ private lemma coordinateUpdate_toReal_hasFDerivAt
           (ContinuousLinearMap.pi (Pi.single i (ContinuousLinearMap.id ℝ (Ei i)))))
         (x i) := by
     -- Restrict the ambient derivative to the singleton block insertion map.
-    simpa [Function.comp, hupdate] using
+    simpa [Function.comp, hupdate] using!
       hambientAtUpdate.comp (x i) (rawBlockCoordinateUpdate_hasFDerivAt_single x i)
   have hfunRewrite :
       (fun y : Ei i ↦ (f (block_coordinate_update x i (y - x i))).toReal) =
@@ -342,7 +342,7 @@ private lemma blockCoordinateSlice_hasFDerivAt_ambientGradient
         (InnerProductSpace.toDualMap ℝ (Ei i) ((∇ (fun z : (j : Fin p) → Ei j ↦ (f z).toReal) x) i))
         0 := by
     -- Compose the coordinate-update derivative with the translation `d ↦ d + x_i`.
-    simpa [Function.comp] using hcoordAtShift.comp 0 hshift
+    simpa [Function.comp] using! hcoordAtShift.comp 0 hshift
   have hslice :
       block_coordinate_slice f x i =
         fun d : Ei i ↦ (f (Function.update x i (x i + d))).toReal := by
@@ -536,8 +536,8 @@ theorem coordinatewise_negative_gradient_mem_euclideanSubdifferential_of_coordin
             (∇ (fun y : Ei i ↦ (f (Function.update xStar i y)).toReal) (xStar i)))
           (xStar i) := by
       -- The update slice has a unique gradient at `xStar i`.
-      simpa using
-        (coordinateUpdate_toReal_hasFDerivAt hmodel xStar hxInterior i).differentiableAt.hasGradientAt.hasFDerivAt
+      convert!
+        (coordinateUpdate_toReal_hasFDerivAt hmodel xStar hxInterior i).differentiableAt.hasGradientAt.hasFDerivAt using 1
     have hdual :
         InnerProductSpace.toDualMap ℝ (Ei i)
           (∇ (fun y : Ei i ↦ (f (Function.update xStar i y)).toReal) (xStar i)) =
@@ -556,7 +556,8 @@ theorem coordinatewise_negative_gradient_mem_euclideanSubdifferential_of_coordin
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
   rw [mem_euclideanSubdifferential_iff]
-  simpa [hnegDual] using hstationary.2
+  simpa [alternating_minimization_block_objective_base_apply,
+    (coordinateUpdate_toReal_hasFDerivAt hmodel xStar hxInterior i).fderiv] using! hstationary.2
 
 /-- Lemma 14.2: under the standing composite-model assumptions from Assumption 14.6, every
 coordinate-wise minimum of the composite objective `F(x) = f(x) + ∑ i, g_i(x_i)` is a stationary

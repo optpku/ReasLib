@@ -130,7 +130,7 @@ theorem block_coordinate_slice_hasGradientAt
     rw [hy] at hbase
     exact hbase
   rw [hasGradientAt_iff_hasFDerivAt] at hshift ⊢
-  simpa using (hasFDerivAt_comp_add_left d).1 hshift
+  simpa using! (hasFDerivAt_comp_add_left d).1 hshift
 
 /-- The Chapter 11 block-Lipschitz owner implies that the frozen one-block slice is
 `L_i`-smooth on its natural admissible domain. -/

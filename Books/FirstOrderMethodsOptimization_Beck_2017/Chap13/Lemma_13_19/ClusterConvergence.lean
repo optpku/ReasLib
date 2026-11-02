@@ -73,7 +73,7 @@ theorem polytope_quadratic_constant_argmin_subseq_of_mapClusterPt
   obtain ⟨φ, hφmono, hφconst⟩ := Nat.exists_strictMono_subsequence hjOften
   refine ⟨ψ0 ∘ φ, j, hψ0mono.comp hφmono, ?_, ?_⟩
   · -- Refining to a strict subsequence preserves convergence to the same cluster point.
-    simpa [Function.comp] using hψ0tendsto.comp hφmono.tendsto_atTop
+    simpa [Function.comp] using! hψ0tendsto.comp hφmono.tendsto_atTop
   · -- The refined subsequence stays in the selected infinite fiber, so its index is constant.
     intro m
     simpa [Function.comp] using hφconst m
@@ -397,7 +397,7 @@ theorem polytope_quadratic_iterates_tendsto_boundary_optimizer
     polytope_quadratic_cluster_point_eq_boundary_optimizer_of_exact_trajectory
       (Q := Q) (b := b) (a := a) (x := x) (i := i) (xStar := xStar) (v0 := v0)
       hboundary hinit htraj hyCluster_orig
-  exact ⟨ψ, by simpa [Function.comp, hyEq] using hψtendsto⟩
+  exact ⟨ψ, by simpa [Function.comp, hyEq] using! hψtendsto⟩
 
 end Lemma_13_19_ClusterConvergence
 

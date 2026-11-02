@@ -72,7 +72,7 @@ lemma coordinatewiseMax_isConvexFunction [Nonempty (Fin m)] :
   let coordMap : Em →ₗ[ℝ] Fin m → ℝ :=
     (WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := Fin m → ℝ)).toLinearMap
   have hconv : ConvexOn ℝ Set.univ (fun z : Em ↦ coordinatewiseMax (coordMap z)) := by
-    simpa using coordinatewiseMax_convexOn.comp_linearMap coordMap
+    simpa using! coordinatewiseMax_convexOn.comp_linearMap coordMap
   simpa [coordMap, Function.toEReal] using
     (Function.toEReal_isConvexFunction (ω := fun z : Em ↦ coordinatewiseMax (coordMap z)) hconv)
 
@@ -126,14 +126,14 @@ theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinate
   letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   have hg_convexOn : ConvexOn ℝ Set.univ g := by
     -- The coordinatewise maximum is convex on coordinates, hence also after transport to `Em`.
-    simpa [g, coordMap] using coordinatewiseMax_convexOn.comp_linearMap coordMap
+    simpa [g, coordMap] using! coordinatewiseMax_convexOn.comp_linearMap coordMap
   have hprecompose :
       ∂ h(x) = A.toEuclideanLin.dualMap '' ∂ k(A.toEuclideanLin x + toLp 2 b) := by
     have hcomp : (fun y : E ↦ g (φ y)) = fun y : E ↦ piecewiseLinearMax a b (ofLp y) := by
       funext y
       simpa [g, φ, A] using (piecewiseLinearMax_eq_coordinatewiseMax_affineValues A b y).symm
     -- Apply the owner affine chain rule once to the coordinatewise-max model.
-    simpa [h, k, hcomp, φ, g, Function.toEReal] using
+    simpa [h, k, hcomp, φ, g, Function.toEReal] using!
       (subdifferential_precompose_affineMap_eq
         (f := g.toEReal) (φ := φ) (x := x)
         (hconvex := Function.toEReal_isConvexFunction hg_convexOn)
@@ -202,7 +202,7 @@ lemma coordinateStrongDualOfEuclidean_apply
     (((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z)) y =
       (toDualMap ℝ E z) (toLp 2 y) := by
   -- Both sides are the same dot-product pairing after rewriting the Euclidean inner product.
-  simpa [dotProductEquiv, InnerProductSpace.toDualMap_apply_apply, dotProduct, mul_comm] using
+  simpa [dotProductEquiv, InnerProductSpace.toDualMap_apply_apply, dotProduct, mul_comm] using!
     (EuclideanSpace.inner_toLp_toLp (ofLp z) y)
 
 /-- Helper for Proposition 3.25: precomposing a real-valued function on `E` with `toLp 2`

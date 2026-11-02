@@ -616,7 +616,7 @@ private lemma alternating_minimization_composite_prefix_state_stage_induction
       intro _
       rcases MapClusterPt.tendsto_subseq hxBar with ⟨ψ, hψ, hiter⟩
       refine ⟨ψ, hψ, hiter, ?_, ?_⟩
-      · simpa using hiter
+      · simpa using! hiter
       · intro j hj
         exact (Nat.not_lt_zero _ hj).elim
   | succ n ihn =>
@@ -630,11 +630,11 @@ private lemma alternating_minimization_composite_prefix_state_stage_induction
       let ψ' : ℕ → ℕ := ψ ∘ φ
       have hψ' : StrictMono ψ' := hψ.comp hφ
       have hiter' : Tendsto (fun m ↦ x (ψ' m)) atTop (𝓝 xBar) := by
-        simpa [ψ', Function.comp] using hiter.comp hφ.tendsto_atTop
+        simpa [ψ', Function.comp] using! hiter.comp hφ.tendsto_atTop
       have hstage' :
           Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) i.1)
             atTop (𝓝 xBar) := by
-        simpa [ψ', Function.comp, i] using hstage.comp hφ.tendsto_atTop
+        simpa [ψ', Function.comp, i] using! hstage.comp hφ.tendsto_atTop
       have hnext' :
           Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) (i.1 + 1))
             atTop (𝓝 y) := by

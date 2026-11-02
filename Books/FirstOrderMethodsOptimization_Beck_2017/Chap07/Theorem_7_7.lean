@@ -101,7 +101,7 @@ private lemma euclidean_pullback_proper_closed_convex
       refine ⟨WithLp.toLp (p := (2 : ENNReal)) x, ?_⟩
       simpa using hx
   · -- Closedness is preserved by continuous precomposition along `ofLp`.
-    simpa using hf_closed.comp
+    simpa using! hf_closed.comp
       (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : Fin (min m n) ↦ ℝ))
   · -- Convexity is preserved by the affine pullback `y ↦ y.ofLp`.
     simpa using

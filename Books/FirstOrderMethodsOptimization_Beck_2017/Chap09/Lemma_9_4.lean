@@ -47,7 +47,7 @@ theorem bregmanDistance_lower_quadratic_bound
     simpa [ψ] using (strongConvexOn_iff_convex.mp hω.strongConvexOn)
   have hφ_convex : ConvexOn ℝ (line ⁻¹' C) φ := by
     -- Restrict the shifted convex function to the segment joining `y` and `x`.
-    simpa [φ, line] using hψ_convex.comp_affineMap line
+    simpa [φ, line] using! hψ_convex.comp_affineMap line
   have hφ_zero : (0 : ℝ) ∈ line ⁻¹' C := by
     simpa [line] using hyC
   have hφ_one : (1 : ℝ) ∈ line ⁻¹' C := by
@@ -75,7 +75,7 @@ theorem bregmanDistance_lower_quadratic_bound
     have hnorm_sq : HasDerivAt (fun s ↦ ‖line s‖ ^ (2 : ℕ)) (2 * inner ℝ y (x - y)) 0 := by
       simpa [line] using hline.norm_sq
     have hscaled := hnorm_sq.const_mul (σ / 2 : ℝ)
-    convert hscaled using 1
+    convert! hscaled using 1
     ring
   have hφ_deriv :
       HasDerivAt
@@ -84,7 +84,7 @@ theorem bregmanDistance_lower_quadratic_bound
         0 := by
     -- The shifted potential has derivative equal to the original derivative minus the quadratic
     -- correction.
-    simpa [φ, ψ] using hφω_deriv.sub hφq_deriv
+    simpa [φ, ψ] using! hφω_deriv.sub hφq_deriv
   have hsecant :
       inner ℝ (∇ (fun z ↦ (ω z).toReal) y) (x - y) - σ * inner ℝ y (x - y) ≤
         slope φ 0 1 := by

@@ -61,7 +61,7 @@ theorem source0_block_partial_gradient_sufficient_decrease_step_norm
       F x' - F xPlus ≥
         ((((1 : ℝ) / (2 * (Li i : ℝ))) *
             ‖source0_G[Li i; hcore] x' i‖ ^ (2 : ℕ) : ℝ) : EReal) := by
-    simpa [hcore, x', xPlus] using hproblem.block_partial_gradient_sufficient_decrease i x
+    simpa [hcore, x', xPlus] using! hproblem.block_partial_gradient_sufficient_decrease i x
   have hdecrease' :
       F x' - F xPlus ≥
         ((((1 : ℝ) / (2 * (Li i : ℝ))) *

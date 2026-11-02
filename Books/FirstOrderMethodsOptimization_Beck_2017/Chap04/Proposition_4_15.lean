@@ -215,7 +215,7 @@ theorem sum_negative_log_barrier_conjugate_eq
         ∑ i : Fin n, conjugate_function negative_log_barrier
           (LinearMap.toSpanSingleton ℝ ℝ (y i)) := by
     -- Rewrite the textbook barrier as a separable sum and apply Theorem 4.3.
-    simpa [sum_negative_log_barrier] using
+    simpa [sum_negative_log_barrier] using!
       (conjugate_function_separable_sum_eq_sum_conjugate_function
         (f := fun _ : Fin n ↦ negative_log_barrier)
         (h_proper := fun _ ↦ isProperExtendedRealFunction_negative_log_barrier)

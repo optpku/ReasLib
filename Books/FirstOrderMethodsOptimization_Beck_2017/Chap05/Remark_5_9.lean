@@ -52,7 +52,7 @@ private theorem hasGradientAt_negativeHalfSquaredNorm (x : E) :
     HasGradientAt (negative_half_squared_norm n) (-x) x := by
   -- Differentiate the explicit scalar multiple of `‖x‖ ^ 2`.
   rw [hasGradientAt_iff_hasFDerivAt]
-  convert (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (-(1 / 2 : ℝ)) using 1
+  convert! (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (-(1 / 2 : ℝ)) using 1
   · ext y
     rw [negativeHalfSquaredNorm_eq_neg_half_normSq]
     simp

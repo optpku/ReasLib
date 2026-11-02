@@ -266,7 +266,7 @@ theorem mem_dual_primal_y_step_of_coordinatewise_block_steps
       simp
     -- Rewrite the packaged witness into the Chapter 12.4 global step normal form.
     rw [hdup, smul_separableSum_eq_separableSum_smul]
-    simpa [L, WithLp.toLp_sub, WithLp.toLp_smul] using hq_mem_global
+    simpa [L, WithLp.toLp_sub, WithLp.toLp_smul] using! hq_mem_global
   · -- Transport the coordinate affine update equalities through `WithLp.toLp 2`.
     ext i
     simpa [L, dual_block_duplication_apply] using hq_eq i
@@ -345,7 +345,7 @@ namespace IsFastDualBlockProximalGradientPrimalTrajectory
 /-- An Algorithm 12.13 trajectory induces the canonical Algorithm 12.4 accelerated trajectory on
 the duplicated block-product model. -/
 instance instIsFastDualProximalGradientPrimalTrajectory
-    (h : IsFastDualBlockProximalGradientPrimalTrajectory f g σ y0 u y w t) :
+    [h : IsFastDualBlockProximalGradientPrimalTrajectory f g σ y0 u y w t] :
     IsFastDualProximalGradientPrimalTrajectory
       f (PiLp.separableSum g) (dual_block_duplication E p).toLinearMap σ
       (dual_block_proximal_gradient_stepsize_parameter E p σ)

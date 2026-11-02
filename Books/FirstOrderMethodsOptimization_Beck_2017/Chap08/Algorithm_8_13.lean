@@ -75,7 +75,7 @@ theorem incremental_projected_subgradient_inner_iterate_succ {m : ℕ} (C : Set 
               ((y : E) - t k • g k y (Fin.castLE (Nat.succ_le_of_lt hi) j)))
           x := by
     -- Replace the truncated count `min (i + 1) m` by `i + 1` using the bound `i < m`.
-    simpa [incremental_projected_subgradient_inner_iterate] using
+    simpa [incremental_projected_subgradient_inner_iterate] using!
       congrArg (fun F => F x) <|
         (Fin.foldl_congr
           (w := Nat.min_eq_left (Nat.succ_le_of_lt hi))
@@ -92,7 +92,7 @@ theorem incremental_projected_subgradient_inner_iterate_succ {m : ℕ} (C : Set 
           x := by
     -- The same truncation rewrite identifies stage `i` with the prefix fold over the first `i`
     -- component indices.
-    simpa [incremental_projected_subgradient_inner_iterate] using
+    simpa [incremental_projected_subgradient_inner_iterate] using!
       congrArg (fun F => F x) <|
         (Fin.foldl_congr
           (w := Nat.min_eq_left (Nat.le_of_lt hi))

@@ -53,14 +53,14 @@ theorem source0_euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCo
   letI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   have hg_convexOn : ConvexOn ℝ Set.univ g := by
     -- The coordinatewise maximum is convex on coordinates, hence also after transport to `Em`.
-    simpa [g, coordMap] using coordinatewiseMax_convexOn.comp_linearMap coordMap
+    simpa [g, coordMap] using! coordinatewiseMax_convexOn.comp_linearMap coordMap
   have hprecompose :
       ∂ h(x) = A.toEuclideanLin.dualMap '' ∂ k(A.toEuclideanLin x + toLp 2 b) := by
     have hcomp : (fun y : E ↦ g (φ y)) = fun y : E ↦ piecewiseLinearMax a b (ofLp y) := by
       funext y
       simpa [g, φ, A] using (piecewiseLinearMax_eq_coordinatewiseMax_affineValues A b y).symm
     -- Apply the owner affine chain rule once to the coordinatewise-max model.
-    simpa [h, k, hcomp, φ, g, Function.toEReal] using
+    simpa [h, k, hcomp, φ, g, Function.toEReal] using!
       (subdifferential_precompose_affineMap_eq
         (f := g.toEReal) (φ := φ) (x := x)
         (hconvex := Function.toEReal_isConvexFunction hg_convexOn)

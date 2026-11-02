@@ -80,11 +80,11 @@ public lemma continuous_real_operations_and_scalar_mul :
               Continuous (fun p : ℝ × {y : ℝ // y ≠ 0} => p.1 / p.2) ∧
                 (∀ c : ℝ, Continuous (fun x : ℝ => c * x)) := by
   constructor
-  · simpa using (continuous_fst.add continuous_snd)
+  · simpa using! (continuous_fst.add continuous_snd)
   constructor
-  · simpa using (continuous_fst.sub continuous_snd)
+  · simpa using! (continuous_fst.sub continuous_snd)
   constructor
-  · simpa using (continuous_fst.mul continuous_snd)
+  · simpa using! (continuous_fst.mul continuous_snd)
   constructor
   · simpa using (continuous_max : Continuous (fun p : ℝ × ℝ => max p.1 p.2))
   constructor
@@ -102,7 +102,7 @@ public lemma continuous_real_operations_and_scalar_mul :
     simpa using hdiv
   ·
     intro c
-    simpa using (continuous_const.mul continuous_id)
+    simpa using! (continuous_const.mul continuous_id)
 
 /- Original source contract, expressed by the canonical API below:
 lemma helperForTheorem_2_4_continuousAt_const_mul {X : Type*} [TopologicalSpace X]
@@ -222,10 +222,10 @@ public theorem continuous_projections_and_coordinate_comp :
   · intro X _ f hf
     constructor
     ·
-      simpa using
+      simpa using!
         (hf.comp (continuous_fst : Continuous (fun p : ℝ × ℝ => p.1)))
     ·
-      simpa using
+      simpa using!
         (hf.comp (continuous_snd : Continuous (fun p : ℝ × ℝ => p.2)))
 
 /- Helper for Proposition 2.8: continuity of a single monomial term. -/
@@ -436,9 +436,9 @@ public theorem continuous_in_each_variable_of_continuous (f : ℝ × ℝ → ℝ
       (∀ y : ℝ, Continuous (fun x : ℝ => f (x, y))) := by
   constructor
   · intro x
-    simpa using hf.comp (Continuous.prodMk_right x)
+    simpa using! hf.comp (Continuous.prodMk_right x)
   · intro y
-    simpa using hf.comp (Continuous.prodMk_left y)
+    simpa using! hf.comp (Continuous.prodMk_left y)
 
 /- The function `f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)`, and `0` at `(0,0)`. -/
 #check (separateContinuityExample : ℝ × ℝ → ℝ)

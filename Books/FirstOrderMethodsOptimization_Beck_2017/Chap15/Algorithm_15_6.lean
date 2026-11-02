@@ -105,11 +105,11 @@ set for `B = -I` and `c = 0`, written with the displayed linear-composite object
   · intro hz
     exact hprox.mpr (by
       simpa [μ, x, hcoeff, sub_eq_add_neg, norm_sub_rev, add_assoc, add_left_comm, add_comm]
-        using hz)
+        using! hz)
   · intro hz
     exact (by
       simpa [μ, x, hcoeff, sub_eq_add_neg, norm_sub_rev, add_assoc, add_left_comm, add_comm]
-        using hprox.mp hz)
+        using! hprox.mp hz)
 
 /-- The affine dual recursion in Algorithm 15.6(c) is the generic ADMM multiplier update
 specialized to `B = -I` and `c = 0`. -/

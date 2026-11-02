@@ -391,8 +391,9 @@ lemma mfistaCombinationObjectiveUpperBoundReal
   have hf_convex :
       f w ≤ θ * f xStar + (1 - θ) * f (x (n + 1)) := by
     -- The smooth term is convex on `Set.univ`, so it satisfies the same Jensen bound.
-    simpa [w, θ, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
-      hproblem.f_convex.2 (by simp) (by simp) hθ_nonneg hone_sub_nonneg (by nlinarith)
+    simpa only [w, smul_eq_mul] using
+      hproblem.f_convex.2 (x := xStar) (y := x (n + 1))
+        (by simp) (by simp) hθ_nonneg hone_sub_nonneg (by nlinarith)
   have hw_toReal :
       (composite_model_objective f.toEReal g w).toReal = f w + (g w).toReal := by
     rw [hw_obj, EReal.toReal_coe]
@@ -421,7 +422,7 @@ lemma mfistaConvexLinearizationDefect_nonneg
   have hφ_convex :
       ConvexOn ℝ (line ⁻¹' effective_domain f.toEReal) φ := by
     -- Restrict the real-valued model of `f` to the segment from `yI` to `xPoint`.
-    simpa [φ, line] using hconv.comp_affineMap line
+    simpa [φ, line] using! hconv.comp_affineMap line
   have hφ_zero :
       (0 : ℝ) ∈ line ⁻¹' effective_domain f.toEReal := by
     simpa [line] using interior_subset yI.2
@@ -444,7 +445,7 @@ lemma mfistaConvexLinearizationDefect_nonneg
         simpa [line] using
           (show HasDerivAt (AffineMap.lineMap (yI : E) xPoint) (xPoint - (yI : E)) (0 : ℝ) from
             AffineMap.hasDerivAt_lineMap)
-      simpa [φ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      simpa [φ, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ f (yI : E) (xPoint - (yI : E)) =
           inner ℝ (∇ f (yI : E)) (xPoint - (yI : E)) := by
@@ -453,7 +454,8 @@ lemma mfistaConvexLinearizationDefect_nonneg
             fderiv ℝ f (yI : E) (xPoint - (yI : E)) =
               inner ℝ (∇ f (yI : E)) (xPoint - (yI : E)) from
           HasGradientAt.fderiv_apply hyDiff.hasGradientAt)
-    simpa [hgrad] using hcomp
+    rw [hgrad] at hcomp
+    exact hcomp
   have hsupport :
       inner ℝ (∇ f (yI : E)) (xPoint - (yI : E)) ≤ f xPoint - f (yI : E) := by
     have hsecant :
@@ -495,7 +497,7 @@ lemma mfistaAcceptedProxGapReal
   have hxPlus :
       xPlus ∈ effective_domain g := by
     -- The prox-gradient step at the real base point always lands in `effective_domain g`.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (prox_grad_step_mem_effective_domain_g yI Lbar)
   have haccepts' :
       proximal_gradient_backtracking_B2_accepts f.toEReal g Lbar yI := by
@@ -509,7 +511,7 @@ lemma mfistaAcceptedProxGapReal
         composite_model_objective f.toEReal g xPoint -
           composite_model_objective f.toEReal g xPlus := by
     -- Specialize the fundamental prox-gradient inequality at `xPoint` and the accepted point.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (fundamental_prox_grad_inequality
         (f := f.toEReal) (g := g) xPoint yI Lbar haccepts')
   have hdefect_nonneg :
@@ -795,7 +797,7 @@ lemma mfistaCurrentStepGapUpperBound
       exact EReal.coe_le_coe_iff.mp hchooseE
     simpa [mfistaObjectiveEqReal_of_memEffectiveDomain (hproblem := hproblem) hxnext_eff,
       mfistaObjectiveEqReal_of_memEffectiveDomain (hproblem := hproblem) hzsucc_eff,
-      EReal.toReal_coe] using hchoose_real'
+      EReal.toReal_coe] using! hchoose_real'
   have hsubtract :
       (composite_model_objective f.toEReal g w).toReal -
           (composite_model_objective f.toEReal g (z (n + 1))).toReal ≤
@@ -1118,7 +1120,7 @@ lemma mfistaEnergyStep
           (2 / (L n : ℝ)) * fista_momentum_sequence n ^ (2 : ℕ) * vR (n + 1) := by
     -- Compose the raw balance with the one-line denominator transport.
     nlinarith [hbalance, htransport]
-  simpa [ER] using hfinal
+  simpa [ER] using! hfinal
 
 /-- Theorem 10.40: under Assumption 10.31, any MFISTA trajectory whose curvature estimates are
 chosen either by the constant rule `L_k = L_f` with `α = 1` or by backtracking procedure B3 with

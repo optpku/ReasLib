@@ -119,7 +119,7 @@ private lemma lpPairingDual_one_operatorNorm_eq_linf (a : WithLp (⊤ : ENNReal)
         intro i hi
         gcongr
         rw [Pi.norm_def]
-        simpa using
+        simpa using!
           (@Finset.le_sup NNReal ι inferInstance inferInstance Finset.univ
             (fun j : ι ↦ ‖ofLp a j‖₊) i (Finset.mem_univ i))
       _ = ∑ i, ‖ofLp a‖ * ‖ofLp x i‖ := by
@@ -421,7 +421,7 @@ lemma owner_step_eq_coordinate_step_of_not_differentiable
       have hfcomp :
           DifferentiableAt ℝ
             (f ∘ (coordToL2ContinuousLinearEquiv (ι := ι))) x := by
-        simpa only [Function.comp_apply, coordToL2ContinuousLinearEquiv_apply] using hf₁
+        simpa only [Function.comp_apply, coordToL2ContinuousLinearEquiv_apply] using! hf₁
       have hfout :=
         ((coordToL2ContinuousLinearEquiv (ι := ι)).comp_right_differentiableAt_iff
           (f := f) (x := x)).1 hfcomp
@@ -497,7 +497,7 @@ lemma coordinate_maximizers_imply_owner_admissibility
             (x := non_euclidean_gradient_method f₁ counterpart L (coordToL1 xInit) k)).2
               (by
                 simpa only [coordToL2ContinuousLinearEquiv_apply] using (h k).1)
-        simpa only [Function.comp_apply, coordToL2ContinuousLinearEquiv_apply] using hfcomp),
+        simpa only [Function.comp_apply, coordToL2ContinuousLinearEquiv_apply] using! hfcomp),
       coordinate_counterpart_rule_mem_primalCounterparts_at_point f iSel k
         (non_euclidean_gradient_method f₁ counterpart L (coordToL1 xInit) k) (h k).1 (h k).2
     ⟩

@@ -653,7 +653,7 @@ theorem hasFDerivWithinAt_hasPartialDerivWithinAt
     HasPartialDerivWithinAt E f x₀ j
       (f' (standardBasisVectorEuclidean n j)) := by
   refine ⟨hx₀, ?_⟩
-  simpa [partialDifferenceQuotientWithin] using
+  simpa [partialDifferenceQuotientWithin] using!
     (hasDirectionalDerivWithinAt_eq_fderiv
       (x₀ := x₀)
       (v := standardBasisVectorEuclidean n j)
@@ -763,7 +763,7 @@ theorem hasFDerivWithinAt_directionalDeriv_eq_sum_partial
       simpa using hE
     have hs_mem : s ∈ 𝓝 (0 : ℝ) := by
       have hcont : ContinuousAt (fun t : ℝ => x₀ + t • e_j) 0 := by
-        simpa [e_j] using
+        simpa [e_j] using!
           (continuous_const.add (continuous_id.smul continuous_const)).continuousAt
       simpa [s] using hcont.preimage_mem_nhds hE0
     have hderivAtL : HasDerivAt g (L j) 0 := hderivWithinL.hasDerivAt hs_mem

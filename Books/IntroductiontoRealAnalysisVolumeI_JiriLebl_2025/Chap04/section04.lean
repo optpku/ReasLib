@@ -88,7 +88,7 @@ lemma inverse_derivative_at {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0 : ℝ}
       have hcont :=
         (continuous_subtype_val : Continuous fun x : I => (x : ℝ)).comp
           (e.symm.continuous)
-      simpa using hcont.continuousAt
+      simpa using! hcont.continuousAt
     have hcont_restrict :
         ContinuousAt (Set.restrict J g) ⟨f x0, hx0J⟩ := by
       simpa [hRestr'] using hcont_sub
@@ -106,7 +106,7 @@ lemma inverse_derivative_at {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0 : ℝ}
         simp [f'equiv, ContinuousLinearEquiv.unitsEquivAut, mul_comm,
           ContinuousLinearMap.smulRight_apply]
       -- transport the base point using `hx0'`
-      simpa [hlin, hx0'] using h
+      simpa [hlin, hx0'] using! h
     have hF :=
       (HasFDerivWithinAt.of_local_left_inverse (hg_cont.tendsto_nhdsWithin hg_maps)
         hderivCL hx0J hfg)
@@ -619,7 +619,7 @@ theorem nth_root_exists_unique_and_deriv (n : ℕ) (hn : 0 < n) (x : ℝ)
     have huniqDiff : UniqueDiffWithinAt ℝ (Set.Ioi 0) t :=
       IsOpen.uniqueDiffWithinAt isOpen_Ioi ht
     have hdiff : DifferentiableWithinAt ℝ (fun u : ℝ => u) (Set.Ioi 0) t := by
-      simpa using
+      simpa using!
         (differentiableWithinAt_id :
           DifferentiableWithinAt ℝ id (Set.Ioi 0) t)
     have hmain :=
@@ -785,7 +785,7 @@ theorem cube_inverse_not_differentiable_at_zero :
       have hg' : HasDerivAt e.symm (deriv e.symm 0) (f 0) := by
         simpa [hf0] using hg.hasDerivAt
       have := hg'.comp 0 hderiv_at_zero
-      simpa [hf0, f] using this
+      simpa [hf0, f] using! this
     have hid : HasDerivAt (fun x : ℝ => e.symm (f x)) 1 0 := by
       simpa [hcomp_fun] using (hasDerivAt_id' (0 : ℝ))
     have : (0 : ℝ) = 1 := hchain.unique hid

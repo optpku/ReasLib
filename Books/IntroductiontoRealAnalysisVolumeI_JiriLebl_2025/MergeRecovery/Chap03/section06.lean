@@ -668,7 +668,7 @@ theorem monotone_range_interval_iff_continuous {I : Set ℝ} (hI : I.OrdConnecte
             ContinuousWithinAt Subtype.val Set.univ c)
           (by intro x hx; simp [x.property])
       have hcont_restrict : ContinuousAt (fun x : I => g x) c := by
-        simpa [ContinuousWithinAt, nhdsWithin_univ] using hcomp
+        simpa [ContinuousWithinAt, nhdsWithin_univ] using! hcomp
       have hfg : (fun x : I => g x) = f := by
         funext x; simp [g, x.property]
       simpa [hfg] using hcont_restrict
@@ -735,7 +735,7 @@ theorem monotone_range_interval_iff_continuous {I : Set ℝ} (hI : I.OrdConnecte
       have hneq : a ≠ g c := by
         intro h
         apply hleft_fail
-        simpa [h, a] using hleft_limit
+        simpa [h, a] using! hleft_limit
       have ha_lt_gc : a < g c := lt_of_le_of_ne ha_le_gc hneq
       obtain ⟨y, hay, hyc⟩ := exists_between ha_lt_gc
       have hy_not : y ∉ Set.range f := by
@@ -798,7 +798,7 @@ theorem monotone_range_interval_iff_continuous {I : Set ℝ} (hI : I.OrdConnecte
       have hneq : b ≠ g c := by
         intro h
         apply hright_fail
-        simpa [h, b] using hright_limit
+        simpa [h, b] using! hright_limit
       have gc_lt_b : g c < b := lt_of_le_of_ne hgc_le_b hneq.symm
       obtain ⟨y, hyc, hyb⟩ := exists_between gc_lt_b
       have hy_not : y ∉ Set.range f := by
@@ -1018,7 +1018,7 @@ lemma example_3_6_5 :
         have hpos : 0 < 1 - ck := by linarith
         exact ne_of_gt hpos
       have hcont := (continuousAt_const.sub continuousAt_id).inv₀ hneq
-      simpa [one_div, ck, c] using hcont
+      simpa [one_div, ck, c] using! hcont
     have hpowpos : 0 < (1 / 2 : ℝ) ^ k.succ := by positivity
     set ε : ℝ := (1 / 2 : ℝ) ^ k.succ / 2
     have hεpos : 0 < ε := by
@@ -1268,7 +1268,7 @@ lemma example_3_6_7 :
           have hx0 : ¬ x < 0 := not_lt.mpr (le_of_lt hx)
           simp [h, hx0]
         have hlin : ContinuousAt (fun x : ℝ => x - 1) y := by
-          simpa [sub_eq_add_neg] using
+          simpa [sub_eq_add_neg] using!
             (continuousAt_id.add (continuousAt_const : ContinuousAt (fun _ : ℝ => (-1 : ℝ)) y))
         have hlim : Tendsto h (nhds y) (nhds (y - 1)) :=
           (tendsto_congr' heq).2 hlin.tendsto
@@ -1281,10 +1281,10 @@ lemma example_3_6_7 :
         intro y
         rcases y.property with hyneg | hyge
         · have hycont : ContinuousAt h (y : ℝ) := h_cont_neg hyneg
-          simpa [h] using hycont.comp continuous_subtype_val.continuousAt
+          simpa [h] using! hycont.comp continuous_subtype_val.continuousAt
         · have hypos : 0 < (y : ℝ) := by linarith
           have hycont : ContinuousAt h (y : ℝ) := h_cont_pos hypos
-          simpa [h] using hycont.comp continuous_subtype_val.continuousAt
+          simpa [h] using! hycont.comp continuous_subtype_val.continuousAt
       simpa [h] using hcont
 
 end Section06

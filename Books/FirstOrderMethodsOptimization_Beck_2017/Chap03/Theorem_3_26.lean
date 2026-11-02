@@ -276,7 +276,7 @@ theorem combined_residual_bound_of_penalized_bound
         (((fOpt : EReal) + (((negPerturbationDualPair yStar zStar) (u, t) : ℝ) : EReal)).toReal)
           ≤ (f xTilde).toReal := by
       exact EReal.toReal_le_toReal hLowerE (by simp) hfTilde_ne_top
-    simpa using hLowerToReal
+    simpa using! hLowerToReal
   have hPairEval :
       ((negPerturbationDualPair yStar zStar) (u, t) : ℝ) =
         -(inner ℝ (inequalityMultiplierVec yStar) u) -

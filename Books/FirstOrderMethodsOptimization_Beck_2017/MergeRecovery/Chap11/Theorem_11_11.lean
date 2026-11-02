@@ -579,13 +579,13 @@ lemma source0_rbpgExpectedObjectiveGap_le_expectedLyapunov
     -- Any real observable of the finite joint state `(ξ_{n-1}, i_n)` is integrable.
     have hφGap_int : Integrable φGap (μ.map joint) := by
       exact Integrable.of_finite
-    simpa [joint, φGap] using hφGap_int.comp_measurable hjoint_meas
+    simpa [joint, φGap] using! hφGap_int.comp_measurable hjoint_meas
   have hlyap_joint_int :
       Integrable (fun ω ↦ ψLyap (history ω) (sampled_block n ω)) μ := by
     -- The same finite-range argument gives integrability of the Lyapunov observable.
     have hφLyap_int : Integrable φLyap (μ.map joint) := by
       exact Integrable.of_finite
-    simpa [joint, φLyap] using hφLyap_int.comp_measurable hjoint_meas
+    simpa [joint, φLyap] using! hφLyap_int.comp_measurable hjoint_meas
   have hshift_int : Integrable shiftedObjective μ := by
     -- Transport integrability back to the realized pathwise shifted objective.
     rw [hshift_repr]
@@ -1440,7 +1440,7 @@ lemma source0_rbpgOneBlockCompositeObjectiveUpper
   have hy_disp : yi - xk i = (-(1 / (Li i : ℝ)) : ℝ) • gi := by
     simpa [neg_smul] using hy_disp_neg
   have hxNext_eff : xNext ∈ effective_domain (separableSum g) := by
-    simpa [xNext] using hxNext
+    simpa [xNext] using! hxNext
   have hyNext_eff :
       block_coordinate_update xk i (yi - xk i) ∈ effective_domain (separableSum g) := by
     simpa [xNext, hy_disp] using hxNext_eff
@@ -1533,7 +1533,7 @@ lemma source0_rbpgOneBlockCompositeObjectiveUpper
             inner ℝ (block_gradient i xk - gi) (xStar i - xk i) -
             ((1 : ℝ) / (2 * (Li i : ℝ))) * ‖gi‖ ^ (2 : ℕ) := by
       have hsum0 := add_le_add hdescent hsupport''
-      convert hsum0 using 1 <;> ring_nf
+      convert! hsum0 using 1 <;> (try field_simp [hLi_pos.ne']) <;> ring
     dsimp [extra]
     linarith [hsum]
   have hreal' :
@@ -2186,7 +2186,7 @@ lemma source0_rbpgExpectedLyapunovStepRecursion
     -- Any real observable of the finite joint state `(ξ₀, …, ξ_{n-1}, i_n)` is integrable.
     have hfinite_int : Integrable jointCurrentLyapGap (μ.map joint) := by
       exact Integrable.of_finite
-    simpa [joint, jointCurrentLyapGap] using hfinite_int.comp_measurable hjoint_meas
+    simpa [joint, jointCurrentLyapGap] using! hfinite_int.comp_measurable hjoint_meas
   have hdet_bound :
       μ[fun ω ↦ avgLyapNext (history ω)] ≤
         μ[fun ω ↦ currentLyapGap (history ω) (sampled_block n ω)] := by
@@ -2246,7 +2246,7 @@ lemma source0_rbpgExpectedLyapunovStepRecursion
               (composite_model_objective f (separableSum g) x).toReal - FOpt)
           hω
     rw [hrepr]
-    simpa [joint] using hfinite_int.comp_measurable hjoint_meas
+    simpa [joint] using! hfinite_int.comp_measurable hjoint_meas
   have hcurrentObjective_int : Integrable currentObjective μ := by
     -- The current objective value is also a finite joint observable.
     have hfinite_int : Integrable jointCurrentObjective (μ.map joint) := by
@@ -2262,7 +2262,7 @@ lemma source0_rbpgExpectedLyapunovStepRecursion
       simpa [currentObjective, detCurrent, history] using
         congrArg (fun x ↦ (composite_model_objective f (separableSum g) x).toReal) hω
     rw [hrepr]
-    simpa [joint, jointCurrentObjective] using hfinite_int.comp_measurable hjoint_meas
+    simpa [joint, jointCurrentObjective] using! hfinite_int.comp_measurable hjoint_meas
   have hshiftedCurrentObjective_int : Integrable shiftedCurrentObjective μ := by
     -- Subtracting the constant optimal value preserves integrability of the current objective.
     exact hcurrentObjective_int.sub (integrable_const FOpt)

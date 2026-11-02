@@ -274,7 +274,7 @@ theorem two_dimensional_total_variation_difference_adjoint_apply
         (if h : 0 < j.1 then z.fst i ⟨j.1 - 1, by omega⟩ else 0) -
         (if h : 0 < i.1 then z.snd ⟨i.1 - 1, by omega⟩ j else 0) := by
   -- Read off the coordinate formula from the global adjoint identification.
-  simpa [zero_padded_divergence, pred_sub_index] using
+  simpa [zero_padded_divergence, pred_sub_index] using!
     congr_fun (congr_fun
       (adjoint_eq_zero_padded_divergence m n z) i) j
 
@@ -289,7 +289,7 @@ formula `p_{i,j} + q_{i,j} - p_{i,j-1} - q_{i-1,j}` with zero boundary extension
         (if h : i.1 < m - 1 then q ⟨i.1, h⟩ j else 0) -
         (if h : 0 < j.1 then p i ⟨j.1 - 1, by omega⟩ else 0) -
         (if h : 0 < i.1 then q ⟨i.1 - 1, by omega⟩ j else 0) := by
-  simpa only using
+  simpa only using!
     two_dimensional_total_variation_difference_adjoint_apply m n (toLp 2 (p, q)) i j
 
 end

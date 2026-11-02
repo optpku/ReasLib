@@ -546,7 +546,7 @@ lemma differentiableAt_primalConjugate_of_proper_closed_strongConvexOn
       have htoDual :
           DifferentiableAt ℝ toDualCLM g :=
         toDualCLM.differentiableAt
-      simpa [toDualCLM] using hdual.comp g htoDual
+      simpa [toDualCLM] using! hdual.comp g htoDual
   exact hcomp
 
 /-- Helper for Text 9.4: pulling back the bidual evaluation functional along the Riesz map gives
@@ -578,7 +578,7 @@ lemma primalConjugate_convex
       is_convex_function
         (fun x : E ↦ conjugate_function f (dualToLinear x + 0)) :=
       is_convex_function_precompose_linearMap_add hconv dualToLinear 0
-  simpa [conjugate_function_primal, dualToLinear] using hcomp
+  simpa [conjugate_function_primal, dualToLinear] using! hcomp
 
 /-- Helper for Text 9.4: for finite `c` and non-`⊥` summands, the equality `c = a + b` can be
 rewritten as `a = c - b`. -/

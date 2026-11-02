@@ -39,7 +39,7 @@ class IsSublevelDistanceBoundedSmoothConvexMinimizationProblem
 /-- In Definition 10.65, the real-valued objective is convex on the whole space. -/
 instance instFactConvexOnUnivOfIsSublevelDistanceBoundedSmoothConvexMinimizationProblem
     {f : E → ℝ} {XStar : Set E} {fOpt : ℝ} {Lf : NNReal}
-    (h : IsSublevelDistanceBoundedSmoothConvexMinimizationProblem f XStar fOpt Lf) :
+    [h : IsSublevelDistanceBoundedSmoothConvexMinimizationProblem f XStar fOpt Lf] :
     Fact (ConvexOn ℝ Set.univ f) :=
   ⟨h.f_convex⟩
 

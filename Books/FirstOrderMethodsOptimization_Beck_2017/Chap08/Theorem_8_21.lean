@@ -373,7 +373,7 @@ theorem convex_feasibility_max_distance_problem_on_univ :
     refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
     · intro y hy
       simp
-    · simpa [effective_domain] using hconvOn
+    · simpa [effective_domain] using! hconvOn
   · -- The real-valued objective is finite everywhere, so the effective domain is all of `E`.
     intro y hy
     simp [effective_domain]
@@ -610,7 +610,7 @@ theorem greedy_projection_method_best_max_distance_le
         (S := S))
       hsubgrad' hpolyak' k
   simpa [htraj, convex_feasibility_max_distance_apply,
-    convex_feasibility_max_distance_subgradient_norm_bound_on_univ_L_f (S := S)] using hrate
+    convex_feasibility_max_distance_subgradient_norm_bound_on_univ_L_f (S := S)] using! hrate
 
 end
 

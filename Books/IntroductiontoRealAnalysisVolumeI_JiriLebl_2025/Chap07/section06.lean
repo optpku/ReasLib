@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.ODE.PicardLindelof
 public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.ODE.ExistUnique
 
 @[expose] public section
 
@@ -187,7 +188,7 @@ theorem metric_picard_existence_uniqueness
       have hzJ : z ∈ Set.Icc c d := hclosedBall_subset hz
       have htI : t ∈ Set.Icc a b := hsubset_big ht
       have h := hF_lip t htI y hyJ z hzJ
-      simpa [Real.dist_eq, K] using h
+      convert! h using 1 <;> simp [Real.dist_eq, K]
     · intro x hx
       have hxJ : x ∈ Set.Icc c d := hclosedBall_subset hx
       have hmap :
@@ -203,7 +204,7 @@ theorem metric_picard_existence_uniqueness
       have hxJ : x ∈ Set.Icc c d := hclosedBall_subset hx
       have hM' : ‖F t x‖ ≤ M := hF_bound t htI x hxJ
       have hMB : ‖F t x‖ ≤ B := by linarith
-      simpa [Lnorm] using hMB
+      convert! hMB using 1
     · have hle : hbig ≤ αy / B := by
         simp [hbig_def]
       have hmax :
@@ -221,7 +222,8 @@ theorem metric_picard_existence_uniqueness
       have hprod' :
           (Lnorm : ℝ) * max ((x₀ + hbig) - (t₀ : ℝ)) ((t₀ : ℝ) - (x₀ - hbig))
             ≤ (aBall : ℝ) := by
-        simpa [Lnorm, aBall, hmax] using hprod
+        rw [hmax]
+        convert! hprod using 1
       simpa using hprod'
   -- Construct the Picard fixed point on the big interval.
   have hx_init : y₀ ∈ Metric.closedBall y₀ ((0 : ℝ)) := by simp
@@ -246,7 +248,8 @@ theorem metric_picard_existence_uniqueness
       ∀ t ∈ Set.Icc (x₀ - hbig) (x₀ + hbig), f t ∈ Set.Icc c d := by
     intro t ht
     have ht' : f t ∈ Metric.closedBall y₀ αy := by
-      simpa [f] using (αsol.compProj_mem_closedBall hIPL.mul_max_le (t := t))
+      have hmem := αsol.compProj_mem_closedBall hIPL.mul_max_le (t := t)
+      exact hmem
     exact hclosedBall_subset ht'
   have hf_range :
       ∀ t ∈ Set.Icc (x₀ - h) (x₀ + h), f t ∈ Set.Icc c d := by
@@ -297,7 +300,7 @@ theorem metric_picard_existence_uniqueness
     intro y hy z hz
     have htI : t ∈ Set.Icc a b := hsubset (Set.Ioo_subset_Icc_self ht)
     have hdist := hF_lip t htI y hy z hz
-    simpa [Real.dist_eq, K] using hdist
+    convert! hdist using 1 <;> simp [Real.dist_eq, K]
   have hf_deriv_Ioo :
       ∀ t ∈ Set.Ioo (x₀ - h) (x₀ + h), HasDerivAt f (F t (f t)) t := by
     intro t ht

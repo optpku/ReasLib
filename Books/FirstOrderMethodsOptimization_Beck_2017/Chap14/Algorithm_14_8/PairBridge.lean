@@ -106,16 +106,16 @@ instance twoBlockAlternatingMinimizationSpaceNormedAddCommGroup :
       simpa [two_block_alternating_minimization_space] using
         (inferInstance : NormedAddCommGroup E1)
   | 1 => by
-      simpa [two_block_alternating_minimization_space] using
+      simpa [two_block_alternating_minimization_space] using!
         (inferInstance : NormedAddCommGroup E2)
 
 instance twoBlockAlternatingMinimizationSpaceNormedSpace :
     (i : Fin 2) → NormedSpace ℝ (two_block_alternating_minimization_space E1 E2 i)
   | 0 => by
-      simpa [two_block_alternating_minimization_space] using
+      simpa [two_block_alternating_minimization_space] using!
         (inferInstance : NormedSpace ℝ E1)
   | 1 => by
-      simpa [two_block_alternating_minimization_space] using
+      simpa [two_block_alternating_minimization_space] using!
         (inferInstance : NormedSpace ℝ E2)
 
 variable {E : Type u} {V : Type u}

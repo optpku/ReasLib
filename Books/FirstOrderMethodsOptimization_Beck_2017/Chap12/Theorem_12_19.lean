@@ -159,7 +159,7 @@ private lemma reducedStronglyConvex
     simpa using h_problem.g_convex 0
   have hF_strong : is_strongly_convex_function F (σ : ℝ) := by
     -- The reduced sum inherits the same modulus because `g₁` is convex.
-    simpa [composite_model_objective_apply] using
+    simpa [composite_model_objective_apply] using!
       is_strongly_convex_function_add_of_is_convex_function
         hf_strong
         hg1_convex
@@ -201,7 +201,7 @@ theorem toReducedProblem
             hxHat_f
             (hxHat_g 0)
   · -- Lower semicontinuity is preserved under `EReal` addition once both summands avoid `⊥`.
-    simpa [composite_model_objective_apply] using
+    simpa [composite_model_objective_apply] using!
       h_problem.f_closed.add'
         (h_problem.g_closed 0)
         (fun x ↦ EReal.continuousAt_add
@@ -1062,14 +1062,14 @@ private lemma existsReducedPrimalMinimizer
     exact ⟨σ.2, hRed.ne_bot, hRed.f_strongly_convex⟩
   have hpRed_strong : is_strongly_convex_function pRed (σ : ℝ) := by
     -- Adding the convex second block preserves the strong-convexity modulus.
-    simpa [composite_model_objective_apply] using
+    simpa [composite_model_objective_apply] using!
       is_strongly_convex_function_add_of_is_convex_function
         hF_strong
         hRed.g_convex
         (fun x ↦ hRed.g_proper.ne_bot x)
   have hpRed_closed : LowerSemicontinuous pRed := by
     -- Lower semicontinuity is also preserved under the pointwise sum.
-    simpa [composite_model_objective_apply] using
+    simpa [composite_model_objective_apply] using!
       hRed.f_closed.add'
         hRed.g_closed
         (fun x ↦

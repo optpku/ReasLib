@@ -35,7 +35,7 @@ private theorem l1Norm_convexOn : ConvexOn ℝ Set.univ (fun y : E ↦ ‖y‖�
     ((WithLp.linearEquiv (1 : ENNReal) ℝ (Fin n → ℝ)).symm.toLinearMap).comp
       ((WithLp.linearEquiv (2 : ENNReal) ℝ (Fin n → ℝ)).toLinearMap)
   have hconv : ConvexOn ℝ Set.univ (fun y : E ↦ ‖l1Map y‖) := by
-    simpa using convexOn_univ_norm.comp_linearMap l1Map
+    simpa using! convexOn_univ_norm.comp_linearMap l1Map
   simpa [EuclideanSpace.l1Norm, l1Map] using hconv
 
 /-- Definition 3.19: a point `x` is stationary for the `ℓ₁`-regularized

@@ -145,7 +145,7 @@ lemma strongly_convex_support_at_optimal_point
         (EReal.add_ne_top_iff_of_ne_bot_of_ne_top (EReal.coe_ne_bot _) (EReal.coe_ne_top _)).1
           (ne_of_lt hy)
     · intro hy
-      simpa [fShift] using EReal.add_lt_top (ne_of_lt hy) (EReal.coe_ne_top _)
+      simpa [fShift] using! EReal.add_lt_top (ne_of_lt hy) (EReal.coe_ne_top _)
   have hne_bot_shift : ∀ y, fShift y ≠ ⊥ := by
     intro y
     simpa [fShift, EReal.add_ne_bot_iff] using
@@ -382,7 +382,7 @@ lemma condexp_inner_of_aestronglyMeasurable_right
     μ[(fun ω ↦ inner ℝ (u ω) (v ω)) | m] =ᵐ[μ]
       fun ω ↦ inner ℝ (μ[u | m] ω) (v ω) := by
   -- This is exactly the Mathlib pull-out theorem specialized to the real inner product.
-  simpa [innerSL_apply_apply] using
+  simpa [innerSL_apply_apply] using!
     (MeasureTheory.condExp_bilin_of_aestronglyMeasurable_right
       (innerSL ℝ) hv huv hu)
 
@@ -423,7 +423,7 @@ lemma stochastic_iterate_aestronglyMeasurable
       -- Rewrite the recursive update into the measurable projection map applied above.
       refine hproj.congr ?_
       filter_upwards with ω
-      simpa [P] using
+      simpa [P] using!
         (stochastic_projected_subgradient_method_iterate_succ
           C h_problem.feasible_nonempty h_problem.feasible_closed
           h_problem.feasible_convex g t x0 n ω)
@@ -537,7 +537,7 @@ lemma stochastic_iterate_sqdist_integrable
   induction n with
   | zero =>
       -- The initial squared distance is a constant random variable.
-      simpa using integrable_const (‖(x0 : E) - xStar‖ ^ (2 : ℕ) : ℝ)
+      simpa using! integrable_const (‖(x0 : E) - xStar‖ ^ (2 : ℕ) : ℝ)
   | succ n ih =>
       have hbound_int :
           Integrable
@@ -668,7 +668,7 @@ private lemma condexp_iterate_scalar_comp_eq_self
         (fun ω ↦ φ (x̄[n] ω)) μ := by
     -- Re-express the scalar observable as a composition through the iterate-generated sigma
     -- algebra, so the conditional expectation can be identified with the observable itself.
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       (hφ.aestronglyMeasurable.comp_ae_measurable' hx_ae)
   exact MeasureTheory.condExp_of_aestronglyMeasurable' hm hcomp_meas h_int
 
@@ -1016,7 +1016,7 @@ lemma conditional_projected_sqdist_le_of_strongly_convex_support
       h_problem g t x0 h_oracle n hxStar
   have hrawRhs_int : Integrable rawRhs μ := by
     -- Every term in the raw pathwise square expansion is integrable.
-    simpa [rawRhs] using
+    simpa [rawRhs] using!
       (stochastic_iterate_sqdist_integrable
         h_problem g t x0 h_oracle hxStar n).sub
         (hinner_int.const_mul (2 * t n)) |>.add

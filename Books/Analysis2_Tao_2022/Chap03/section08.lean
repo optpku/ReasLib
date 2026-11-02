@@ -79,7 +79,7 @@ private lemma helperForText_3_8_1_dist_mkOfCompact_lt
   let g : BoundedContinuousFunction (Set.Icc a b) ℝ :=
     BoundedContinuousFunction.mkOfCompact (p.toContinuousMapOn (Set.Icc a b))
   have hdist_toContinuousMap : dist g.toContinuousMap f.toContinuousMap < ε := by
-    simpa [g, dist_eq_norm] using hnorm
+    simpa [g, dist_eq_norm] using! hnorm
   have hdist : dist g f < ε := by
     simpa [BoundedContinuousFunction.dist_toContinuousMap] using hdist_toContinuousMap
   simpa [g] using hdist
@@ -439,7 +439,7 @@ theorem convolution_basic_properties
       MeasureTheory.convolution_smul (L := L) (μ := MeasureTheory.MeasureSpace.volume)
         (f := f) (g := g) (y := c)
     have hconv_smul_x := congrArg (fun F : ℝ → ℝ => F x) hconv_smul
-    simpa [L, Pi.smul_apply] using hconv_smul_x
+    simpa [L, Pi.smul_apply] using! hconv_smul_x
   have hsmul_left :
       ∀ c x : ℝ,
         ((fun t => c * f t) ⋆[ContinuousLinearMap.mul ℝ ℝ] g) x = c * (f ⋆[ContinuousLinearMap.mul ℝ ℝ] g) x := by
@@ -448,7 +448,7 @@ theorem convolution_basic_properties
       MeasureTheory.smul_convolution (L := L) (μ := MeasureTheory.MeasureSpace.volume)
         (f := f) (g := g) (y := c)
     have hsmul_conv_x := congrArg (fun F : ℝ → ℝ => F x) hsmul_conv
-    simpa [L, Pi.smul_apply] using hsmul_conv_x
+    simpa [L, Pi.smul_apply] using! hsmul_conv_x
   refine ⟨⟨hcont, hcomp⟩, hcomm, hadd, ?_⟩
   intro c x
   constructor

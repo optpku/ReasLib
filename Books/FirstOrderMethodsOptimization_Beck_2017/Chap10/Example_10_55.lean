@@ -48,7 +48,7 @@ theorem absolute_value_sqrt_smoothing_is_smooth_approximation_nonneg
         1
         μ :=
     norm_smooth_approximation_is_smooth_approximation μ
-  simpa [Real.norm_eq_abs] using happrox.toNonneg
+  simpa [Real.norm_eq_abs] using! happrox.toNonneg
 
 -- Proof sketch: start from the positive-parameter statement in Example 10.50 and coerce the
 -- error parameter `log 2` from `PosReal` to `NNReal` via `IsSmoothApproximation.toNonneg`.
@@ -62,7 +62,7 @@ theorem absolute_value_log_sum_exp_smoothing_is_smooth_approximation_nonneg
       1
       (log_cardinality_nonneg (show 0 < 2 by decide))
       μ := by
-  simpa [log_cardinality_posreal, log_cardinality_nonneg] using
+  simpa [log_cardinality_posreal, log_cardinality_nonneg] using!
     (absolute_value_log_sum_exp_smoothing_is_smooth_approximation μ).toNonneg
 
 -- Proof sketch: specialize the chapter owner theorem `norm_huber_is_smooth_approximation` from
@@ -90,7 +90,7 @@ theorem absolute_value_huber_smoothing_is_smooth_approximation_nonneg
         ((1 : PosReal) / (1 + 1))
         μ :=
     norm_huber_is_smooth_approximation μ
-  simpa [Real.norm_eq_abs, hhalf] using happrox.toNonneg
+  simpa [Real.norm_eq_abs, hhalf] using! happrox.toNonneg
 
 -- Proof sketch: the square-root gap
 -- `|x| - (sqrt (|x|^2 + μ^2) - μ)` tends to `μ` along rays, so any admissible nonnegative error
@@ -226,7 +226,7 @@ theorem absolute_value_log_sum_exp_smoothing_parameter_lower_bound_half
         1
         βpos
         μ := by
-    simpa [βpos] using happrox
+    simpa [βpos] using! happrox
   have hlog_le : Real.log 2 ≤ (β : ℝ) := by
     exact (absolute_value_log_sum_exp_smoothing_parameter_lower_bounds μ 1 βpos happroxPos).2
   -- The standard estimate `1 / 2 ≤ log 2` finishes the comparison.

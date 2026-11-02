@@ -54,7 +54,7 @@ theorem source0_qualification_nonempty_iff_exists_mem_intrinsicInterior
 namespace IsDualBlockProximalGradientProblem
 
 /- Assumption 12.14 canonically provides properness of the primal term `f`. -/
-instance instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem
+def instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem
     {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}
     (h : IsDualBlockProximalGradientProblem f g σ) :
     IsProperExtendedRealFunction f :=

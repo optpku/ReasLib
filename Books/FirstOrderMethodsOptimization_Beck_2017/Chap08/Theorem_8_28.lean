@@ -584,7 +584,7 @@ theorem projected_subgradient_best_and_average_value_gap_le_of_dynamic_stepsize
     -- Jensen applies to the effective-domain center of mass of the iterates.
     rw [projected_subgradient_stepsize_average_iterate_eq_centerMass
       (h_problem := h_problem) (g := g) (t := t) (x0 := x0) k]
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       hConvToReal.map_centerMass_le
         (t := Finset.range (k + 1)) (w := fun n ↦ t n) (p := fun n ↦ x̄[n])
         (fun n _ ↦ hStepsize_nonneg n) hTk_pos hMemDomain

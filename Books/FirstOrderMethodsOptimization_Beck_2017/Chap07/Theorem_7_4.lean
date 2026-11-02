@@ -8,6 +8,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+set_option maxHeartbeats 2000000
+
 open Matrix
 open scoped Matrix
 
@@ -522,7 +524,7 @@ lemma block_sign_conjugate_symmetric_dilation_eq_neg
     block_sign_matrix * symmetric_dilation X * block_sign_matrixᵀ =
       - symmetric_dilation X := by
   -- Transport the block sign computation through the fixed `finSumFinEquiv` reindexing.
-  simpa [block_sign_matrix, symmetric_dilation] using
+  simpa [block_sign_matrix, symmetric_dilation] using!
     congrArg (Matrix.reindex finSumFinEquiv finSumFinEquiv)
       (block_sign_conjugate_block_symmetric_dilation_eq_neg (m := m) (n := n) X)
 
@@ -717,7 +719,7 @@ lemma symmetric_dilation_spectrum_eq_reverse_neg
     -- The block-sign involution orthogonally conjugates the dilation to its negative.
     apply symmetric_eigenvalue_function_eq_of_orthogonal_conjugate A negA block_sign_matrix
       block_sign_matrix_transpose_mul_self
-    simpa [A, negA] using
+    simpa [A, negA] using!
       (block_sign_conjugate_symmetric_dilation_eq_neg (m := m) (n := n) X).symm
   -- Compare the direct description of the negated ordered spectrum with the block-sign conjugacy.
   calc
@@ -764,7 +766,7 @@ lemma symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum
               ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ)) *
             ((A : symmetricMatrices (m + n)) :
               Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) := by
-    simpa [A] using
+    simpa [A] using!
       congrArg
         (fun M : Matrix (Fin (m + n)) (Fin (m + n)) ℝ ↦
           Matrix.trace
@@ -1713,7 +1715,7 @@ lemma symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal
             ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
               Matrix.diagonal (symmetric_eigenvalue_function A) *
               ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ)))) := by
-            simpa [A] using
+            simpa [A] using!
               congrArg
                 (fun M : Matrix (Fin (m + n)) (Fin (m + n)) ℝ ↦ Matrix.charpoly (M * M)) hQ
     _ = Matrix.charpoly
@@ -1813,7 +1815,7 @@ lemma symmetric_dilation_square_rank_le_twice_min
       (symmetric_dilation X * symmetric_dilation X).rank
         = (Matrix.diagonal
             (symmetric_eigenvalue_function (symmetric_dilation_square_symmetricMatrix X))).rank := by
-              simpa using
+              simpa using!
                 symmetric_rank_eq_diagonal_spectrum_rank
                   (symmetric_dilation_square_symmetricMatrix X)
       _ = (Matrix.diagonal y).rank := by
@@ -1929,7 +1931,7 @@ lemma positive_middle_symmetric_dilation_rank_lower_bound
     _ = ((symmetric_dilation : Matrix (Fin m) (Fin n) ℝ →
             Matrix (Fin (m + n)) (Fin (m + n)) ℝ) X).rank := by
           symm
-          simpa [x] using
+          simpa [x] using!
             symmetric_rank_eq_diagonal_spectrum_rank
               (symmetric_dilation_symmetricMatrix X)
 
@@ -2712,7 +2714,7 @@ lemma dilation_fan_equality_implies_common_ordered_diagonalization
         = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             Matrix.diagonal dX.property.isHermitian.eigenvalues *
             ((V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ) := by
-              simpa [dX] using hVx
+              simpa [dX] using! hVx
       _ = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (((P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
               Matrix.diagonal (symmetric_eigenvalue_function dX) *
@@ -2738,7 +2740,7 @@ lemma dilation_fan_equality_implies_common_ordered_diagonalization
         = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             Matrix.diagonal dY.property.isHermitian.eigenvalues *
             ((V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ) := by
-              simpa [dY] using hVy
+              simpa [dY] using! hVy
       _ = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (((P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
               Matrix.diagonal (symmetric_eigenvalue_function dY) *
@@ -3048,7 +3050,7 @@ lemma head_dilation_column_common_singular_vector_equations
       symmetric_dilation X *ᵥ q
         = ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             Matrix.diagonal (signed_singular_value_profile X)) *ᵥ Pi.single j 1 := by
-              simpa [q, Matrix.mulVec_single_one] using hcol
+              simpa [q, Matrix.mulVec_single_one] using! hcol
       _ = (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *ᵥ
             (Matrix.diagonal (signed_singular_value_profile X) *ᵥ Pi.single j 1) := by
               rw [Matrix.mulVec_mulVec]
@@ -3081,7 +3083,7 @@ lemma head_dilation_column_common_singular_vector_equations
       symmetric_dilation Y *ᵥ q
         = ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             Matrix.diagonal (signed_singular_value_profile Y)) *ᵥ Pi.single j 1 := by
-              simpa [q, Matrix.mulVec_single_one] using hcol
+              simpa [q, Matrix.mulVec_single_one] using! hcol
       _ = (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *ᵥ
             (Matrix.diagonal (signed_singular_value_profile Y) *ᵥ Pi.single j 1) := by
               rw [Matrix.mulVec_mulVec]
@@ -3146,7 +3148,7 @@ lemma head_dilation_column_common_singular_vector_equations
           singular_value_function X i • Sum.elim u v := by
       rw [← block_symmetric_dilation_mulVec_split (m := m) (n := n) X u v]
       exact hcolXsum
-    simpa using congrFun hsplit (Sum.inl r)
+    simpa using! congrFun hsplit (Sum.inl r)
   · constructor
     · -- Read the `Sum.inr` block of the same column equation for `X`.
       ext c
@@ -3155,7 +3157,7 @@ lemma head_dilation_column_common_singular_vector_equations
             singular_value_function X i • Sum.elim u v := by
         rw [← block_symmetric_dilation_mulVec_split (m := m) (n := n) X u v]
         exact hcolXsum
-      simpa using congrFun hsplit (Sum.inr c)
+      simpa using! congrFun hsplit (Sum.inr c)
     · constructor
       · -- The identical head-column argument gives the singular-vector equation for `Y`.
         ext r
@@ -3164,7 +3166,7 @@ lemma head_dilation_column_common_singular_vector_equations
               singular_value_function Y i • Sum.elim u v := by
           rw [← block_symmetric_dilation_mulVec_split (m := m) (n := n) Y u v]
           exact hcolYsum
-        simpa using congrFun hsplit (Sum.inl r)
+        simpa using! congrFun hsplit (Sum.inl r)
       · -- The bottom block of the common column closes the transpose equation for `Y`.
         ext c
         have hsplit :
@@ -3172,7 +3174,7 @@ lemma head_dilation_column_common_singular_vector_equations
               singular_value_function Y i • Sum.elim u v := by
           rw [← block_symmetric_dilation_mulVec_split (m := m) (n := n) Y u v]
           exact hcolYsum
-        simpa using congrFun hsplit (Sum.inr c)
+        simpa using! congrFun hsplit (Sum.inr c)
 
 /-- Helper for Theorem 7.4: flipping the bottom block of a positive-head common dilation column
 produces the companion column on which both block dilations act by the negative singular values. -/
@@ -3220,9 +3222,9 @@ lemma head_dilation_column_block_sign_companion_equations
     cases a with
     | inl r =>
         have hneg := congrArg Neg.neg (congrFun hXuv r)
-        simpa [Matrix.mulVec, dotProduct, Pi.neg_apply] using hneg
+        simpa [Matrix.mulVec, dotProduct, Pi.neg_apply] using! hneg
     | inr c =>
-        simpa using congrFun hXtu c
+        simpa using! congrFun hXtu c
   · -- The identical sign flip works for the second block dilation as well.
     change
       block_symmetric_dilation Y *ᵥ Sum.elim u (fun c ↦ -v c) =
@@ -3232,9 +3234,9 @@ lemma head_dilation_column_block_sign_companion_equations
     cases a with
     | inl r =>
         have hneg := congrArg Neg.neg (congrFun hYuv r)
-        simpa [Matrix.mulVec, dotProduct, Pi.neg_apply] using hneg
+        simpa [Matrix.mulVec, dotProduct, Pi.neg_apply] using! hneg
     | inr c =>
-        simpa using congrFun hYtu c
+        simpa using! congrFun hYtu c
 
 /-- Helper for Theorem 7.4: different columns of an orthogonal matrix have the expected
 Kronecker-delta dot products. -/
@@ -3250,7 +3252,7 @@ lemma orthogonalGroup_col_dotProduct_eq_ite {k : ℕ}
       ((((Q : Matrix (Fin k) (Fin k) ℝ)ᵀ) * (Q : Matrix (Fin k) (Fin k) ℝ)) i j) =
         (1 : Matrix (Fin k) (Fin k) ℝ) i j := by
     simpa using congrFun (congrFun hQQ i) j
-  simpa [Matrix.mul_apply, Matrix.col, dotProduct] using hentry
+  simpa [Matrix.mul_apply, Matrix.col, dotProduct] using! hentry
 
 /-- Helper for Theorem 7.4: each positive-head column of the common dilation basis is an
 eigenvector of both block symmetric dilations, with the corresponding singular values as
@@ -3297,9 +3299,9 @@ lemma head_dilation_column_block_eigenvector_equations
         ext a
         cases a with
         | inl r =>
-            simpa using congrFun hXuv r
+            simpa using! congrFun hXuv r
         | inr c =>
-            simpa using congrFun hXtu c
+            simpa using! congrFun hXtu c
   · -- The same block reassembly yields the common eigenvector identity for `Y`.
     calc
       block_symmetric_dilation Y *ᵥ Sum.elim u v = Sum.elim (Y.mulVec v) (Yᵀ.mulVec u) := by
@@ -3308,9 +3310,9 @@ lemma head_dilation_column_block_eigenvector_equations
         ext a
         cases a with
         | inl r =>
-            simpa using congrFun hYuv r
+            simpa using! congrFun hYuv r
         | inr c =>
-            simpa using congrFun hYtu c
+            simpa using! congrFun hYtu c
 
 /-- Helper for Theorem 7.4: splitting two positive-head columns of the common dilation basis into
 their top and bottom blocks decomposes the column dot product into the sum of the block
@@ -3537,7 +3539,7 @@ lemma active_head_dilation_column_block_dotProduct_sub_eq_zero
       · exact horthX (Or.inr hXj0)
     · exact horthX (Or.inl hXi0)
   -- Reindex the orthogonality of the head/companion pair back to the block coordinates.
-  simpa [dotProduct] using horth
+  simpa [dotProduct] using! horth
 
 /-- Helper for Theorem 7.4: on active indices, the top and bottom blocks of the positive-head
 columns have the same dot products, and together they split the orthogonal-column delta. -/
@@ -3596,14 +3598,14 @@ lemma active_head_dilation_column_block_dotProduct_eq_half_ite
         simpa using hsub
       have hhalf : dotProduct ui ui = (1 : ℝ) / 2 := by
         linarith
-      simpa using hhalf
+      simpa using! hhalf
     · have hadd' : dotProduct ui uj + dotProduct vi vj = 0 := by
         simpa [hij] using hadd
       have hsub' : dotProduct ui uj - dotProduct vi vj = 0 := by
         simpa using hsub
       have hzero : dotProduct ui uj = 0 := by
         linarith
-      simpa [hij] using hzero
+      simpa [hij] using! hzero
   · by_cases hij : i = j
     · subst hij
       have hadd' : dotProduct ui ui + dotProduct vi vi = 1 := by
@@ -3612,14 +3614,14 @@ lemma active_head_dilation_column_block_dotProduct_eq_half_ite
         simpa using hsub
       have hhalf : dotProduct vi vi = (1 : ℝ) / 2 := by
         linarith
-      simpa using hhalf
+      simpa using! hhalf
     · have hadd' : dotProduct ui uj + dotProduct vi vj = 0 := by
         simpa [hij] using hadd
       have hsub' : dotProduct ui uj - dotProduct vi vj = 0 := by
         simpa using hsub
       have hzero : dotProduct vi vj = 0 := by
         linarith
-      simpa [hij] using hzero
+      simpa [hij] using! hzero
 
 /-- Helper for Theorem 7.4: the positive-head columns of a common ordered dilation basis satisfy
 the common singular-vector equations directly in Euclidean-space form. -/
@@ -3786,12 +3788,12 @@ lemma scaled_active_head_block_inner_eq_ite
     by_cases hij : i = j
     · subst hij
       have hui' : dotProduct ui uj = (1 : ℝ) / 2 := by
-        simpa [ui, uj] using hui
+        simpa [ui, uj] using! hui
       rw [if_pos rfl]
       nlinarith [hui']
     · rw [if_neg hij] at hui ⊢
       have hui' : dotProduct ui uj = 0 := by
-        simpa [ui, uj] using hui
+        simpa [ui, uj] using! hui
       nlinarith [hui']
   · -- The same scaling argument upgrades the bottom-block Gram identities to orthonormal form.
     rw [scaled_toLp_inner_eq_two_dotProduct]
@@ -3799,12 +3801,12 @@ lemma scaled_active_head_block_inner_eq_ite
     by_cases hij : i = j
     · subst hij
       have hvi' : dotProduct vi vj = (1 : ℝ) / 2 := by
-        simpa [vi, vj] using hvi
+        simpa [vi, vj] using! hvi
       rw [if_pos rfl]
       nlinarith [hvi']
     · rw [if_neg hij] at hvi ⊢
       have hvi' : dotProduct vi vj = 0 := by
-        simpa [vi, vj] using hvi
+        simpa [vi, vj] using! hvi
       nlinarith [hvi']
 
 /-- Helper for Theorem 7.4: the active singular-value indices are those where at least one of the
@@ -4103,7 +4105,7 @@ lemma active_head_coordinate_basis_extensions
       · exact (hx x.2).elim
     -- Rewrite the restricted family through the inverse parametrization of the active range.
     rw [hrestrict]
-    simpa [Function.comp] using huFamily.comp invU hinvU
+    simpa [Function.comp] using! huFamily.comp invU hinvU
   have htotalV :
       Orthonormal ℝ ((Set.range eV).restrict totalV) := by
     have hrestrict :
@@ -4119,7 +4121,7 @@ lemma active_head_coordinate_basis_extensions
       · exact (hx x.2).elim
     -- The right active family is transferred to the embedded head coordinates in the same way.
     rw [hrestrict]
-    simpa [Function.comp] using hvFamily.comp invV hinvV
+    simpa [Function.comp] using! hvFamily.comp invV hinvV
   have hcardU : Module.finrank ℝ (EuclideanSpace ℝ (Fin m)) = Fintype.card (Fin m) := by
     simp
   have hcardV : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) = Fintype.card (Fin n) := by
@@ -4140,7 +4142,7 @@ lemma active_head_coordinate_basis_extensions
       exact Classical.choose_spec hi
     -- On active head coordinates, the extended left basis agrees with the extracted family.
     specialize hbU (eU i) hi
-    simpa [totalU, hi, hpreimage, uFamily] using hbU
+    simpa [totalU, hi, hpreimage, uFamily] using! hbU
   · intro i
     have hi : eV i ∈ Set.range eV := ⟨i, rfl⟩
     have hpreimage : invV ⟨eV i, hi⟩ = i := by
@@ -4148,7 +4150,7 @@ lemma active_head_coordinate_basis_extensions
       exact Classical.choose_spec hi
     -- The same agreement holds for the extended right basis.
     specialize hbV (eV i) hi
-    simpa [totalV, hi, hpreimage, vFamily] using hbV
+    simpa [totalV, hi, hpreimage, vFamily] using! hbV
 
 /-- Helper for Theorem 7.4: once the active families are extended to head-coordinate bases, the
 common singular-vector equations transfer to those basis columns verbatim. -/
@@ -5180,7 +5182,7 @@ theorem von_neumann_trace_inequality (X Y : Matrix (Fin m) (Fin n) ℝ) :
       2 * Matrix.trace (Xᵀ * Y)
         = Matrix.trace ((dX : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (dY : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) := by
-              simpa [dX, dY] using
+              simpa [dX, dY] using!
                 (symmetric_dilation_trace_mul_eq_two_trace_transpose_mul X Y).symm
       _ ≤ dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) := hFan
       _ = 2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
@@ -5213,7 +5215,7 @@ theorem von_neumann_trace_inequality_eq_iff
         Matrix.trace ((dX : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (dY : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))
           = 2 * Matrix.trace (Xᵀ * Y) := by
-              simpa [dX, dY] using
+              simpa [dX, dY] using!
                 symmetric_dilation_trace_mul_eq_two_trace_transpose_mul X Y
         _ = 2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
               rw [hEq]

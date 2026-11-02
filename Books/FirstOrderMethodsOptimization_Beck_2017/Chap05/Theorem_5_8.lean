@@ -193,7 +193,7 @@ lemma quadraticPotentialHasGradientAt {L : NNReal} (x : E) :
     HasGradientAt (fun z : E ↦ ((L : ℝ) / 2) * ‖z‖ ^ (2 : ℕ)) ((L : ℝ) • x) x := by
   -- Differentiate `‖z‖²` and absorb the factor `L / 2`.
   rw [hasGradientAt_iff_hasFDerivAt]
-  convert (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul ((L : ℝ) / 2) using 1
+  convert! (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul ((L : ℝ) / 2) using 1
   ext z
   simp [div_eq_mul_inv, mul_comm, mul_left_comm, InnerProductSpace.toDual_apply_apply]
 
@@ -479,7 +479,7 @@ lemma quadraticUpperModel_of_convexCombinationLowerBound
     intro z
     -- Differentiate the quadratic potential and subtract the gradient of `f`.
     rw [hasGradientAt_iff_hasFDerivAt]
-    simpa [g, sub_eq_add_neg] using
+    simpa [g, sub_eq_add_neg] using!
       (quadraticPotentialHasGradientAt (L := L) z).hasFDerivAt.sub
         ((hf_diff z).hasGradientAt.hasFDerivAt)
   have hg_diff : Differentiable ℝ g := by

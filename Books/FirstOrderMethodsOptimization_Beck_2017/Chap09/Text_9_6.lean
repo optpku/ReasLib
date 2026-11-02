@@ -202,7 +202,7 @@ lemma hasFDerivAt_entropySum_of_pos
         have hscalar :
             HasDerivAt (fun s : ℝ ↦ s * Real.log s) (Real.log (x i) + 1) (x i) := by
           simpa using Real.hasDerivAt_mul_log (hx_pos i).ne'
-        simpa [Function.comp, proj] using hscalar.comp_hasFDerivAt x hcoord)
+        simpa [Function.comp, proj] using! hscalar.comp_hasFDerivAt x hcoord)
   -- Finally rewrite the summed coordinate functional as the Riesz image of the gradient vector.
   simpa [proj, toDual_toLp_eq_sum_proj] using hsum
 

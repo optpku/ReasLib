@@ -531,7 +531,7 @@ lemma riemannIntegral_tendsto_of_nested_intervals
         ConvergesTo (fun k => M * (b - s_b.asSequence k)) 0 := by
       simpa using (limit_mul_of_convergent hconst_M hb_diff)
     have hI_sub : ConvergesTo (fun k => I (s.indices k)) L := by
-      simpa [RealSubsequence.asSequence] using hconv
+      simpa [RealSubsequence.asSequence] using! hconv
     have hA_add :
         ConvergesTo (fun k => (-M) * (a_seq (s.indices k) - a) + I (s.indices k)) L := by
       have h :=

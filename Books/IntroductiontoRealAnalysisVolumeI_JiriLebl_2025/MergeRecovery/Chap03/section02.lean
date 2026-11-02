@@ -30,7 +30,7 @@ lemma continuousAt_inv_subtype (c : {x : ℝ // 0 < x}) :
   have h₀ :
       ((fun x : {x : ℝ // 0 < x} => (x : ℝ)) c) ≠ 0 := by
     simpa using subtype_pos_ne_zero c
-  simpa using h.continuousAt.inv₀ h₀
+  simpa using! h.continuousAt.inv₀ h₀
 
 /- Example 3.2.3. The reciprocal function `f : (0, ∞) → ℝ` given by
 `f x = 1 / x` is continuous on its domain. -/
@@ -60,7 +60,7 @@ lemma cos_is_continuous : Continuous fun x : ℝ => Real.cos x := by
 lemma comp_continuousAt_helper {A B : Set ℝ} {f : B → ℝ} {g : A → B} {c : A}
     (hf : ContinuousAt f (g c)) (hg : ContinuousAt g c) :
     ContinuousAt (fun x : A => f (g x)) c := by
-  simpa [Function.comp] using hf.comp hg
+  simpa [Function.comp] using! hf.comp hg
 
 /- Proposition 3.2.7. If `g : A → B` is continuous at `c ∈ A` and
 `f : B → ℝ` is continuous at `g c`, then the composition `f ∘ g : A → ℝ` is
@@ -79,7 +79,7 @@ lemma continuousOn_inv_Ioi :
     (continuousOn_id : ContinuousOn (fun x : ℝ => x) (Set.Ioi 0))
   have hne :
       ∀ x ∈ Set.Ioi (0 : ℝ), x ≠ 0 := fun x hx => ne_of_gt hx
-  simpa [one_div] using hcont.inv₀ hne
+  simpa [one_div] using! hcont.inv₀ hne
 
 /- Composing the reciprocal with the sine function yields a continuous
 function on `(0, ∞)`. -/
@@ -93,7 +93,7 @@ lemma continuousOn_sin_inv :
         (Set.univ : Set ℝ) := fun x _ => trivial
   have hcomp :=
       ContinuousOn.comp hsin continuousOn_inv_Ioi hmaps
-  simpa [Function.comp, one_div] using hcomp
+  simpa [Function.comp, one_div] using! hcomp
 
 /- Example 3.2.8. The function `x ↦ (sin (1 / x))^2` is continuous on the
 open interval `(0, ∞)`. -/

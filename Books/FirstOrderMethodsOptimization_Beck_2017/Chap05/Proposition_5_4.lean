@@ -33,7 +33,7 @@ product space. -/
 theorem hasGradientAt_half_squared_norm_div_two (x : E) :
     HasGradientAt (fun y : E ↦ ‖y‖ ^ 2 / 2) x x := by
   rw [hasGradientAt_iff_hasFDerivAt]
-  convert (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (1 / 2 : ℝ) using 1
+  convert! (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (1 / 2 : ℝ) using 1
   · ext y
     simp [Pi.smul_apply, div_eq_mul_inv, mul_comm]
   · ext y
@@ -60,7 +60,7 @@ theorem hasGradientAt_euclidean_distance_potential (x : E) :
   have hquad := (hasGradientAt_half_squared_norm_div_two x).hasFDerivAt
   have hdist :=
     (hasGradientAt_half_sq_infDist C hC_nonempty hC_closed hC_convex x).hasFDerivAt
-  convert hquad.sub hdist using 1
+  convert! hquad.sub hdist using 1
   · ext y
     simp [euclidean_distance_potential]
     ring

@@ -141,7 +141,7 @@ theorem odd_edge_prox_point_eq_cons_even_edge_prox_point
         have hval := congrArg Fin.val h
         simp [one_dimensional_total_variation_odd_edge] at hval
       simp [hleft_ne, hright_ne]
-    simpa using hsum
+    simpa using! hsum
   · intro j
     rw [one_dimensional_total_variation_odd_edge_prox_point_eq,
       one_dimensional_total_variation_even_edge_prox_point_eq]
@@ -448,7 +448,7 @@ theorem prox_one_dimensional_total_variation_odd_edge_penalty_eq_singleton
             refine Fin.cases ?_ ?_ j
             · simpa using hhead
             · intro j
-              simpa [hhead] using congrArg (fun y : EuclideanSpace ℝ (Fin n) ↦ y j) htail_eq
+              simpa [hhead] using! congrArg (fun y : EuclideanSpace ℝ (Fin n) ↦ y j) htail_eq
           _ = one_dimensional_total_variation_odd_edge_prox_point lam x := by
             symm
             exact odd_edge_prox_point_eq_cons_even_edge_prox_point lam x

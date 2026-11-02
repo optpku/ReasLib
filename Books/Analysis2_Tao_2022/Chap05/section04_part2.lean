@@ -83,7 +83,8 @@ lemma helperForLemma_5_4_6_fejerIntegral_as_weightedCharacterSum (N : ℕ) :
       (fourierCharacter k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))
     have hcontSmul :
         Continuous (fun y : ℝ => (a k) • fourierCharacter k (y : AddCircle (1 : ℝ))) :=
-      continuous_const.smul hcont
+      by
+        convert! (show Continuous (fun _ : ℝ => a k) from continuous_const).smul hcont
     have hIntOn :
         MeasureTheory.IntegrableOn
           (fun y : ℝ => (a k) • fourierCharacter k (y : AddCircle (1 : ℝ)))

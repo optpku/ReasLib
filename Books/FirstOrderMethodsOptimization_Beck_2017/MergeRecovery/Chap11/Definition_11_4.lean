@@ -41,7 +41,7 @@ lemma coordinate_eval_lowerSemicontinuous
     (hg : LowerSemicontinuous (g i)) :
     LowerSemicontinuous (fun x : ((j : ι) → Ei j) ↦ g i (x i)) := by
   -- Pull back lower semicontinuity along the continuous coordinate projection.
-  simpa [Function.comp] using hg.comp (continuous_apply i)
+  simpa [Function.comp] using! hg.comp (continuous_apply i)
 
 end
 
@@ -367,7 +367,7 @@ composite smooth minimization owner for the aggregate regularizer
 `x ↦ ∑ i, g_i(x_i)`. -/
 -- Proof sketch: populate the Chapter 10 owner field-by-field from the Chapter 11 blockwise
 -- assumptions and the separable-sum bridge lemmas for properness, closedness, and convexity.
-instance instIsProperExtendedRealFunctionSeparableSumOfBlockProximalGradientAssumptions
+def instIsProperExtendedRealFunctionSeparableSumOfBlockProximalGradientAssumptions
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
@@ -378,7 +378,7 @@ instance instIsProperExtendedRealFunctionSeparableSumOfBlockProximalGradientAssu
   h.separableSum_proper
 
 /- The induced aggregate regularizer `x ↦ ∑ i, g_i(x_i)` is lower semicontinuous. -/
-instance instFactLowerSemicontinuousSeparableSumOfBlockProximalGradientAssumptions
+def instFactLowerSemicontinuousSeparableSumOfBlockProximalGradientAssumptions
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}

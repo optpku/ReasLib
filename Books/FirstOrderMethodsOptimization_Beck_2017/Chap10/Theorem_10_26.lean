@@ -117,7 +117,7 @@ lemma proxGradSufficientDecreaseToRealAtPositiveIterate
           ℝ) : EReal) ≤
         F (x (m + 1)) - F (x (m + 2)) := by
     -- Rewrite the accepted prox-gradient step from Corollary 10.18 onto the trajectory successor.
-    simpa [xn, proximal_gradient_trajectory_succ_eq_operator htraj (m + 1)] using
+    simpa [xn, proximal_gradient_trajectory_succ_eq_operator htraj (m + 1)] using!
       (prox_grad_sufficient_decrease_of_upper_model
         hproblem.f_ne_bot
         (L (m + 1))
@@ -408,7 +408,7 @@ by
     exact mul_pos β.2 hk_pos
   -- Divide by the positive factor `β k` to reach the claimed squared bound.
   exact (le_div_iff₀ hβk_pos).2 (by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using hprefix_scaled)
+    simpa [mul_assoc, mul_left_comm, mul_comm] using! hprefix_scaled)
 
 /- Theorem 10.26 is `source-facing` in the Chapter 10 proximal-gradient rate API.
 

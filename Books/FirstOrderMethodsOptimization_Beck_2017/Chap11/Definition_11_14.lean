@@ -85,14 +85,14 @@ lemma randomizedBlockHistoryIndepCurrent
   have h_currentFromSingletonTuple_meas :
       Measurable (currentFromSingletonTuple (ι := ι) n) := by
     -- The singleton tuple projection is the evaluation at its unique index.
-    simpa [currentFromSingletonTuple] using
+    simpa [currentFromSingletonTuple] using!
       (measurable_pi_apply
         (a := (⟨n, Finset.mem_singleton_self n⟩ : ({n} : Finset ℕ))) :
         Measurable
           (fun x : ((i : ({n} : Finset ℕ)) → ι) =>
             x ⟨n, Finset.mem_singleton_self n⟩))
   -- Then transport those tuples to the source-facing history and current-block variables.
-  simpa [historyFromRangeTuple, currentFromSingletonTuple, randomized_block_history] using
+  simpa [historyFromRangeTuple, currentFromSingletonTuple, randomized_block_history] using!
     h_range_indep.comp h_historyFromRangeTuple_meas h_currentFromSingletonTuple_meas
 
 end
@@ -267,7 +267,7 @@ theorem randomized_block_history_observable_integrable
   have hψ_int : Integrable ψ (μ.map history) := by
     -- After mapping to the finite history space, every real observable is integrable.
     exact Integrable.of_finite
-  simpa [history, randomized_block_history] using hψ_int.comp_measurable h_history_meas
+  simpa [history, randomized_block_history] using! hψ_int.comp_measurable h_history_meas
 
 end
 

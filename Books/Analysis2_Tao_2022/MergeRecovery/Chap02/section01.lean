@@ -27,7 +27,7 @@ abbrev IsContinuous {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) 
 theorem continuous_sq_of_continuous {X : Type*} [TopologicalSpace X] (f : X → ℝ) :
     Continuous f → Continuous (fun x => (f x) ^ 2) := by
   intro hf
-  simpa [pow_two] using hf.mul hf
+  simpa [pow_two] using! hf.mul hf
 
 /- Helper for Theorem 2.1: open-set formulation of continuity at a point. -/
 lemma helperForTheorem_2_1_openImage_iff_continuousAt
@@ -71,7 +71,7 @@ theorem continuity_preserves_convergence
       ∀ V : Set Y, IsOpen V → f x0 ∈ V →
         ∃ U : Set X, IsOpen U ∧ x0 ∈ U ∧ f '' U ⊆ V) := by
   refine And.intro ?_ ?_
-  · simpa [IsContinuousAt, ContinuousAt, Function.comp] using
+  · simpa [IsContinuousAt, ContinuousAt, Function.comp] using!
       (tendsto_nhds_iff_seq_tendsto (f:=f) (a:=x0) (b:=f x0))
   · simpa using helperForTheorem_2_1_openImage_iff_continuousAt f x0
 

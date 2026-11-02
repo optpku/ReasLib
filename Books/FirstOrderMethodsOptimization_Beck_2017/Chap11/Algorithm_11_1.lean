@@ -48,7 +48,7 @@ theorem stochastic_projected_subgradient_method_one_step_eq :
     x⁺ =
       metricProjection C hC_nonempty hC_closed hC_convex
         ((xk : E) - (t : ℝ) • subgrad ik xk) := by
-  simpa using
+  simpa using!
     stochastic_projected_subgradient_method_succ
       C hC_nonempty hC_closed hC_convex
       (fun _ x j ↦ subgrad j x) (fun _ ↦ (t : ℝ)) xk 0 ik

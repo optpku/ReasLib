@@ -80,7 +80,7 @@ lemma projection_mapping_nonnegativeOrthant_eq_singleton_coordinatewisePosPart (
   let p : E := WithLp.toLp (p := (2 : ENNReal)) x.ofLp⁺
   have hconvexX : Convex ℝ (Set.Ici (0 : X)) := convex_Ici (0 : X)
   have hconvex : Convex ℝ C := by
-    simpa [C] using
+    simpa [C] using!
       hconvexX.linear_preimage ((WithLp.linearEquiv (2 : ENNReal) ℝ X).toLinearMap)
   have hp_mem : p ∈ C := by
     -- The coordinatewise positive part is feasible because every coordinate is nonnegative.
@@ -154,7 +154,7 @@ lemma projection_mapping_box_eq_singleton_coordinatewiseClamp
       Convex ℝ (Box[(fun i ↦ (l i : EReal)), fun i ↦ (u i : EReal)] : Set X) := by
     simpa [box_eq_Icc] using (convex_Icc l u)
   have hconvex : Convex ℝ C := by
-    simpa [C] using
+    simpa [C] using!
       hconvexX.linear_preimage ((WithLp.linearEquiv (2 : ENNReal) ℝ X).toLinearMap)
   have hp_mem_Icc : p.ofLp ∈ Set.Icc l u := by
     -- Every coordinate clamp lies in its defining interval.
@@ -309,7 +309,7 @@ lemma projection_mapping_affineLinearConstraintSet_eq_singleton
     simpa [affine_linear_constraint_set] using
       (convex_singleton b).linear_preimage A.mulVecLin
   have hconvex : Convex ℝ C := by
-    simpa [C] using
+    simpa [C] using!
       hconvexX.linear_preimage ((WithLp.linearEquiv (2 : ENNReal) ℝ X).toLinearMap)
   have hp_memX : p0 ∈ affine_linear_constraint_set A b := by
     -- The explicit correction enforces the affine equations exactly.

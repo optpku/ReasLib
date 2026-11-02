@@ -379,10 +379,10 @@ lemma smul_weighted_l1_box_penalty_eq_scaled_weights_of_pos
           ∑ i, (((lam * ω i : NNReal) : ℝ) * |y i|) := by
         simp [Finset.mul_sum, mul_assoc]
     simp [extendedIndicator, hy]
-    simpa [EReal.coe_mul] using
+    simpa [EReal.coe_mul] using!
       congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) hsum_real
   · simp [extendedIndicator, hy]
-    simpa using EReal.coe_mul_top_of_pos (show 0 < (lam : ℝ) by exact_mod_cast hlam)
+    simpa using! EReal.coe_mul_top_of_pos (show 0 < (lam : ℝ) by exact_mod_cast hlam)
 
 -- Proof sketch: rewrite the weighted-box constraint set as the `β`-sublevel set of
 -- `weighted_l1_box_penalty ω α` using
@@ -574,7 +574,7 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root
       exact projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_residual_eq_zero
         (weighted_l1_box_penalty ω α) β hf_proper hf_closed hf_convex x lamPos hresidual
     _ = prox[weighted_l1_box_penalty (fun i ↦ lam * ω i) α] x := by
-      simpa [lamPos] using congrArg (fun f : E → EReal ↦ prox[f] x)
+      simpa [lamPos] using! congrArg (fun f : E → EReal ↦ prox[f] x)
         (smul_weighted_l1_box_penalty_eq_scaled_weights_of_pos
           (ω := ω) (α := α) lam hlam)
     _ = {𝓢[(fun i ↦ lam * ω i), α] x} := by

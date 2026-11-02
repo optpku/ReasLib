@@ -239,14 +239,14 @@ theorem proximal_gradient_backtracking_B2_accepts_iff_fista_upper_model
       (proximal_gradient_backtracking_B2_accepts_iff
         f.toEReal g L (interior_effective_domain_point_of_real f y)).1 haccepts
     exact EReal.coe_le_coe_iff.mp <| by
-      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using haccepts'
+      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using! haccepts'
   · intro hmodel
     -- Repackage the displayed real inequality as the Chapter 10 B2 acceptance predicate.
     refine
       (proximal_gradient_backtracking_B2_accepts_iff
         f.toEReal g L (interior_effective_domain_point_of_real f y)).2 ?_
     exact EReal.coe_le_coe_iff.mpr <| by
-      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using hmodel
+      simpa [prox_gradient_operator_apply, Function.toEReal, add_assoc] using! hmodel
 
 /-- A stepsize schedule uses backtracking procedure B3 along a point sequence `y` when, at every
 iteration `k`, the accepted curvature estimate `L_k` is the first accepted geometric trial based

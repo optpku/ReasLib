@@ -39,18 +39,18 @@ noncomputable def symmetric_matrix_min_eigenvalue (A : Matrix (Fin n) (Fin n) �
     (hA : A.IsSymm) (hn : 0 < n) : ℝ :=
   letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
   let hHerm : A.IsHermitian := by
-    simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using hA
+    simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hA
   hHerm.eigenvalues₀ ⊤
 
 /-- Companion bridge: a positive-definite real matrix is symmetric, so the source-facing
 `symmetric_matrix_min_eigenvalue` applies without an extra symmetry hypothesis. -/
 theorem Matrix.PosDef.isSymm {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.PosDef) : A.IsSymm := by
-  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using hA.isHermitian
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hA.isHermitian
 
 /-- Helper for Proposition 5.11: a real symmetric matrix is Hermitian. -/
 private theorem matrixIsHermitianOfIsSymmReal
     {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) : A.IsHermitian := by
-  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using hA
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hA
 
 /-- Helper for Proposition 5.11: subtracting `(σ / 2) * ‖x‖²` from the `ℓ₂` quadratic replaces
 `A` by the shifted matrix `A - σ I`. -/

@@ -591,7 +591,7 @@ theorem prox_squared_l1_norm_penalty_eq_singleton_piecewise
     have hprox : prox[f] x = {u} := by
       refine prox_eq_singleton_of_effective_domain_and_inner_support f hf_proper x u ?_ hsupport
       simpa [f, u] using (EReal.coe_lt_top (ρ * ‖u‖₁ ^ (2 : ℕ)))
-    simpa [f, u, hx] using hprox
+    simpa [f, u, hx] using! hprox
 
 end
 

@@ -79,10 +79,10 @@ semidefinite, every proximal one-block subproblem from clause (D) attains a mini
 `constrained_problem_solutions (H[h₁, h₂]) (admm_feasible_set A B c)` is nonempty. The primal
 optimal value remains the canonical owner `H_opt[h₁, h₂; A, B, c]`. -/
 class IsADPMMProblem
-    (ρ : PosReal)
+    (ρ : outParam PosReal)
     (h₁ : X → EReal) (h₂ : Z → EReal)
     (A : X →ₗ[ℝ] Y) (B : Z →ₗ[ℝ] Y)
-    (G : X →ₗ[ℝ] X) (Q : Z →ₗ[ℝ] Z)
+    (G : outParam (X →ₗ[ℝ] X)) (Q : outParam (Z →ₗ[ℝ] Z))
     (c : Y) : Prop
     extends IsADMMConvexObjectivePair h₁ h₂ where
   G_positive : LinearMap.IsPositive G
@@ -108,7 +108,7 @@ instance instFactOptimalSetNonemptyOfIsADPMMProblem
     {A : X →ₗ[ℝ] Y} {B : Z →ₗ[ℝ] Y}
     {G : X →ₗ[ℝ] X} {Q : Z →ₗ[ℝ] Z}
     {c : Y}
-    (h : IsADPMMProblem ρ h₁ h₂ A B G Q c) :
+    [h : IsADPMMProblem ρ h₁ h₂ A B G Q c] :
     Fact ((constrained_problem_solutions (H[h₁, h₂]) (admm_feasible_set A B c)).Nonempty) :=
   ⟨h.optimal_set_nonempty⟩
 

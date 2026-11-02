@@ -85,6 +85,6 @@ theorem norm_huber_is_smooth_approximation
         rw [congrFun hH x]
       _ = H[μ] x + ((((1 : PosReal) / (1 + 1) : PosReal) : ℝ) * (μ : ℝ)) := by
         rw [hhalf]
-  · simpa only [hH] using happrox.smooth
+  · simpa only [hH] using! happrox.smooth
 
 end

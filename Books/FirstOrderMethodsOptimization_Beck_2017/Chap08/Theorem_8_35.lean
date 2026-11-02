@@ -124,7 +124,7 @@ private lemma stochasticIterateAestronglyMeasurable
       -- Rewrite the recursive update into the measurable projection map applied above.
       refine hproj.congr ?_
       filter_upwards with ω
-      simpa [P] using
+      simpa [P] using!
         (stochastic_projected_subgradient_method_iterate_succ
           C h_problem.feasible_nonempty h_problem.feasible_closed
           h_problem.feasible_convex g t x0 n ω)
@@ -226,7 +226,7 @@ private lemma stochasticIterateSqdistIntegrable
   induction n with
   | zero =>
       -- The initial squared distance is a constant random variable.
-      simpa using integrable_const (‖(x0 : E) - xStar‖ ^ (2 : ℕ) : ℝ)
+      simpa using! integrable_const (‖(x0 : E) - xStar‖ ^ (2 : ℕ) : ℝ)
   | succ n ih =>
       have hbound_int :
           Integrable
@@ -353,7 +353,7 @@ private lemma condexpIterateScalarCompEqSelf
         (fun ω ↦ φ (x̄[n] ω)) μ := by
     -- Re-express the scalar observable as a composition through the iterate-generated sigma
     -- algebra so conditional expectation fixes it on the measurable branch.
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       (hφ.aestronglyMeasurable.comp_ae_measurable' hx_ae)
   exact MeasureTheory.condExp_of_aestronglyMeasurable' hm hcomp_meas h_int
 
@@ -368,7 +368,7 @@ private lemma condexpInnerOfAestronglyMeasurableRight
     μ[(fun ω ↦ inner ℝ (u ω) (v ω)) | m] =ᵐ[μ]
       fun ω ↦ inner ℝ (μ[u | m] ω) (v ω) := by
   -- This is exactly the Mathlib pull-out theorem specialized to the real inner product.
-  simpa [innerSL_apply_apply] using
+  simpa [innerSL_apply_apply] using!
     (MeasureTheory.condExp_bilin_of_aestronglyMeasurable_right
       (innerSL ℝ) hv huv hu)
 
@@ -855,7 +855,7 @@ private lemma expectedObjectiveGapStepWithRemainder_le_of_measurableSigma
       (h_problem := h_problem) (g := g) (t := t) (x0 := x0) h_oracle n hxStar
   have hrawRhs_int : Integrable rawRhs μ := by
     -- Every term in the raw projected-square expansion is integrable.
-    simpa [rawRhs] using
+    simpa [rawRhs] using!
       hsqdist_int.sub (hinner_int.const_mul (2 * t n)) |>.add
         ((h_oracle.integrable_sqnorm_subgradient n).const_mul ((t n) ^ (2 : ℕ)))
   have hgap_int : Integrable gapFun μ := by
@@ -906,7 +906,7 @@ private lemma expectedObjectiveGapStepWithRemainder_le_of_measurableSigma
     exact Integrable.mono' hinnerCond_int hgap_aemeas.aestronglyMeasurable hdom
   have hupperRhs_int : Integrable upperRhs μ := by
     -- The simplified upper bound is the sum of an integrable gap term and a constant.
-    simpa [upperRhs] using
+    simpa [upperRhs] using!
       hsqdist_int.sub (hgap_int.const_mul (2 * t n)) |>.add
         (integrable_const (((t n) ^ (2 : ℕ)) * h_oracle.L_tilde_f ^ (2 : ℕ) : ℝ))
   have hmono :

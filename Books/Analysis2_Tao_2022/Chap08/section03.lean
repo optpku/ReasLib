@@ -109,7 +109,7 @@ theorem proposition_8_10_2
     MeasureTheory.Integrable (fun x => f x + g x) μ ∧
       (∫ x, (f x + g x) ∂ μ) = (∫ x, f x ∂ μ) + (∫ x, g x ∂ μ) := by
   constructor
-  · simpa using hf.add hg
+  · simpa using! hf.add hg
   · simpa using MeasureTheory.integral_add hf hg
 
 /-- Proposition 8.10.3: let `(Ω, 𝒜, μ)` be a measure space and let

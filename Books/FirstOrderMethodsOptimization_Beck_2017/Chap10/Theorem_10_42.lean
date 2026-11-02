@@ -113,7 +113,7 @@ lemma smooth_upper_model_accepts_at_real_point
   -- Repackage the real-valued upper model as the Chapter 10 B2 acceptance predicate.
   refine (proximal_gradient_backtracking_B2_accepts_iff f.toEReal g Lf yBase).2 ?_
   exact EReal.coe_le_coe_iff.mpr <| by
-    simpa [xNext, yBase, Function.toEReal, add_assoc] using hdescent
+    simpa [xNext, yBase, Function.toEReal, add_assoc] using! hdescent
 
 /-- Helper for Theorem 10.42: the global `L_f`-smoothness assumption makes the fixed curvature
 `L_f` satisfy the Chapter 10 upper-model test at every V-FISTA extrapolated point `y^k`. -/
@@ -202,7 +202,7 @@ lemma strong_convexity_linearization_defect_lower_bound_real
     simpa [ψ] using (strongConvexOn_iff_convex.mp hstrong)
   have hφ_convex : ConvexOn ℝ Set.univ φ := by
     -- Restrict the shifted convex function to the segment from `y` to `x`.
-    simpa [φ, line] using
+    simpa [φ, line] using!
       hψ_convex.comp_affineMap (AffineMap.lineMap y x)
   have hy_diff : DifferentiableAt ℝ f y := hproblem.f_smooth.1 y (by simp)
   have hline : HasDerivAt line (x - y) 0 := by
@@ -214,12 +214,11 @@ lemma strong_convexity_linearization_defect_lower_bound_real
     have hcomp : HasDerivAt (fun s ↦ f (line s)) (fderiv ℝ f y (x - y)) 0 := by
       have hbase : HasFDerivAt f (fderiv ℝ f y) (line 0) := by
         simpa [line] using hy_diff.hasFDerivAt
-      simpa [line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      simpa [line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad : fderiv ℝ f y (x - y) = inner ℝ (∇ f y) (x - y) := by
-      simpa using
-        (show fderiv ℝ f y (x - y) = inner ℝ (∇ f y) (x - y) from
-          HasGradientAt.fderiv_apply hy_diff.hasGradientAt)
-    simpa [hgrad] using hcomp
+      exact HasGradientAt.fderiv_apply hy_diff.hasGradientAt
+    rw [hgrad] at hcomp
+    exact hcomp
   have hφq_deriv :
       HasDerivAt (fun s ↦ ((σ : ℝ) / 2) * ‖line s‖ ^ (2 : ℕ))
         ((σ : ℝ) * inner ℝ y (x - y)) 0 := by
@@ -227,12 +226,12 @@ lemma strong_convexity_linearization_defect_lower_bound_real
     have hnorm_sq : HasDerivAt (fun s ↦ ‖line s‖ ^ (2 : ℕ)) (2 * inner ℝ y (x - y)) 0 := by
       simpa [line] using hline.norm_sq
     have hscaled := hnorm_sq.const_mul ((σ : ℝ) / 2)
-    convert hscaled using 1
+    convert! hscaled using 1
     ring
   have hφ_deriv :
       HasDerivAt φ (inner ℝ (∇ f y) (x - y) - (σ : ℝ) * inner ℝ y (x - y)) 0 := by
     -- The shifted derivative is the smooth derivative minus the quadratic correction.
-    simpa [φ, ψ] using hφf_deriv.sub hφq_deriv
+    simpa [φ, ψ] using! hφf_deriv.sub hφq_deriv
   have hsecant :
       inner ℝ (∇ f y) (x - y) - (σ : ℝ) * inner ℝ y (x - y) ≤ slope φ 0 1 := by
     -- Convexity bounds the derivative at the left endpoint by the secant slope.
@@ -277,7 +276,7 @@ lemma strong_convexity_linearization_defect_lower_bound
     strong_convexity_linearization_defect_lower_bound_real hproblem hstrong x y
   -- Rewrite the Chapter 10 defect once, then coerce the real inequality into `EReal`.
   rw [prox_gradient_linearization_defect_eq]
-  simpa [Function.toEReal] using (EReal.coe_le_coe_iff.mpr hreal)
+  simpa [Function.toEReal] using! (EReal.coe_le_coe_iff.mpr hreal)
 
 /-- Helper for Theorem 10.42: combining the accepted upper model with the strong-convex
 linearization bound yields the source one-step prox-gap inequality `(10.54)`. -/
@@ -300,7 +299,7 @@ lemma vfista_prox_gap_strongly_convex
             ((Lf : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ) : ℝ)) : EReal) +
           ℓ[f.toEReal, x, yI] := by
     -- Specialize the fundamental prox-gradient inequality at the real base point `y`.
-    simpa [yI, xPlus] using
+    simpa [yI, xPlus] using!
       (fundamental_prox_grad_inequality
         x yI Lf
         (smooth_upper_model_accepts_at_real_point hproblem y))
@@ -336,7 +335,7 @@ lemma vfista_prox_gap_strongly_convex
       congr 1
       dsimp [q0]
       ring_nf
-    simpa [hq] using hadd'
+    simpa [hq] using! hadd'
   exact le_trans hinsert hfund
 
 /-- Helper for Theorem 10.42: on a nontrivial Hilbert space, comparing the smooth upper model

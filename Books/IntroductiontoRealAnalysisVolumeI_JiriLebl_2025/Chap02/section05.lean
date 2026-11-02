@@ -86,7 +86,7 @@ lemma series_limit_eq_tsum {x : ℕ → α} {ℓ : α} :
   · intro h
     exact ⟨h.summable, h.tsum_eq⟩
   · rintro ⟨hs, htsum⟩
-    simpa [htsum] using (hs.hasSum)
+    simpa [htsum] using! (hs.hasSum)
 
 /-- Proposition 2.5.6: For a series `∑_{n=1}^{∞} x n` and any `M ∈ ℕ`,
 convergence is unchanged by discarding the first `M - 1` terms; equivalently

@@ -185,7 +185,7 @@ lemma sqrtTwoNewtonSequence_tendsto :
   rcases hconv_seq with ⟨l, hl⟩
   have htail :
       ConvergesTo (fun n => sqrtTwoNewtonSequence (n + 1)) l := by
-    simpa [source0_sequenceTail] using
+    simpa [source0_sequenceTail] using!
       (source0_convergesTo_tail_of_converges (x := sqrtTwoNewtonSequence) (K := 0) hl)
   have hmul :
       ConvergesTo

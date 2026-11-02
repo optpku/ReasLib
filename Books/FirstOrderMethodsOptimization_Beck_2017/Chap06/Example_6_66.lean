@@ -46,7 +46,7 @@ theorem prox_scaled_huber_function_eq_singleton_shrinkage
       {(1 - lam / max ‖x‖ (μ + lam)) • x} := by
   by_cases hzero : lam = 0
   · subst hzero
-    simpa using prox_zero_eq_singleton x
+    simpa using! prox_zero_eq_singleton x
   · have hlam_pos : 0 < lam := lt_of_le_of_ne hlam (Ne.symm hzero)
     let lamPos : PosReal := ⟨lam, hlam_pos⟩
     have hnorm_ne_bot : ∀ y : E, norm_penalty 1 y ≠ ⊥ := by

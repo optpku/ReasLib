@@ -191,14 +191,14 @@ theorem toIsAlternatingMinimizationConvexRateProblem
         intro i
         fin_cases i
         · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_proper
-        · simpa [twoBlockAlternatingMinimizationPenalties] using h.g2_proper
+        · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_proper
       g_closed := by
         -- The same blockwise packaging yields lower semicontinuity of the separable sum.
         refine separableSum_closed (twoBlockAlternatingMinimizationPenalties g1 g2) ?_
         intro i
         fin_cases i
-        · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_closed
-        · simpa [twoBlockAlternatingMinimizationPenalties] using h.g2_closed
+        · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_closed
+        · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_closed
       g_convex := by
         -- Convexity of the aggregate penalty is inherited coordinatewise from `g₁` and `g₂`.
         refine
@@ -208,13 +208,13 @@ theorem toIsAlternatingMinimizationConvexRateProblem
             (fun i ↦ ?_)
         · fin_cases i
           · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_proper
-          · simpa [twoBlockAlternatingMinimizationPenalties] using h.g2_proper
+          · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_proper
         · fin_cases i
-          · simpa [twoBlockAlternatingMinimizationPenalties] using h.g1_convex
-          · simpa [twoBlockAlternatingMinimizationPenalties] using h.g2_convex
+          · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_convex
+          · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g2_convex
       f_convex := by
         -- Transport convexity of the pair smooth term along the coordinate projection map.
-        simpa [twoBlockAlternatingMinimizationSmoothTerm, Function.comp, pairLinear] using
+        simpa [twoBlockAlternatingMinimizationSmoothTerm, Function.comp, pairLinear] using!
           h.f_convex.comp_linearMap pairLinear
       f_smooth := hfull_smooth
       optimal_set_eq := by
@@ -236,7 +236,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
           refine (mem_unconstrained_problem_solutions_iff_forall_le).2 ?_
           intro w
           -- Compare every block vector by translating both objectives back to the pair view.
-          simpa [hobjective_eq] using
+          simpa [hobjective_eq] using!
             (mem_unconstrained_problem_solutions_iff_forall_le.mp hz_pair) (w 0, w 1)
         · intro hz
           have hz_pair :
@@ -246,7 +246,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
             refine (mem_unconstrained_problem_solutions_iff_forall_le).2 ?_
             intro y
             -- Repackage every pair candidate as the canonical `Fin 2` state.
-            simpa [hobjective_eq] using
+            simpa [hobjective_eq] using!
               (mem_unconstrained_problem_solutions_iff_forall_le.mp hz)
                 (two_block_alternating_minimization_state y.1 y.2)
           simpa [h.optimal_set_eq] using hz_pair
@@ -254,7 +254,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
         rcases h.optimal_set_nonempty with ⟨xStar, hxStar⟩
         -- Lift any optimal pair to its canonical block-vector state.
         refine ⟨two_block_alternating_minimization_state xStar.1 xStar.2, ?_⟩
-        simpa [twoBlockAlternatingMinimizationOptimalSet] using hxStar
+        simpa [twoBlockAlternatingMinimizationOptimalSet] using! hxStar
       optimal_value_isGLB := by
         constructor
         · rintro _ ⟨z, rfl⟩
@@ -396,7 +396,7 @@ lemma convex_real_support_univ_fderiv
   let ψ : ℝ → ℝ := fun t ↦ φ (line t)
   have hψ_convex : ConvexOn ℝ Set.univ ψ := by
     -- Restrict the ambient convex function to the affine line from `x` to `y`.
-    simpa [ψ, line] using
+    simpa [ψ, line] using!
       hφ_convex.comp_affineMap (AffineMap.lineMap x y)
   have hψ_deriv : HasDerivAt ψ (fderiv ℝ φ x (y - x)) 0 := by
     -- Differentiate the line restriction at the base point and identify the direction `y - x`.
@@ -406,7 +406,7 @@ lemma convex_real_support_univ_fderiv
       simpa [line] using
         (show HasDerivAt (AffineMap.lineMap x y) (y - x) (0 : ℝ) from
           AffineMap.hasDerivAt_lineMap)
-    simpa [ψ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+    simpa [ψ, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
   have hsecant :
       fderiv ℝ φ x (y - x) ≤ slope ψ 0 1 := by
     -- Convexity bounds the derivative at the left endpoint by the secant slope.
@@ -859,7 +859,7 @@ lemma two_block_x2_partial_infimum_is_convex
       two_block_objective_is_convex_function
         hf_convex hg1_convex hg2_convex
     -- Transport convexity of `F` through the coordinate swap `(y₂, z₁) ↦ (z₁, y₂)`.
-    simpa [H, LinearEquiv.prodComm_apply] using
+    simpa [H, LinearEquiv.prodComm_apply] using!
       is_convex_function_precompose_linearMap_add
         hF_convex
         (LinearEquiv.prodComm ℝ E2 E1).toLinearMap
@@ -898,7 +898,7 @@ lemma two_block_x2_inactive_marginal_is_convex
     let phi : E2 × E1 →ᵃ[ℝ] E1 × E2 :=
       (LinearEquiv.prodComm ℝ E2 E1).toLinearMap.toAffineMap
     -- Swap the coordinates so the active penalty again sits on the inactive factor.
-    simpa [hswap, Function.comp, phi] using hf_convex.comp_affineMap phi
+    simpa [hswap, Function.comp, phi] using! hf_convex.comp_affineMap phi
   let H : E2 × E1 → EReal := fun p ↦ (((hswap p : ℝ) : EReal)) + g1 p.2
   have hH_convex : is_convex_function H := by
     -- Apply the same split-objective packaging after swapping the two coordinates.
@@ -1398,7 +1398,7 @@ lemma two_block_x1_frozen_slice_support_at_current_second_block
       funext z1
       simp [phi]
     -- Restrict joint convexity to the frozen second-block affine slice.
-    simpa [Function.comp, hphi] using hf_convex.comp_affineMap phi
+    simpa [Function.comp, hphi] using! hf_convex.comp_affineMap phi
   have hdiff : DifferentiableAt ℝ (fun z1 ↦ f (z1, x2 n)) (x1 n) := by
     -- Global `L₁`-smoothness makes the frozen slice differentiable at the current iterate.
     exact
@@ -1468,7 +1468,7 @@ lemma two_block_x2_frozen_slice_support_at_half_step_first_block
       funext z2
       simp [phi]
     -- Restrict joint convexity to the frozen first-block affine slice.
-    simpa [Function.comp, hphi] using hf_convex.comp_affineMap phi
+    simpa [Function.comp, hphi] using! hf_convex.comp_affineMap phi
   have hdiff : DifferentiableAt ℝ (fun z2 ↦ f (x1 (n + 1), z2)) (x2 n) := by
     -- Global `L₂`-smoothness makes the frozen slice differentiable at the current iterate.
     exact
@@ -1676,7 +1676,7 @@ lemma active_slice_fderiv_is_subgradient
       funext z
       simp [phi]
     -- Restrict joint convexity to the active affine slice through `v0`.
-    simpa [Function.comp, hphi] using hh_convex.comp_affineMap phi
+    simpa [Function.comp, hphi] using! hh_convex.comp_affineMap phi
   rw [is_subgradient_at_coe_iff]
   intro y
   -- The derivative of a convex real-valued slice supplies the supporting affine lower bound.
@@ -1902,13 +1902,13 @@ private lemma majorantFDerivDominatedByMarginalDirectionalDerivative
     have hetaLine_toReal_convex :
         ConvexOn ℝ Set.univ (fun t : ℝ ↦ (etaLine t).toReal) := by
       -- Restrict the finite-valued convex representative to the same affine line.
-      simpa [etaLine] using heta_toReal_convex.comp_affineMap line
+      simpa [etaLine] using! heta_toReal_convex.comp_affineMap line
     -- Convert the convexity of the finite-valued line restriction back to the chapter owner.
     exact (is_convex_function_iff_convexOn_toReal_of_proper etaLine).2 <| by
       simpa [heff_univ] using hetaLine_toReal_convex
   have hchiLine_convex : ConvexOn ℝ Set.univ chiLine := by
     -- Restrict the real majorant to the same line.
-    simpa [chiLine, line] using hchi_convex.comp_affineMap line
+    simpa [chiLine, line] using! hchi_convex.comp_affineMap line
   obtain ⟨p, hp_eta⟩ :=
     subdifferential_nonempty_at_interior_point etaLine 0 hetaLine_convex hzero_int
   have hp_chi : p ∈ ∂(fun t : ℝ ↦ (chiLine t : EReal))(0) := by
@@ -1939,7 +1939,7 @@ private lemma majorantFDerivDominatedByMarginalDirectionalDerivative
         (show HasDerivAt (AffineMap.lineMap x0 (x0 + d)) ((x0 + d) - x0) (0 : ℝ) from
           AffineMap.hasDerivAt_lineMap)
     -- Differentiate the majorant once along the chosen affine line.
-    simpa [chiLine, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline_deriv
+    simpa [chiLine, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline_deriv
   have hchiLine_diff : DifferentiableAt ℝ chiLine 0 :=
     hchiLine_deriv.differentiableAt
   have hp_eq_fderiv :
@@ -2070,7 +2070,7 @@ private lemma pair_support_of_active_and_zero_inactive_subgradients_counterexamp
     have hphi : (fun p : ℝ × ℝ ↦ phi p) = fun p ↦ p.1 - p.2 := by
       funext p
       simp [phi]
-    simpa [hphi, Real.norm_eq_abs] using
+    simpa [hphi, Real.norm_eq_abs] using!
       (convexOn_univ_norm : ConvexOn ℝ Set.univ (norm : ℝ → ℝ)).comp_affineMap phi
   · rw [is_subgradient_at_coe_iff]
     intro y
@@ -2140,9 +2140,9 @@ private lemma fixed_competitor_support_of_joint_split_objective
       simp [phi]
     have hslice_convex : ConvexOn ℝ Set.univ (fun z : E ↦ h (z, v0)) := by
       -- Restrict the joint smooth term to the active slice through `v0`.
-      simpa [Function.comp, hphi] using hh_convex.comp_affineMap phi
+      simpa [Function.comp, hphi] using! hh_convex.comp_affineMap phi
     -- Adding the frozen inactive constant preserves convexity of the touching majorant.
-    simpa [chi] using hslice_convex.add_const (q v0).toReal
+    simpa [chi] using! hslice_convex.add_const (q v0).toReal
   have heta_le_chi : ∀ x : E, eta x ≤ (chi x : EReal) := by
     intro x
     calc
@@ -2341,7 +2341,7 @@ private lemma two_block_x2_partial_infimum_support_at_half_step
           (LinearEquiv.prodComm ℝ E2 E1).toLinearMap.toAffineMap
         -- Swap the product coordinates so the generic split-objective bridge sees the active
         -- variable in first position.
-        simpa [Function.comp, phi] using hproblem.f_convex.comp_affineMap phi)
+        simpa [Function.comp, phi] using! hproblem.f_convex.comp_affineMap phi)
       (fun z1 ↦ hproblem.g1_proper.ne_bot z1)
       hproblem.g1_convex
       hslice_diff
@@ -2820,7 +2820,7 @@ lemma two_block_x1_half_step_gap_le_affine_quadratic
         (hproblem.g1_proper.ne_bot y1)
         hconv_rhs_ne_top
     rw [hconv_rhs_val] at hconv_toReal
-    simpa using hconv_toReal
+    simpa using! hconv_toReal
   have htrial_real :
       f (y1, x2 n) + (g2 (x2 n)).toReal + (g1 y1).toReal ≤
         (1 - t) * (F x[n]).toReal + t * FOpt +
@@ -3173,7 +3173,7 @@ lemma two_block_x2_next_gap_le_affine_quadratic
         (hproblem.g2_proper.ne_bot y2)
         hconv_rhs_ne_top
     rw [hconv_rhs_val] at hconv_toReal
-    simpa using hconv_toReal
+    simpa using! hconv_toReal
   have htrial_real :
       f (x1 (n + 1), y2) + (g1 (x1 (n + 1))).toReal + (g2 y2).toReal ≤
         (1 - t) * (F xHalf).toReal + t * FOpt +

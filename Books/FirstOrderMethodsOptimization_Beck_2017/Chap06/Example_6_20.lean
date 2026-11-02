@@ -87,7 +87,7 @@ private theorem lowerSemicontinuous_nonnegative_cubic_penalty (lam : ℝ) :
   have hcube :
       LowerSemicontinuous (Real.toEReal ∘ fun t : ℝ ↦ lam * t ^ (3 : ℕ)) :=
     (continuous_coe_real_ereal.comp hcont).lowerSemicontinuous
-  simpa [nonnegative_cubic_penalty] using
+  simpa [nonnegative_cubic_penalty] using!
     hind.add' hcube
       (fun _ ↦ EReal.continuousAt_add
         (Or.inr (EReal.coe_ne_bot _))
@@ -124,7 +124,7 @@ private theorem isConvex_nonnegative_cubic_penalty (lam : ℝ) (hlam : 0 ≤ lam
         lam * (a * x + b * y) ^ (3 : ℕ) ≤
           a * (lam * x ^ (3 : ℕ)) + b * (lam * y ^ (3 : ℕ)) :=
       hconv.2 hx_nonneg hy_nonneg ha hb hab
-    simpa [nonnegative_cubic_penalty_apply, hx_nonneg, hy_nonneg, hxy_nonneg] using hconv_real
+    simpa [nonnegative_cubic_penalty_apply, hx_nonneg, hy_nonneg, hxy_nonneg] using! hconv_real
 
 /-- Helper for Example 6.20: the scalar cubic proximal set at `0` is the singleton `{0}`. -/
 private theorem prox_nonnegative_cubic_penalty_at_zero (lam : ℝ) (hlam : 0 < lam) :

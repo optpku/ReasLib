@@ -37,10 +37,10 @@ public lemma relativeMaxOn_iff_isLocalMaxOn {S : Set ℝ} {f : ℝ → ℝ} {c :
       exact hδ hx.2 hxlt
     have hmem : {x | f x ≤ f c} ∈ 𝓝[S] c :=
       (Metric.mem_nhdsWithin_iff).2 ⟨δ, hδpos, hsubset⟩
-    simpa [IsLocalMaxOn, IsMaxFilter] using hmem
+    simpa [IsLocalMaxOn, IsMaxFilter] using! hmem
   · intro hloc
     have hmem : {x | f x ≤ f c} ∈ 𝓝[S] c := by
-      simpa [IsLocalMaxOn, IsMaxFilter] using hloc
+      simpa [IsLocalMaxOn, IsMaxFilter] using! hloc
     rcases (Metric.mem_nhdsWithin_iff).1 hmem with ⟨δ, hδpos, hsubset⟩
     refine ⟨δ, hδpos, ?_⟩
     intro x hx hxlt
@@ -63,10 +63,10 @@ public lemma relativeMinOn_iff_isLocalMinOn {S : Set ℝ} {f : ℝ → ℝ} {c :
       exact hδ hx.2 hxlt
     have hmem : {x | f c ≤ f x} ∈ 𝓝[S] c :=
       (Metric.mem_nhdsWithin_iff).2 ⟨δ, hδpos, hsubset⟩
-    simpa [IsLocalMinOn, IsMinFilter] using hmem
+    simpa [IsLocalMinOn, IsMinFilter] using! hmem
   · intro hloc
     have hmem : {x | f c ≤ f x} ∈ 𝓝[S] c := by
-      simpa [IsLocalMinOn, IsMinFilter] using hloc
+      simpa [IsLocalMinOn, IsMinFilter] using! hloc
     rcases (Metric.mem_nhdsWithin_iff).1 hmem with ⟨δ, hδpos, hsubset⟩
     refine ⟨δ, hδpos, ?_⟩
     intro x hx hxlt

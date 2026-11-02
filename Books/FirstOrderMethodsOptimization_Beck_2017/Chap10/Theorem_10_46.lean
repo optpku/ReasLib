@@ -44,7 +44,7 @@ lemma is_l_smooth_on_nonneg_weighted_sum
   refine ⟨?_, ?_⟩
   · intro x hx
     -- Each weighted summand is differentiable, hence so is their sum.
-    simpa [smul_eq_mul] using
+    simpa [smul_eq_mul] using!
       ((hs1.1 x hx).const_smul (gamma1 : ℝ)).add ((hs2.1 x hx).const_smul (gamma2 : ℝ))
   · intro x hx y hy
     have hxderiv :
@@ -58,7 +58,7 @@ lemma is_l_smooth_on_nonneg_weighted_sum
           ((hs1.1 x hx).const_smul (gamma1 : ℝ))
           ((hs2.1 x hx).const_smul (gamma2 : ℝ))]
         simp [fderiv_const_smul_field]
-      simpa [Pi.smul_apply, smul_eq_mul] using hsmul
+      simpa [Pi.smul_apply, smul_eq_mul] using! hsmul
     have hyderiv :
         fderiv ℝ (fun z ↦ (gamma1 : ℝ) * f1 z + (gamma2 : ℝ) * f2 z) y =
           (gamma1 : ℝ) • fderiv ℝ f1 y + (gamma2 : ℝ) • fderiv ℝ f2 y := by
@@ -70,7 +70,7 @@ lemma is_l_smooth_on_nonneg_weighted_sum
           ((hs1.1 y hy).const_smul (gamma1 : ℝ))
           ((hs2.1 y hy).const_smul (gamma2 : ℝ))]
         simp [fderiv_const_smul_field]
-      simpa [Pi.smul_apply, smul_eq_mul] using hsmul
+      simpa [Pi.smul_apply, smul_eq_mul] using! hsmul
     have hsub :
         (gamma1 : ℝ) • fderiv ℝ f1 x + (gamma2 : ℝ) • fderiv ℝ f2 x -
             ((gamma1 : ℝ) • fderiv ℝ f1 y + (gamma2 : ℝ) • fderiv ℝ f2 y) =
@@ -108,7 +108,7 @@ lemma fderiv_comp_continuousAffineMap
   -- Use the chain rule together with the canonical derivative of a continuous affine map.
   have hcomp : fderiv ℝ (f ∘ φ) x = (fderiv ℝ f (φ x)).comp φ.contLinear := by
     rw [fderiv_comp x hf φ.differentiableAt, φ.fderiv]
-  simpa [Function.comp] using hcomp
+  simpa [Function.comp] using! hcomp
 
 /-- Helper for Theorem 10.46: the displacement of a continuous affine map is controlled by the
 operator norm of its linear part. -/
@@ -188,7 +188,7 @@ theorem nonneg_weighted_sum
       μ := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Convexity is preserved by nonnegative scaling and addition.
-    simpa [smul_eq_mul] using (hh1.convex.smul gamma1.2).add (hh2.convex.smul gamma2.2)
+    simpa [smul_eq_mul] using! (hh1.convex.smul gamma1.2).add (hh2.convex.smul gamma2.2)
   · intro x
     -- The lower approximation bounds combine termwise.
     gcongr
@@ -232,7 +232,7 @@ theorem precompose_continuousAffineMap
       μ := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Convexity is preserved under affine precomposition.
-    simpa [Function.comp] using hh.convex.comp_affineMap (φ : E →ᵃ[ℝ] V)
+    simpa [Function.comp] using! hh.convex.comp_affineMap (φ : E →ᵃ[ℝ] V)
   · intro x
     -- The lower approximation bound is evaluated at `φ x`.
     simpa using hh.lower_le (φ x)

@@ -1262,7 +1262,7 @@ lemma primalMinimizerValue_eqDualProblemValue
       IsGLB
         (Set.range (composite_model_objective f (g ∘ A)))
         (composite_model_objective f (g ∘ A) xStar) := by
-    simpa using hxStar.isGLB (by simp : xStar ∈ (Set.univ : Set E))
+    simpa using! hxStar.isGLB (by simp : xStar ∈ (Set.univ : Set E))
   have hpOpt :
       pOpt = composite_model_objective f (g ∘ A) xStar := by
     rw [dual_based_proximal_gradient_primal_optimal_value_eq_sInf]
@@ -1587,7 +1587,7 @@ lemma shiftedObjective_gap_ge_halfSigmaSqdist_of_memPrimalArgmax
   exact
     (EReal.le_sub_iff_add_le
       (.inl (hne_bot_shift xBar))
-      (.inr (ne_of_lt hxShift))).2 (by simpa [add_comm] using hquad)
+      (.inr (ne_of_lt hxShift))).2 (by simpa [add_comm] using! hquad)
 
 /-- Helper for Theorem 12.8: Fenchel's inequality at `(-yBar)` gives
 `-(g∗) (-yBar) ≤ g z + ⟪yBar, z⟫`. -/

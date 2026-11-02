@@ -495,7 +495,7 @@ lemma sin_inv_seq_tendsto :
     Filter.tendsto_atTop_add_const_right _ _ h_nat
   have h_inv :
       Tendsto (fun n : ℕ => 1 / ((n : ℝ) + (1 / 2 : ℝ))) atTop (𝓝 (0 : ℝ)) := by
-    simpa [one_div] using (tendsto_inv_atTop_zero.comp h_shift)
+    simpa [one_div] using! (tendsto_inv_atTop_zero.comp h_shift)
   have h_mul :
       Tendsto (fun n : ℕ =>
           ((1 : ℝ) / Real.pi) * (1 / ((n : ℝ) + (1 / 2 : ℝ))))
@@ -834,7 +834,7 @@ lemma limitWithin_div {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}
     (limitWithin_iff_tendsto S g c Lg).1 hg |>.2
   refine (limitWithin_iff_tendsto S (fun x => f x / g x) c (Lf / Lg)).2 ?_
   refine ⟨hf.1, ?_⟩
-  simpa using (Filter.Tendsto.div hfT hgT hL0)
+  simpa using! (Filter.Tendsto.div hfT hgT hL0)
 
 /- Corollary 3.1.13: If `S ⊆ ℝ`, `c` is a cluster point of `S`, and the limit
 `lim_{x → c, x ∈ S} f x` exists for a function `f : ℝ → ℝ`, then the limit of

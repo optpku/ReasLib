@@ -286,7 +286,7 @@ lemma euclidean_epigraph_penalty_proper_closed_convex
     have hcont_penalty :
         Continuous (fun p : EP ↦ g (euclideanProductBase p) - euclideanProductHeight p) :=
       (hcont_g.comp hcont_base).sub hcont_height
-    simpa [euclidean_epigraph_penalty] using
+    simpa [euclidean_epigraph_penalty] using!
       (continuous_coe_real_ereal.comp hcont_penalty).lowerSemicontinuous
   have hdom :
       effective_domain (euclidean_epigraph_penalty g) = Set.univ := by
@@ -331,7 +331,7 @@ lemma euclidean_epigraph_penalty_proper_closed_convex
       simpa [euclidean_epigraph_penalty, EReal.coe_sub] using
         (EReal.coe_ne_bot (g (euclideanProductBase p) - euclideanProductHeight p))
     refine (is_convex_function_iff_convexOn_toReal hne_bot).2 ?_
-    simpa [hdom, euclidean_epigraph_penalty] using hconv_real
+    simpa [hdom, euclidean_epigraph_penalty] using! hconv_real
   exact ⟨hproper, hclosed, hconv⟩
 
 /-- Helper for Theorem 6.36: the repaired Euclidean residual is nonincreasing on nonnegative
@@ -795,7 +795,7 @@ theorem epigraph_projection_residual_antitoneOn_nonneg
         ⟨u2, hprox2scaled⟩
       have hprox2 :
           prox[fun y : E ↦ (lam2 : EReal) * (g y : EReal)] x = {u2} := by
-        simpa [f, Pi.smul_apply, smul_eq_mul, lam2Pos] using hprox2scaled
+        simpa [f, Pi.smul_apply, smul_eq_mul, lam2Pos] using! hprox2scaled
       have hu2 : u2 ∈ prox[fun y : E ↦ (lam2 : EReal) * (g y : EReal)] x := by
         simpa [hprox2]
       have hu2_min :
@@ -822,7 +822,7 @@ theorem epigraph_projection_residual_antitoneOn_nonneg
           epigraph_projection_residual_eq_of_scaled_prox_eq_singleton g x s 0 x
             (by
               -- At `λ = 0`, the proximal set is the singleton `{x}`.
-              simpa [Pi.smul_apply, smul_eq_mul] using prox_zero_eq_singleton x)
+              simpa [Pi.smul_apply, smul_eq_mul] using! prox_zero_eq_singleton x)
       -- The positive branch decreases the function value, and subtracting `λ₂` only decreases it
       -- further relative to the zero branch.
       rw [hres2, hres0]
@@ -845,10 +845,10 @@ theorem epigraph_projection_residual_antitoneOn_nonneg
         ⟨u2, hprox2scaled⟩
       have hprox1 :
           prox[fun y : E ↦ (lam1 : EReal) * (g y : EReal)] x = {u1} := by
-        simpa [f, Pi.smul_apply, smul_eq_mul, lam1Pos] using hprox1scaled
+        simpa [f, Pi.smul_apply, smul_eq_mul, lam1Pos] using! hprox1scaled
       have hprox2 :
           prox[fun y : E ↦ (lam2 : EReal) * (g y : EReal)] x = {u2} := by
-        simpa [f, Pi.smul_apply, smul_eq_mul, lam2Pos] using hprox2scaled
+        simpa [f, Pi.smul_apply, smul_eq_mul, lam2Pos] using! hprox2scaled
       have hu1 : u1 ∈ prox[((lam1Pos : EReal) • f)] x := by
         simpa [hprox1scaled]
       have hu2 : u2 ∈ prox[((lam2Pos : EReal) • f)] x := by

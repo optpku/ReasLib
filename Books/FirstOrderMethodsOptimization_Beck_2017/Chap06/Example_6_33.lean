@@ -87,7 +87,7 @@ lemma euclidean_l1_owner_proper_closed_convex :
       ((WithLp.linearEquiv (p := (1 : ENNReal)) (K := ℝ) (V := ι → ℝ)).symm.toLinearMap).comp
         ((WithLp.linearEquiv (p := (2 : ENNReal)) (K := ℝ) (V := ι → ℝ)).toLinearMap)
     have hconv : ConvexOn ℝ Set.univ (fun y : E ↦ ‖l1Map y‖) := by
-      simpa using convexOn_univ_norm.comp_linearMap l1Map
+      simpa using! convexOn_univ_norm.comp_linearMap l1Map
     simpa [l1Map, effective_domain, EuclideanSpace.l1Norm] using hconv
 
 -- Proof sketch: specialize the canonical level-set residual from Theorem 6.30 to the
@@ -113,7 +113,7 @@ theorem l1ClosedBallProjectionResidual_eq
         exact congrArg (fun s : Set E ↦ sInf (F '' s) - α) hprox
       calc
         level_set_projection_residual F α x lam = sInf (F '' {T_[(lam : ℝ)] x}) - α := by
-          simpa [level_set_projection_residual] using hcollapse
+          simpa [level_set_projection_residual] using! hcollapse
         _ = F (T_[(lam : ℝ)] x) - α := by
           simp
     _ = ((‖T_[(lam : ℝ)] x‖₁ - α : ℝ) : EReal) := by
@@ -205,7 +205,7 @@ theorem projection_mapping_l1ClosedBall_eq_singleton_of_root
     calc
       level_set_projection_residual F α x (lam : ℝ) =
           ((‖T_[(lam : ℝ)] x‖₁ - α : ℝ) : EReal) := by
-            simpa [lamNN] using l1ClosedBallProjectionResidual_eq α x lamNN
+            simpa [lamNN] using! l1ClosedBallProjectionResidual_eq α x lamNN
       _ = 0 := by
         exact_mod_cast sub_eq_zero.mpr hroot
   -- Theorem 6.30 identifies the active projection branch with the scaled proximal map.

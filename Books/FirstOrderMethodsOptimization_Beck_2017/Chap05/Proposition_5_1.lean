@@ -106,13 +106,13 @@ private theorem quadratic_affine_function_coordinate_hasFDerivAt
           ((dotProductContinuousBilin.precompR E x A.mulVecLin.toContinuousLinearMap) +
             (dotProductContinuousBilin.precompL E (ContinuousLinearMap.id ℝ E) (A *ᵥ x)))) x := by
     -- Scaling by `1 / 2` preserves the derivative and prepares the symmetry cancellation.
-    simpa using hquadRaw.const_smul (1 / 2 : ℝ)
+    convert! hquadRaw.const_smul (1 / 2 : ℝ) using 1 <;> rfl
   have hlin :
       HasFDerivAt (fun y : E ↦ dotProduct b y)
         (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)) x := by
     -- The linear term already is its own derivative.
-    simpa [dotProduct_comm] using
-      (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)).hasFDerivAt
+    convert!
+      (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)).hasFDerivAt using 1 <;> rfl
   have hsum := (hquad.add hlin).add_const c
   have hsum' :
       HasFDerivAt
@@ -138,7 +138,7 @@ private theorem quadratic_affine_function_coordinate_hasFDerivAt
     ring
   rw [hderiv_eq] at hsum'
   -- The function side is exactly the coordinate quadratic-affine owner from Chapter 4.
-  convert hsum' using 1
+  convert! hsum' using 1 <;> rfl
 
 -- Proof sketch: compose the coordinate derivative formula with `WithLp.ofLp`; the composite
 -- functional is precisely the Chapter 1 pairing owner `lpPairingDual`.
@@ -231,8 +231,7 @@ theorem quadratic_affine_function_on_lp_is_l_smooth_on_opNorm
       rfl
     calc
       ‖A.toLpLin p q (x - y)‖ ≤ ‖A.toLpLin p q‖ * ‖x - y‖ := by
-        simpa only [LinearMap.coe_toContinuousLinearMap] using
-          (A.toLpLin p q).toContinuousLinearMap.le_opNorm (x - y)
+        convert! (A.toLpLin p q).toContinuousLinearMap.le_opNorm (x - y) using 1 <;> rfl
       _ = (Real.toNNReal ‖A‖[p,q] : ℝ) * ‖x - y‖ := by
         rw [hOp]
 -- Proof sketch: evaluate any smoothness inequality on a unit-ball maximizer of `A.toLpLin p q`;

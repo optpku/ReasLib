@@ -56,7 +56,7 @@ private lemma source0_isLSmoothOn_precomposeInclusionInDoubleDual
           (fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x)).comp
             (NormedSpace.inclusionInDoubleDual ℝ E) := by
       -- The chain rule computes the derivative of the linear-precomposed function explicitly.
-      simpa using
+      simpa using!
         ((hΦ.1 (NormedSpace.inclusionInDoubleDual ℝ E x) (by simp)).hasFDerivAt.comp x
           (by fun_prop :
             HasFDerivAt
@@ -68,7 +68,7 @@ private lemma source0_isLSmoothOn_precomposeInclusionInDoubleDual
           (fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y)).comp
             (NormedSpace.inclusionInDoubleDual ℝ E) := by
       -- The same chain rule formula applies at `y`.
-      simpa using
+      simpa using!
         ((hΦ.1 (NormedSpace.inclusionInDoubleDual ℝ E y) (by simp)).hasFDerivAt.comp y
           (by fun_prop :
             HasFDerivAt
@@ -80,7 +80,7 @@ private lemma source0_isLSmoothOn_precomposeInclusionInDoubleDual
         ‖NormedSpace.inclusionInDoubleDual ℝ E x -
             NormedSpace.inclusionInDoubleDual ℝ E y‖ = ‖x - y‖ := by
       -- The inclusion into the double dual is an isometry.
-      simpa [map_sub] using
+      simpa [map_sub] using!
         (NormedSpace.inclusionInDoubleDualLi (𝕜 := ℝ) (E := E)).norm_map (x - y)
     calc
       ‖fderiv ℝ (fun z : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E z)) x -

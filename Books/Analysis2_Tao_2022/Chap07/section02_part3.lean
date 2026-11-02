@@ -503,11 +503,11 @@ lemma helperForProposition_7_7_zeroRightDim_preimage_prod_univ_aux
     constructor
     · intro hx
       rw [helperForProposition_7_7_mem_cast_set_iff_aux (h := hn)]
-      simpa [Fin.castAdd_zero] using hx.1
+      simpa [Fin.castAdd_zero] using! hx.1
     · intro hx
       rw [helperForProposition_7_7_mem_cast_set_iff_aux (h := hn)] at hx
       have hMemA : ((Fin.appendEquiv n 0).symm x).1 ∈ A := by
-        simpa [Fin.castAdd_zero] using hx
+        simpa [Fin.castAdd_zero] using! hx
       have hUniv : ((Fin.appendEquiv n 0).symm x).2 ∈ (Set.univ : Set (Fin 0 → ℝ)) := by
         simp
       exact And.intro hMemA hUniv
@@ -1599,11 +1599,11 @@ lemma helperForProposition_7_7_zeroRightDim_preimage_prod_univ
     constructor
     · intro hx
       rw [helperForProposition_7_7_mem_cast_set_iff (h := hn)]
-      simpa [Fin.castAdd_zero] using hx.1
+      simpa [Fin.castAdd_zero] using! hx.1
     · intro hx
       rw [helperForProposition_7_7_mem_cast_set_iff (h := hn)] at hx
       have hMemA : ((Fin.appendEquiv n 0).symm x).1 ∈ A := by
-        simpa [Fin.castAdd_zero] using hx
+        simpa [Fin.castAdd_zero] using! hx
       have hUniv : ((Fin.appendEquiv n 0).symm x).2 ∈ (Set.univ : Set (Fin 0 → ℝ)) := by
         simp
       exact And.intro hMemA hUniv

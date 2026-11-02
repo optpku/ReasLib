@@ -130,7 +130,7 @@ lemma helperForTheorem_1_4_subseq_tendsto (X : Type u) [MetricSpace X]
     have hhalf : ε / 2 < ε := by
       linarith
     exact lt_of_le_of_lt hdist_le hhalf
-  simpa [L] using hdist_lt
+  simpa [L] using! hdist_lt
 
 /-- Theorem 1.4: Let `(X,d)` be a metric space. Define `Xbar` as the set of equivalence classes
 of Cauchy sequences in `X` under `(x_n) ~ (y_n)` iff `d(x_n,y_n) -> 0` as `n -> infinity`. For
@@ -194,7 +194,7 @@ theorem completionViaFormalLimitsIota_props (X : Type u) [MetricSpace X] :
               ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩ =
             Quotient.mk (FormalLimitSetoid (X := X))
               ⟨fun _ : ℕ => y, cauchySeq_const' (X := X) y⟩ := by
-        simpa [completionViaFormalLimitsIota] using hxy
+        simpa [completionViaFormalLimitsIota] using! hxy
       have hrel :
           FormalLimitRel (X := X)
               ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩
@@ -230,7 +230,7 @@ theorem completionViaFormalLimitsIota_props (X : Type u) [MetricSpace X] :
           helperForProposition_1_24_formalLimitDist (X := X)
               ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩
               ⟨fun _ : ℕ => y, cauchySeq_const' (X := X) y⟩ = dist x y := by
-        simpa [helperForProposition_1_24_formalLimitDist] using hlim_eq
+        simpa [helperForProposition_1_24_formalLimitDist] using! hlim_eq
       simpa [completionViaFormalLimitsDist, completionViaFormalLimitsIota, hdist_eq]
     · refine (isometry_iff_dist_eq).2 ?_
       intro x y
@@ -252,13 +252,13 @@ theorem completionViaFormalLimitsIota_props (X : Type u) [MetricSpace X] :
           helperForProposition_1_24_formalLimitDist (X := X)
               ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩
               ⟨fun _ : ℕ => y, cauchySeq_const' (X := X) y⟩ = dist x y := by
-        simpa [helperForProposition_1_24_formalLimitDist] using hlim_eq
+        simpa [helperForProposition_1_24_formalLimitDist] using! hlim_eq
       have hdist :
           dist x y =
             completionViaFormalLimitsDist X (completionViaFormalLimitsIota X x)
               (completionViaFormalLimitsIota X y) := by
         simpa [completionViaFormalLimitsDist, completionViaFormalLimitsIota, hdist_eq]
-      simpa using hdist.symm
+      simpa using! hdist.symm
 
 /-- Equality in `X` is equivalent to equality in the formal completion via `iota`. -/
 lemma completionViaFormalLimitsIota_eq_iff {X : Type u} [MetricSpace X] (x y : X) :
@@ -272,7 +272,7 @@ lemma completionViaFormalLimitsIota_eq_iff {X : Type u} [MetricSpace X] (x y : X
             ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩ =
           Quotient.mk (FormalLimitSetoid (X := X))
             ⟨fun _ : ℕ => y, cauchySeq_const' (X := X) y⟩ := by
-      simpa [completionViaFormalLimitsIota] using hxy
+      simpa [completionViaFormalLimitsIota] using! hxy
     have hrel :
         FormalLimitRel (X := X)
             ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩
@@ -312,7 +312,7 @@ lemma completionViaFormalLimitsIota_dist {X : Type u} [MetricSpace X] (x y : X) 
       helperForProposition_1_24_formalLimitDist (X := X)
           ⟨fun _ : ℕ => x, cauchySeq_const' (X := X) x⟩
           ⟨fun _ : ℕ => y, cauchySeq_const' (X := X) y⟩ = dist x y := by
-    simpa [helperForProposition_1_24_formalLimitDist] using hlim_eq
+    simpa [helperForProposition_1_24_formalLimitDist] using! hlim_eq
   simpa [completionViaFormalLimitsDist, completionViaFormalLimitsIota, hdist_eq]
 
 /-- The canonical embedding into the formal completion is an isometry. -/
@@ -320,7 +320,7 @@ theorem completionViaFormalLimitsIota_isometry {X : Type u} [MetricSpace X] :
     Isometry (completionViaFormalLimitsIota X) := by
   refine (isometry_iff_dist_eq).2 ?_
   intro x y
-  simpa using (completionViaFormalLimitsIota_dist (X := X) x y).symm
+  simpa using! (completionViaFormalLimitsIota_dist (X := X) x y).symm
 
 /-- Helper for Proposition 1.26: each formal limit class lies in the closure of the canonical image of `X`. -/
 lemma helperForProposition_1_26_mk_mem_closure_range_iota {X : Type u} [MetricSpace X]
@@ -370,7 +370,7 @@ lemma helperForProposition_1_26_mk_mem_closure_range_iota {X : Type u} [MetricSp
         completionViaFormalLimitsDist X q
           (completionViaFormalLimitsIota X (x.1 N)) < ε
     exact hdist_lt
-  simpa [q] using hq
+  simpa [q] using! hq
 
 /-- Helper for Proposition 1.26: the canonical map into the completion has dense range. -/
 theorem helperForProposition_1_26_denseRange_iota (X : Type u) [MetricSpace X] :
@@ -454,7 +454,6 @@ theorem exists_completion_metricSpace (X : Type u) [MetricSpace X] :
         CompleteSpace Xbar ∧
           ∃ iota : X → Xbar, Isometry iota ∧ DenseRange iota) := by
   refine ⟨CompletionViaFormalLimits X, completionViaFormalLimitsMetricSpace (X := X), ?_⟩
-  dsimp
   refine And.intro ?_ ?_
   · exact completionViaFormalLimits_completeSpace (X := X)
   · refine ⟨completionViaFormalLimitsIota X, ?_, ?_⟩

@@ -191,7 +191,7 @@ lemma auxiliaryAffinePerturbation_closed
     refine hlinear_closed.add' hψ_closed ?_
     intro x
     exact EReal.continuousAt_add (.inl (EReal.coe_ne_top (a x))) (.inl (EReal.coe_ne_bot (a x)))
-  simpa [Pi.add_apply] using hsum_closed
+  simpa [Pi.add_apply] using! hsum_closed
 
 /-- Helper for Algorithm 10.69: the constrained-potential spelling agrees pointwise with the raw
 composite objective `x ↦ ψ x + ω x`. -/
@@ -370,12 +370,16 @@ lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
     exact AffinePerturbedPenalty.proper ψ ω xk hψ_proper
   have hψb_closed :
       LowerSemicontinuous (affinePerturbedPenalty ψ ω xk) := by
-    -- Repackage the normalized perturbation as an ordinary finite linear perturbation.
-    have hclosed :=
-      auxiliaryAffinePerturbation_closed ψ aω hψ_closed
+    have hclosed := auxiliaryAffinePerturbation_closed ψ aω hψ_closed
     have hclosed' : LowerSemicontinuous (fun x ↦ ψ x + ((aω x : ℝ) : EReal)) := by
       simpa [Pi.add_apply, add_comm] using hclosed
-    simpa [affinePerturbedPenalty, haω_apply, Pi.add_apply] using hclosed'
+    have heq : (fun x ↦ ψ x + ((aω x : ℝ) : EReal)) =
+        affinePerturbedPenalty ψ ω xk := by
+      funext x
+      dsimp only [affinePerturbedPenalty]
+      rw [haω_apply]
+    rw [← heq]
+    exact hclosed'
   have hψb_convex :
       is_convex_function (affinePerturbedPenalty ψ ω xk) := by
     -- The same finite-perturbation route gives convexity.
@@ -411,7 +415,7 @@ lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
               (((inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) xk - (ω xk).toReal : ℝ)) : EReal) := by
       intro x
       simpa [ψ, scaled_bregman_objective, Pi.smul_apply, smul_eq_mul, add_assoc, add_left_comm,
-        add_comm, one_mul] using SecondProxObjective.eq_linearized_add_const ψ ω xk x
+        add_comm, one_mul] using! SecondProxObjective.eq_linearized_add_const ψ ω xk x
     have hiff :
         IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ xStar ↔
           IsMinOn (linearizedSecondProxObjective ψ ω xk) Set.univ xStar :=
@@ -430,7 +434,7 @@ lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
                 (((inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) xk - (ω xk).toReal : ℝ)) : EReal) := by
         intro x
         simpa [ψ, scaled_bregman_objective, Pi.smul_apply, smul_eq_mul, add_assoc, add_left_comm,
-          add_comm, one_mul] using SecondProxObjective.eq_linearized_add_const ψ ω xk x
+          add_comm, one_mul] using! SecondProxObjective.eq_linearized_add_const ψ ω xk x
       have hiff :
           IsMinOn (scaled_bregman_objective f g ω xk Lk) Set.univ y ↔
             IsMinOn (linearizedSecondProxObjective ψ ω xk) Set.univ y :=

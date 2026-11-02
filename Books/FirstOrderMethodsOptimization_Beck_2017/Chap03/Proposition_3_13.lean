@@ -121,7 +121,7 @@ theorem hasGradientAt_inv_mulVec_of_posDef_matrix_inner
         f
         (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ D))
         ((e : WeightedSpace H hH →L[ℝ] (Fin m → ℝ)) x) := by
-    simpa [weightedToEuclidean] using hD
+    simpa [weightedToEuclidean] using! hD
   have hD_weighted :
       HasFDerivAt
         (fun y : WeightedSpace H hH ↦ f y)
@@ -129,7 +129,7 @@ theorem hasGradientAt_inv_mulVec_of_posDef_matrix_inner
           (e : WeightedSpace H hH →L[ℝ] (Fin m → ℝ)))
         x := by
     -- Transport the Euclidean derivative across the domain equivalence `e`.
-    simpa [Function.comp, weightedToEuclidean] using
+    simpa [Function.comp, weightedToEuclidean] using!
       (e.comp_right_hasFDerivAt_iff
         (f := f)
         (x := x)

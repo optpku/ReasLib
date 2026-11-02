@@ -583,7 +583,7 @@ lemma harmonic_power_series_behavior (x : ℝ) :
                   (fun n : ℕ =>
                     ∑ i ∈ Finset.Iic n, (1 : ℝ) / (i + 1))
                   Filter.atTop (𝓝 l) := by
-              simpa [Function.comp] using hIic
+              simpa [Function.comp] using! hIic
             simpa [hIic_range] using hIic'
           have hdiv :
               Filter.Tendsto
@@ -688,7 +688,7 @@ lemma harmonic_power_series_behavior (x : ℝ) :
                 Filter.Tendsto
                   (fun n : ℕ => ∑ i ∈ Finset.Iic n, f i)
                   Filter.atTop (𝓝 l) := by
-              simpa [Function.comp] using hIic
+              simpa [Function.comp] using! hIic
             simpa [hIic_range] using hIic'
           have hpartial_succ :
               Filter.Tendsto
@@ -960,7 +960,7 @@ lemma limsup_mul_const_rpow {u : ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c) :
       ENNReal.ofReal c * Filter.limsup b Filter.atTop ≤
         Filter.limsup (fun n => b n * a n) Filter.atTop := by
       have h := ENNReal.le_limsup_mul (u := b) (v := a) (f := Filter.atTop)
-      simpa [hliminf_a, mul_comm, mul_left_comm, mul_assoc] using h
+      simpa [hliminf_a, mul_comm, mul_left_comm, mul_assoc] using! h
     have hge : Filter.limsup (fun n => b n * a n) Filter.atTop ≤
         ENNReal.ofReal c * Filter.limsup b Filter.atTop := by
       have hne_top : Filter.limsup a Filter.atTop ≠ ⊤ := by
@@ -974,7 +974,7 @@ lemma limsup_mul_const_rpow {u : ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c) :
         simpa [hlimsup_a] using hcne
       have h := ENNReal.limsup_mul_le' (u := b) (v := a) (f := Filter.atTop)
         (h := Or.inr hne_top) (h' := Or.inr hne_zero)
-      simpa [hlimsup_a, mul_comm, mul_left_comm, mul_assoc] using h
+      simpa [hlimsup_a, mul_comm, mul_left_comm, mul_assoc] using! h
     calc
       Filter.limsup (fun n : ℕ =>
           ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
@@ -1049,7 +1049,7 @@ lemma limsup_scaled_real {a : ℕ → ℝ} {x x0 : ℝ} {R : ENNReal}
         ENNReal.toReal S < ENNReal.toReal (S + 1) := by
       have htoReal_add :
           ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
-        simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+        simpa using! (ENNReal.toReal_add hS_ne_top (by simp))
       rw [htoReal_add]
       linarith
     exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto
@@ -1206,7 +1206,7 @@ theorem power_series_radius_by_limsup {a : ℕ → ℝ} {x0 : ℝ} {R : ENNReal}
           ENNReal.toReal S < ENNReal.toReal (S + 1) := by
         have htoReal_add :
             ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
-          simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+          simpa using! (ENNReal.toReal_add hS_ne_top (by simp))
         rw [htoReal_add]
         linarith
       exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto

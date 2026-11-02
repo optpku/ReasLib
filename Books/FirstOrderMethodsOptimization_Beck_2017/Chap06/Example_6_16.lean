@@ -230,7 +230,7 @@ lemma scaled_objective_le_along_sum_fiber
             simp [proximal_objective, s]
     _ ≤ s * g (∑ i, u i) +
           (s * (((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ)) : ℝ)) : EReal)) := by
-            simpa [add_assoc, add_left_comm, add_comm] using
+            simpa [add_assoc, add_left_comm, add_comm] using!
               add_le_add_left hquad (s * g (∑ i, u i))
     _ = s * (g (∑ i, u i) + (((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ)) : ℝ)) : EReal)) := by
             rw [EReal.left_distrib_of_nonneg_of_ne_top hs_nonneg hs_top]

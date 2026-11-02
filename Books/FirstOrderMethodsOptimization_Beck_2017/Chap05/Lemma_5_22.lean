@@ -126,9 +126,9 @@ theorem exists_subgradient_selection_of_absolutelyContinuousToReal
           simp [hsingle]
         rw [mem_euclideanSubdifferential_iff]
         simpa [g, gradient_eq_deriv', InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hstrong
-      simpa only [h, htdiff] using hmem
+      simpa only [h, htdiff] using! hmem
     · -- At the exceptional interior points, use the arbitrary Euclidean subgradient witness.
-      simpa only [h, htdiff, ht] using
+      simpa only [h, htdiff, ht] using!
         Classical.choose_spec (euclideanSubdifferential_nonempty_of_mem_Ioo f h_convex hdom ht)
   have hh_eq_deriv :
       h =ᵐ[MeasureTheory.volume.restrict (Ι a b)] deriv g := by
@@ -322,7 +322,7 @@ lemma rightDeriv_intervalIntegrableOnLeftHalf
       -- On interior points, convexity identifies the one-sided derivative with the right derivative.
       simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
     -- Differentiate the affine shift `x ↦ K * x` and subtract the derivative of `g`.
-    simpa [h] using (hasDerivAt_const_mul K).hasDerivWithinAt.sub hg
+    simpa [h] using! (hasDerivAt_const_mul K).hasDerivWithinAt.sub hg
   have hshift_nonneg : ∀ x ∈ Set.Ioo a m, 0 ≤ K - h x := by
     intro x hx
     have hx_int : x ∈ interior (effective_domain f) :=
@@ -401,7 +401,7 @@ lemma rightDeriv_intervalIntegrableOnRightHalf
       -- On interior points, convexity identifies the one-sided derivative with the right derivative.
       simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
     -- Differentiate the affine shift `x ↦ K * x` and subtract it from the derivative of `g`.
-    simpa [h] using hg.sub (hasDerivAt_const_mul K).hasDerivWithinAt
+    simpa [h] using! hg.sub (hasDerivAt_const_mul K).hasDerivWithinAt
   have hshift_nonneg : ∀ x ∈ Set.Ioo m b, 0 ≤ h x - K := by
     intro x hx
     have hx_int : x ∈ interior (effective_domain f) :=

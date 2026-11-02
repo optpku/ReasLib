@@ -259,7 +259,7 @@ lemma helperForLemma_7_11_isOpen_measurableSet_generateFrom_openBoxes
         (MeasurableSpace.generateFrom (helperForLemma_7_11_openBoxFamily m)) V := by
     rw [← hBorel]
     exact hVMeasBorel
-  simpa [helperForLemma_7_11_openBoxFamily] using hVMeas
+  simpa [helperForLemma_7_11_openBoxFamily] using! hVMeas
 
 /-- Helper for Lemma 7.11: null measurability of preimages extends from open boxes to generated sets. -/
 lemma helperForLemma_7_11_nullMeasurable_preimage_of_generateFrom

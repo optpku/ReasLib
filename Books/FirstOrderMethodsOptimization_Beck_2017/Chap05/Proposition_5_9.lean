@@ -227,22 +227,23 @@ private theorem softmaxDifference_pairing_bound [NeZero n]
     have hcoord :
         ∀ i : Fin n, HasDerivAt (fun u : ℝ ↦ (z u).ofLp i) ((y - x).ofLp i) t := by
       intro i
-      simpa using
+      convert!
         HasFDerivAt.comp_hasDerivAt t
-          (PiLp.hasFDerivAt_apply (⊤ : ENNReal) (z t) i) hz'
+          (PiLp.hasFDerivAt_apply (⊤ : ENNReal) (z t) i) hz' using 1 <;>
+        simp [Function.comp_def]
     have hnum :
         HasDerivAt numerator
           (∑ i, WithLp.ofLp s i * Real.exp ((z t).ofLp i) * (y - x).ofLp i) t := by
-      convert
+      convert!
         (HasDerivAt.sum (u := Finset.univ)
           (fun i _ ↦ ((hcoord i).exp.const_mul (WithLp.ofLp s i)))) using 1
       · ext u
         simp [numerator]
-      · ring
+      · simp only [mul_assoc]
     have hden :
         HasDerivAt denominator
           (∑ i, Real.exp ((z t).ofLp i) * (y - x).ofLp i) t := by
-      convert (HasDerivAt.sum (u := Finset.univ) fun i _ ↦ (hcoord i).exp) using 1
+      convert! (HasDerivAt.sum (u := Finset.univ) fun i _ ↦ (hcoord i).exp) using 1
       · ext u
         simp [denominator]
     have hquot :

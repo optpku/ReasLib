@@ -9,6 +9,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8.PairBridge
 
+set_option maxHeartbeats 2000000
+
 -- Theorem-local helpers for Lemma 14.4.
 -- Semantic recall: the valid Chapter 14 route is to descend first to the current-fiber partial
 -- infimum and only then pass back to support on the fixed `xStar` fiber. This support file keeps
@@ -141,7 +143,7 @@ lemma convexRealSupportUnivFDeriv
   let ψ : ℝ → ℝ := fun t ↦ φ (line t)
   have hψ_convex : ConvexOn ℝ Set.univ ψ := by
     -- Restrict the ambient convex function to the affine line through `x` and `y`.
-    simpa [ψ, line] using
+    simpa [ψ, line] using!
       hφ_convex.comp_affineMap (AffineMap.lineMap x y)
   have hψ_deriv : HasDerivAt ψ (fderiv ℝ φ x (y - x)) 0 := by
     -- Differentiate the line restriction at the base point and identify the direction `y - x`.
@@ -151,7 +153,7 @@ lemma convexRealSupportUnivFDeriv
       simpa [line] using
         (show HasDerivAt (AffineMap.lineMap x y) (y - x) (0 : ℝ) from
           AffineMap.hasDerivAt_lineMap)
-    simpa [ψ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+    simpa [ψ, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
   have hsecant :
       fderiv ℝ φ x (y - x) ≤ slope ψ 0 1 := by
     -- Convexity bounds the derivative at the left endpoint by the secant slope.
@@ -539,10 +541,10 @@ lemma twoBlockX1InactiveMarginalSupportAtStar
     have hphi : (fun y1 ↦ phi y1) = fun y1 ↦ (y1, x2 k) := by
       funext y1
       simp [phi]
-    simpa [Function.comp, hphi] using hf_convex.comp_affineMap phi
+    simpa [Function.comp, hphi] using! hf_convex.comp_affineMap phi
   have hchi_convex : ConvexOn ℝ Set.univ chi := by
     -- Adding the frozen inactive penalty value preserves convexity of the real-valued slice.
-    simpa [chi] using hslice_convex.add_const ((g2 (x2 k)).toReal)
+    simpa [chi] using! hslice_convex.add_const ((g2 (x2 k)).toReal)
   have hchi_diff : DifferentiableAt ℝ chi (x1 k) := by
     have hdiff : DifferentiableAt ℝ f1 (x1 k) := by
       -- Global `L₁`-smoothness makes the frozen slice differentiable at the current iterate.
@@ -568,7 +570,7 @@ lemma twoBlockX1InactiveMarginalSupportAtStar
       exact ((is_l_smooth_on_iff.mp hf_x1_smooth).1 (x1 k) (by simp)).hasGradientAt
     have hchi_grad :
         HasGradientAt chi (∇ (fun y1 ↦ f (y1, x2 k)) (x1 k)) (x1 k) := by
-      simpa [chi] using (hbase.hasFDerivAt.add_const ((g2 (x2 k)).toReal)).hasGradientAt
+      simpa [chi] using! (hbase.hasFDerivAt.add_const ((g2 (x2 k)).toReal)).hasGradientAt
     exact (HasGradientAt.unique hchi_grad hchi_diff.hasGradientAt).symm
   -- Apply the generic touched-majorant bridge to the current inactive marginal and frozen slice.
   simpa [hgrad_chi] using
@@ -695,7 +697,7 @@ lemma twoBlockX1ProxCandidateAffineUpperBoundAtStar
     have hsupport' :
         inner ℝ (Gk - ∇ f1 (x1 k)) (xStar.1 - xPlus) ≤
           (g1 xStar.1).toReal - (g1 xPlus).toReal := by
-      simpa [xPlus, Gk] using hsupport
+      simpa [xPlus, Gk] using! hsupport
     have hflip :
         inner ℝ (Gk - ∇ f1 (x1 k)) (xStar.1 - xPlus) =
           -inner ℝ (Gk - ∇ f1 (x1 k)) (xPlus - xStar.1) := by
@@ -799,7 +801,7 @@ lemma twoBlockX1ProxCandidateGapLeGradientMapping
   have hxplus_eq :
       xPlus = x1 k - (1 / (L1 : ℝ)) • Gk := by
     -- Normalize the prox-gradient trial point into the residual spelling used in Chapter 10.
-    simpa [xPlus, Gk, prox_gradient_operator_apply, prox_gradient_mapping_apply] using
+    simpa [xPlus, Gk, prox_gradient_operator_apply, prox_gradient_mapping_apply] using!
       (prox_grad_operator_eq_sub_gradient_mapping
         (f := Function.toEReal fun y1 ↦ f (y1, x2 k))
         (g := g1)
@@ -1122,7 +1124,7 @@ lemma twoBlockX2InactiveMarginalSupportAtStar
     have hswap_convex : ConvexOn ℝ Set.univ (fun p : E2 × E1 ↦ f (p.2, p.1)) := by
       let phi : E2 × E1 →ᵃ[ℝ] E1 × E2 :=
         (LinearEquiv.prodComm ℝ E2 E1).toLinearMap.toAffineMap
-      simpa [Function.comp, phi] using hf_convex.comp_affineMap phi
+      simpa [Function.comp, phi] using! hf_convex.comp_affineMap phi
     have hH_convex : is_convex_function H := by
       -- Swap the product coordinates so the inactive penalty again lives on the second factor.
       exact
@@ -1139,11 +1141,11 @@ lemma twoBlockX2InactiveMarginalSupportAtStar
     have hphi : (fun y2 ↦ phi y2) = fun y2 ↦ (x1 (k + 1), y2) := by
       funext y2
       simp [phi]
-    simpa [Function.comp, hphi] using hf_convex.comp_affineMap phi
+    simpa [Function.comp, hphi] using! hf_convex.comp_affineMap phi
   have hchi_convex : ConvexOn ℝ Set.univ chi := by
     -- Adding the frozen active penalty value preserves convexity
     -- of the real-valued half-step slice.
-    simpa [chi] using hslice_convex.add_const ((g1 (x1 (k + 1))).toReal)
+    simpa [chi] using! hslice_convex.add_const ((g1 (x1 (k + 1))).toReal)
   have hchi_diff : DifferentiableAt ℝ chi (x2 k) := by
     have hdiff : DifferentiableAt ℝ f2 (x2 k) := by
       -- Global `L₂`-smoothness makes the frozen slice differentiable at the half-step point.
@@ -1171,7 +1173,7 @@ lemma twoBlockX2InactiveMarginalSupportAtStar
       exact ((is_l_smooth_on_iff.mp hf_x2_smooth).1 (x2 k) (by simp)).hasGradientAt
     have hchi_grad :
         HasGradientAt chi (∇ (fun y2 ↦ f (x1 (k + 1), y2)) (x2 k)) (x2 k) := by
-      simpa [chi] using (hbase.hasFDerivAt.add_const ((g1 (x1 (k + 1))).toReal)).hasGradientAt
+      simpa [chi] using! (hbase.hasFDerivAt.add_const ((g1 (x1 (k + 1))).toReal)).hasGradientAt
     exact (HasGradientAt.unique hchi_grad hchi_diff.hasGradientAt).symm
   -- Apply the same touched-majorant bridge to the symmetric inactive marginal.
   simpa [hgrad_chi] using
@@ -1303,7 +1305,7 @@ lemma twoBlockX2ProxCandidateAffineUpperBoundAtStar
     have hsupport' :
         inner ℝ (Gk - ∇ f2 (x2 k)) (xStar.2 - xPlus) ≤
           (g2 xStar.2).toReal - (g2 xPlus).toReal := by
-      simpa [xPlus, Gk] using hsupport
+      simpa [xPlus, Gk] using! hsupport
     have hflip :
         inner ℝ (Gk - ∇ f2 (x2 k)) (xStar.2 - xPlus) =
           -inner ℝ (Gk - ∇ f2 (x2 k)) (xPlus - xStar.2) := by
@@ -1399,7 +1401,7 @@ lemma twoBlockX2ProxCandidateGapLeGradientMapping
   have hxplus_eq :
       xPlus = x2 k - (1 / (L2 : ℝ)) • Gk := by
     -- Normalize the second-block prox-gradient trial point into the residual spelling.
-    simpa [xPlus, Gk, prox_gradient_operator_apply, prox_gradient_mapping_apply] using
+    simpa [xPlus, Gk, prox_gradient_operator_apply, prox_gradient_mapping_apply] using!
       (prox_grad_operator_eq_sub_gradient_mapping
         (f := Function.toEReal fun y2 ↦ f (x1 (k + 1), y2))
         (g := g2)

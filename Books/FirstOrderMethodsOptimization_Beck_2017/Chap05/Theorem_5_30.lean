@@ -234,7 +234,7 @@ lemma hasGradientAt_sliceKernel
     ext v
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply]
   rw [hlin] at hcomp
-  simpa using hcomp.hasGradientAt
+  simpa using! hcomp.hasGradientAt
 
 omit L hf_proper hf_closed hf_convex hω_convex hω_smooth hreal in
 /-- Helper for Theorem 5.30: an exact minimizer realizes the infimal convolution value. -/
@@ -463,7 +463,7 @@ lemma exists_epsSlice_lt_infimalConvolution
           (fun y : E ↦
             (fun p : E × E ↦ f p.2 + ω.toEReal (p.1 - p.2)) (x, y))) <
         ((((f □ ω.toEReal) x).toReal + ε : ℝ) : EReal) := by
-    simpa [infimal_convolution_apply] using hx_lt
+    simpa [infimal_convolution_apply] using! hx_lt
   obtain ⟨u, hu⟩ :=
     existsFiberLtOfSInfRangeLt
       (f := fun p : E × E ↦ f p.2 + ω.toEReal (p.1 - p.2))

@@ -209,7 +209,7 @@ lemma shiftedDualExactProxPoint
       dual_based_proximal_gradient_dual_step G gradF (L : PosReal) (w n) =
         {T[(L : PosReal); (fun z : V ↦ (F z).toReal), G] (w n)} := by
     -- The Chapter 12 dual step is definitionally the Chapter 10 forward prox-point singleton.
-    simpa [dual_based_proximal_gradient_dual_step, proximal_gradient_step] using
+    simpa [dual_based_proximal_gradient_dual_step, proximal_gradient_step] using!
       (prox_grad_operator_eq_singleton
         (f := (fun z : V ↦ (((F z).toReal : ℝ) : EReal)))
         (g := G)
@@ -237,7 +237,7 @@ lemma shiftedDualPositiveIterate_memEffectiveDomainG
     y (n + 1) ∈ effective_domain G := by
   -- Read the iterate as the exact prox-gradient point and then apply the standard domain lemma.
   rw [shiftedDualExactProxPoint (f := f) (g := g) (A := A) htraj n]
-  simpa using
+  simpa using!
     (prox_grad_step_mem_effective_domain_g
       (f := fun z : V ↦ (((F z).toReal : ℝ) : EReal))
       (g := G)
@@ -817,7 +817,7 @@ lemma shiftedDualAcceptedAtBasePoint
       (L : PosReal)
       yI).2 ?_
   exact EReal.coe_le_coe_iff.mpr <| by
-    simpa [xNext, yI, Function.toEReal, add_assoc] using hdescent
+    simpa [xNext, yI, Function.toEReal, add_assoc] using! hdescent
 
 /-- Helper for Theorem 12.9: convexity of the smooth split term makes the real-surface
 prox-gradient linearization defect nonnegative at every base point. -/
@@ -924,7 +924,7 @@ lemma shiftedDualProxGapRealOfFiniteValues
   have hzPlus :
       zPlus ∈ effective_domain G := by
     -- The prox-gradient step from the Chapter 12 base point always lands in `effective_domain G`.
-    simpa [zPlus, yI, prox_gradient_operator_apply] using
+    simpa [zPlus, yI, prox_gradient_operator_apply] using!
       (prox_grad_step_mem_effective_domain_g
         (f := fun z : V ↦ (((F z).toReal : ℝ) : EReal))
         (g := G)
@@ -936,7 +936,7 @@ lemma shiftedDualProxGapRealOfFiniteValues
           ℓ[(fun z : V ↦ (((F z).toReal : ℝ) : EReal)), xPoint, yI] ≤
         ObjLift xPoint - ObjLift zPlus := by
     -- Specialize the fundamental prox-gradient inequality at the comparison point `xPoint`.
-    simpa [ObjLift, zPlus, yI] using
+    simpa [ObjLift, zPlus, yI] using!
       (fundamental_prox_grad_inequality
         (f := fun z : V ↦ (((F z).toReal : ℝ) : EReal))
         (g := G)

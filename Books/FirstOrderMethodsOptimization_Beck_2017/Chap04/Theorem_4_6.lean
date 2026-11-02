@@ -267,7 +267,7 @@ private theorem zero_mem_intrinsicInterior_effectiveDomain_zeroCaseValue
   -- neighborhood already constructed there.
   rw [mem_intrinsicInterior, hspan_D_aff]
   refine ⟨⟨(0 : E), by simp [Submodule.mem_toAffineSubspace]⟩, ?_, rfl⟩
-  simpa [D, Submodule.mem_toAffineSubspace] using hW_zero
+  simpa [D, Submodule.mem_toAffineSubspace] using! hW_zero
 
 /-- Helper for Theorem 4.6: the split dual objective is always bounded above by the unsplit primal
 infimum by testing the split infimum at `z = x`. -/

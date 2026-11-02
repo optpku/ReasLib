@@ -38,7 +38,7 @@ theorem qInner_invMulVec_eq_dotProduct
     Q.qInner hQ (Q⁻¹.mulVec x) y = dotProduct x y := by
   letI : Invertible Q := hQ.isUnit.invertible
   have hQsymm : Q.IsSymm := by
-    simpa using hQ.1.eq
+    simpa using! hQ.1.eq
   have hQInvsymm : Q⁻¹.IsSymm := hQsymm.inv
   -- Rewrite the weighted inner product to the quadratic form and cancel `Q⁻¹ * Q = 1`.
   calc

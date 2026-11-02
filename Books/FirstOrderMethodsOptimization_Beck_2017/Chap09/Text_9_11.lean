@@ -55,7 +55,7 @@ theorem mirror_c_problem_functional_half_squared_norm_apply
       fderiv ℝ (fun y : E ↦ (ω₂ y).toReal) xk = toDualMap ℝ E xk := by
     change fderiv ℝ (fun y : E ↦ ‖y‖ ^ (2 : ℕ) / 2) xk = toDualMap ℝ E xk
     have hfd : HasFDerivAt (fun y : E ↦ ‖y‖ ^ (2 : ℕ) / 2) (toDualMap ℝ E xk) xk := by
-      convert (((hasStrictFDerivAt_norm_sq xk).hasFDerivAt).const_smul (1 / 2 : ℝ)) using 1
+      convert! (((hasStrictFDerivAt_norm_sq xk).hasFDerivAt).const_smul (1 / 2 : ℝ)) using 1
       · funext y
         rw [Pi.smul_apply, smul_eq_mul]
         ring

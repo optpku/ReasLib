@@ -64,7 +64,7 @@ lemma convex_support_toReal_at_basepoint
   have hφ_convex :
       ConvexOn ℝ (line ⁻¹' effective_domain f) φ := by
     -- Restrict the convex real-valued model to the line segment from `x` to `y`.
-    simpa [φ, line] using hconv.comp_affineMap line
+    simpa [φ, line] using! hconv.comp_affineMap line
   have hφ_zero :
       (0 : ℝ) ∈ line ⁻¹' effective_domain f := by
     simpa [line] using hx_f
@@ -84,15 +84,13 @@ lemma convex_support_toReal_at_basepoint
         simpa [line] using
           (show HasDerivAt (AffineMap.lineMap x y) (y - x) (0 : ℝ) from
             AffineMap.hasDerivAt_lineMap)
-      simpa [φ, line] using
+      simpa [φ, line] using!
         HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ f₀ x (y - x) = inner ℝ (∇ f₀ x) (y - x) := by
-      simpa using
-        (show
-            fderiv ℝ f₀ x (y - x) = inner ℝ (∇ f₀ x) (y - x) from
-          HasGradientAt.fderiv_apply hx_diff.hasGradientAt)
-    simpa [hgrad] using hcomp
+      exact HasGradientAt.fderiv_apply hx_diff.hasGradientAt
+    rw [hgrad] at hcomp
+    exact hcomp
   have hsecant :
       inner ℝ (∇ f₀ x) (y - x) ≤ slope φ 0 1 := by
     -- Convexity bounds the derivative at the left endpoint by the secant slope.

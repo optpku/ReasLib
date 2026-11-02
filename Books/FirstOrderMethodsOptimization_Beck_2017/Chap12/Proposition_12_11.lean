@@ -255,7 +255,7 @@ theorem one_dimensional_total_variation_even_edge_penalty_eq_head_pair_add_tail
       (fun i ↦ by simp [f])
   rw [hsum_cast, Fin.sum_univ_succ]
   have hhead : f 0 = |x 0 - x 1| := by
-    simpa [f, hhalf, one_dimensional_total_variation_even_edge] using
+    simpa [f, hhalf, one_dimensional_total_variation_even_edge] using!
       congrArg abs
         (@one_dimensional_total_variation_difference_operator_apply_edge (n + 2) x
           (@one_dimensional_total_variation_even_edge (n + 2) (Fin.cast hhalf.symm 0)))

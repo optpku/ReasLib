@@ -306,7 +306,7 @@ lemma lipschitzWith_spectralPartialSum (k : Fin (n + 1)) :
   refine LipschitzWith.of_le_add_mul ⟨Real.sqrt k, Real.sqrt_nonneg _⟩ ?_
   intro X Z
   -- Repackage the one-sided norm estimate as the metric-space Lipschitz condition.
-  simpa [dist_eq_norm, Real.dist_eq] using spectralPartialSum_le_add_sqrt_mul_norm k X Z
+  simpa [dist_eq_norm, Real.dist_eq] using! spectralPartialSum_le_add_sqrt_mul_norm k X Z
 
 /-- Helper for Theorem 7.8: each ordered eigenvalue coordinate
 `X ↦ symmetricEigenvalues X i` is continuous on `𝕊^n`. -/
@@ -414,7 +414,7 @@ lemma diag_orthogonal_conjugate_eq_doubly_stochastic_mul_symmetric_eigenvalues
   let Q : Matrix.orthogonalGroup (Fin n) ℝ := star U * V
   let P : Mₙ := fun i j : Fin n ↦ (Q i j)^2
   have hP : P ∈ doublyStochastic ℝ (Fin n) := by
-    simpa [P] using orthogonal_entrywise_sq_mem_doubly_stochastic Q
+    simpa [P] using! orthogonal_entrywise_sq_mem_doubly_stochastic Q
   have hQ : ((Q : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) = (U : Mₙ)ᵀ * (V : Mₙ) := by
     change star (U : Mₙ) * (V : Mₙ) = _
     rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
@@ -559,7 +559,7 @@ lemma symmetric_spectral_convex_forward
     is_convex_function (f ∘ symmetricEigenvalues) := by
   let _ : IsProperExtendedRealFunction (f ∘ symmetricEigenvalues) :=
     by
-      simpa [Function.comp] using symmetric_spectral_function_proper_on_subtype f hf
+      simpa [Function.comp] using! symmetric_spectral_function_proper_on_subtype f hf
   rw [is_convex_function_iff_segment_ineq]
   intro X hx Y hy t ht
   exact spectral_segment_jensen_step f hf hfconv X Y hx hy ht
@@ -571,7 +571,7 @@ lemma symmetric_spectral_convex_reverse
     is_convex_function f := by
   let _ : IsProperExtendedRealFunction (f ∘ symmetricEigenvalues) :=
     by
-      simpa [Function.comp] using symmetric_spectral_function_proper_on_subtype f hf
+      simpa [Function.comp] using! symmetric_spectral_function_proper_on_subtype f hf
   rw [is_convex_function_iff_segment_ineq] at hF_convex ⊢
   intro x hx y hy t ht
   let X : 𝕊 := ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩

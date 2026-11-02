@@ -744,7 +744,7 @@ private theorem isotropic_horizontal_regularizer_split
           else
             (lam * |u i j| : ℝ) := by
         congr 1
-        simpa using
+        simpa using!
           (dependent_interior_row_double_sum_eq_castLE_sum
             (ψ := fun i hi j ↦
               (lam *
@@ -3110,7 +3110,7 @@ theorem prox_two_dimensional_total_variation_anisotropic_eq_singleton
             (((lam * |y.fst i j| + (1 / 2 : ℝ) * (y.fst i j - p i j) ^ (2 : ℕ) : ℝ)) :
               EReal) + (remainder : EReal) := by
         -- Rewrite the untouched point as a self-update so the same remainder appears on both sides.
-        simpa [remainder, horizontal_update] using
+        simpa [remainder, horizontal_update] using!
           (anisotropic_horizontal_update_objective_eq_scalar_objective_add_const
             lam p y.fst q y.snd i j (y.fst i j))
       have hy_replaced :
@@ -3152,7 +3152,7 @@ theorem prox_two_dimensional_total_variation_anisotropic_eq_singleton
             (((lam * |y.snd i j| + (1 / 2 : ℝ) * (y.snd i j - q i j) ^ (2 : ℕ) : ℝ)) :
               EReal) + (remainder : EReal) := by
         -- Rewrite the untouched point as a self-update so the same remainder appears on both sides.
-        simpa [remainder, vertical_update] using
+        simpa [remainder, vertical_update] using!
           (anisotropic_vertical_update_objective_eq_scalar_objective_add_const
             lam p y.fst q y.snd i j (y.snd i j))
       have hy_replaced :

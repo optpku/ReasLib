@@ -72,7 +72,7 @@ theorem piecewise_affine_max_smoothing_is_smooth_approximation
       (‖(Matrix.toEuclideanLin A).toContinuousLinearMap‖₊ ^ (2 : ℕ))
       (log_cardinality_nonneg hm)
       μ := by
-  simpa only [piecewise_affine_max, piecewise_affine_max_smoothing, one_mul] using
+  simpa only [piecewise_affine_max, piecewise_affine_max_smoothing, one_mul] using!
     IsSmoothApproximationNonneg.precompose_linearMap_add
       (coordinatewise_max_shifted_log_sum_exp_is_smooth_approximation_nonneg hm μ)
       (Matrix.toEuclideanLin A).toContinuousLinearMap b

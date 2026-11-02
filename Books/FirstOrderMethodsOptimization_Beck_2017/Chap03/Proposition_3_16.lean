@@ -110,7 +110,7 @@ theorem euclidean_subdifferentialAt_abs_eq_piecewise
     exact mem_euclideanSubdifferentialAt_abs_zero_iff
   · have hconvex : ConvexOn ℝ Set.univ (fun y : ℝ ↦ |y|) := by
       -- Reuse the standard convexity of the norm and rewrite `‖y‖` as `|y|` on `ℝ`.
-      simpa [Real.norm_eq_abs] using
+      simpa [Real.norm_eq_abs] using!
         (convexOn_univ_norm : ConvexOn ℝ Set.univ (fun y : ℝ ↦ ‖y‖))
     have hdiff : DifferentiableAt ℝ (fun y : ℝ ↦ |y|) x :=
       differentiableAt_abs hx

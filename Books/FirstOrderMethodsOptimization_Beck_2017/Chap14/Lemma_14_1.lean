@@ -94,7 +94,7 @@ lemma alternating_minimization_block_update_lowerSemicontinuous
     (xBar : (i : Fin p) → Ei i) (i : Fin p) :
     LowerSemicontinuous (fun yi ↦ F (Function.update xBar i yi)) := by
   -- Transfer lower semicontinuity along the continuous coordinate-update section.
-  simpa [Function.comp] using hF_closed.comp (continuous_const.update i continuous_id)
+  simpa [Function.comp] using! hF_closed.comp (continuous_const.update i continuous_id)
 
 -- Proof sketch: each slice sublevel set is contained in the image under the `i`-th coordinate
 -- projection of the corresponding ambient sublevel set, so boundedness descends from `F`.
@@ -184,7 +184,7 @@ theorem alternating_minimization_argmin_nonempty_of_mem_effective_domain
     let C : Set (Ei i) := {yi | G yi ≤ (((F xBar).toReal : ℝ) : EReal)}
     have hC_closed : IsClosed C := by
       -- Lower semicontinuity makes the real sublevel set of the slice closed.
-      simpa [C] using hG_closed.isClosed_preimage ((((F xBar).toReal : ℝ) : EReal))
+      simpa [C] using! hG_closed.isClosed_preimage ((((F xBar).toReal : ℝ) : EReal))
     have hC_bounded : Bornology.IsBounded C := by
       -- Boundedness is inherited from the ambient real sublevel set of `F`.
       simpa [C, G] using

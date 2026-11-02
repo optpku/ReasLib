@@ -187,7 +187,7 @@ lemma source0_cbpg_step_decrease_bound
       (fun z : PiLp 2 Ei ↦ F z)
       (fun m ↦ x₂[m]) k := by
   -- Lemma 11.4 already states sufficient decrease in the canonical Euclidean product norm.
-  simpa using source0_cbpg_sufficient_decrease_outer_step hproblem x0 k
+  simpa using! source0_cbpg_sufficient_decrease_outer_step hproblem x0 k
 
 /- Helper for Theorem 11.7: the final residual tuple at outer step `k`, formed by transporting
 the stagewise prox residuals to the final point `x^{k+1}`. -/
@@ -808,7 +808,7 @@ lemma source0_cbpg_objective_gap_le_final_residual_mul_dist
   have hsum_xkp1 :
       (F x[k + 1]).toReal =
         (f x[k + 1]).toReal + ∑ j, (g j (x[k + 1] j)).toReal := by
-    simpa using congrArg EReal.toReal hxkp1_obj
+    simpa using! congrArg EReal.toReal hxkp1_obj
   have hsum_xStar :
       (f xStar).toReal + ∑ j, (g j (xStar j)).toReal = FOpt := by
     have hFxStar :
@@ -826,7 +826,7 @@ lemma source0_cbpg_objective_gap_le_final_residual_mul_dist
           symm
           exact hxStar_obj
         _ = (FOpt : EReal) := hFxStar
-    simpa using congrArg EReal.toReal hreal
+    simpa using! congrArg EReal.toReal hreal
   have hgap_sum :
       Δ[k + 1] =
         (f x[k + 1]).toReal - (f xStar).toReal +

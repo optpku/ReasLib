@@ -12,6 +12,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_67
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_69
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules
 
+set_option maxHeartbeats 2000000
+
 -- Declarations for this item will be appended below by the statement pipeline.
 
 noncomputable section
@@ -188,7 +190,7 @@ lemma non_euclidean_scaled_linearized_objective_effective_domain_eq
       intro htop
       have hscaled_value :
           (((L n : ℝ)⁻¹ : EReal) * g u) = ⊤ := by
-        simpa [scaledG, Pi.smul_apply, smul_eq_mul, PosReal.coe_inv] using htop
+        simpa [scaledG, Pi.smul_apply, smul_eq_mul, PosReal.coe_inv] using! htop
       apply hu_ne_top
       rw [non_euclidean_scaled_linearized_objective, hscaled_value]
       exact EReal.add_top_of_ne_bot (EReal.coe_ne_bot _)
@@ -201,7 +203,7 @@ lemma non_euclidean_scaled_linearized_objective_effective_domain_eq
     -- Once the scaled penalty is finite, adding the finite linearization keeps the value finite.
     exact mem_effective_domain.mpr <| by
       simpa [non_euclidean_scaled_linearized_objective, scaledG, Pi.smul_apply, smul_eq_mul,
-        PosReal.coe_inv] using
+        PosReal.coe_inv] using!
         EReal.add_lt_top (EReal.coe_ne_top _)
           (mem_effective_domain.mp hu_scaled).ne
 
@@ -228,7 +230,7 @@ lemma non_euclidean_scaled_linearized_objective_proper_convex
       have hscaled_ne_bot : scaledG u ≠ ⊥ :=
         hscaled_proper.ne_bot u
       simpa [non_euclidean_scaled_linearized_objective, scaledG, Pi.smul_apply, smul_eq_mul,
-        PosReal.coe_inv, EReal.add_ne_bot_iff] using And.intro hlinear_ne_bot hscaled_ne_bot
+        PosReal.coe_inv, EReal.add_ne_bot_iff] using! And.intro hlinear_ne_bot hscaled_ne_bot
     · -- The effective domain agreement with `g` transfers nonemptiness directly.
       simpa [non_euclidean_scaled_linearized_objective_effective_domain_eq hproblem n] using
         hproblem.g_proper.effective_domain_nonempty
@@ -249,7 +251,7 @@ lemma non_euclidean_scaled_linearized_objective_proper_convex
         hscaled_proper.ne_bot
     -- Normalize the scaled penalty back to the textbook `ψ_n` notation.
     simpa [non_euclidean_scaled_linearized_objective, scaledG, Pi.smul_apply, smul_eq_mul,
-      PosReal.coe_inv] using hsum_convex
+      PosReal.coe_inv] using! hsum_convex
 
 /-- Helper for Theorem 10.72: convexity of the smooth term gives the supporting-hyperplane
 inequality for the finite-valued restriction `x ↦ (f x).toReal` at a differentiability point. -/
@@ -271,7 +273,7 @@ lemma non_euclidean_convex_support_toReal_at_basepoint
   have hφ_convex :
       ConvexOn ℝ (line ⁻¹' effective_domain f) φ := by
     -- Restrict the convex real-valued model to the segment joining the base point to `y`.
-    simpa [φ, line] using hconv.comp_affineMap line
+    simpa [φ, line] using! hconv.comp_affineMap line
   have hφ_zero :
       (0 : ℝ) ∈ line ⁻¹' effective_domain f := by
     simpa [line] using hxBase
@@ -293,7 +295,7 @@ lemma non_euclidean_convex_support_toReal_at_basepoint
         simpa [line] using
           (show HasDerivAt (AffineMap.lineMap xBase y) (y - xBase) (0 : ℝ) from
             AffineMap.hasDerivAt_lineMap)
-      simpa [φ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      simpa [φ, line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ (fun z ↦ (f z).toReal) xBase (y - xBase) =
           inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) := by
@@ -302,7 +304,8 @@ lemma non_euclidean_convex_support_toReal_at_basepoint
             fderiv ℝ (fun z ↦ (f z).toReal) xBase (y - xBase) =
               inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) from
           HasGradientAt.fderiv_apply hxDiff.hasGradientAt)
-    simpa [hgrad] using hcomp
+    rw [hgrad] at hcomp
+    exact hcomp
   have hsecant :
       inner ℝ (∇ (fun z ↦ (f z).toReal) xBase) (y - xBase) ≤ slope φ 0 1 := by
     -- Convexity bounds the derivative at the left endpoint by the segment secant slope.
@@ -504,7 +507,7 @@ lemma non_euclidean_successor_minimizes_scaled_bregman_objective
     -- The trajectory step is the unconstrained argmin of the Chapter 9 Bregman-form objective.
     exact hscaled_step.2
   simpa [scaled_bregman_objective, SecondProxObjective.apply,
-    non_euclidean_scaled_linearized_objective] using hscaled_min
+    non_euclidean_scaled_linearized_objective] using! hscaled_min
 
 /-- Helper for Theorem 10.72: the source three-point identity for the Chapter 10 iterates can be
 rewritten directly in add form, so the Chapter 9 optimality inequality can be normalized without
@@ -649,7 +652,7 @@ private lemma non_euclidean_hasDerivAt_bregmanAlongSegmentAtZero
         (inner ℝ (∇ (fun z ↦ (omega z).toReal) a) (u - a))
         0 := by
     simpa using homega_path.sub_const ((omega b).toReal)
-  simpa [bregmanDistance_def, inner_sub_left] using hpath_minus_const.sub hlinear
+  simpa [bregmanDistance_def, inner_sub_left] using! hpath_minus_const.sub hlinear
 
 /-- Specialized second-prox optimality bridge for Theorem 10.72.  Because the trajectory already
 records that the minimizing successor lies in `dom(∂omega)`, a direct segment argument proves the
@@ -685,7 +688,7 @@ private lemma non_euclidean_second_prox_optimality_ineq_of_mem_domains
     simpa [Set.mem_Ioi] using
       (eventually_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), t ∈ Set.Ioi (0 : ℝ))
   have hlt1 : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), t < 1 := by
-    simpa [Set.mem_Iio] using
+    simpa [Set.mem_Iio] using!
       (show Set.Iio (1 : ℝ) ∈ 𝓝[>] (0 : ℝ) from
         nhdsWithin_le_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
   have hevent :
@@ -763,7 +766,7 @@ lemma psi_n_second_prox_three_point_bridge
     exact SecondProxObjective.minimizer_mem_effective_domain hψ_proper hmin
   have hmin_apply :
       IsMinOn (fun z ↦ ψ z + B[ω] z (x n)) Set.univ (x (n + 1)) := by
-    simpa [SecondProxObjective.apply] using hmin
+    exact hmin
   have hopt :
       (inner ℝ
           ((∇ (fun z ↦ (ω z).toReal) (x n)) - (∇ (fun z ↦ (ω z).toReal) (x (n + 1))))
@@ -1204,8 +1207,8 @@ lemma non_euclidean_textbook_successor_add_scaled_bregman_le_optimizer
                 ((L n : ℝ) : EReal) *
                   (scaled_bregman_objective f g ω (x n) (L n) (x (n + 1)) +
                     (((B[ω] xStar (x (n + 1)) : ℝ)) : EReal)) := by
-                simpa [add_assoc, add_left_comm, add_comm] using
-                  congrArg (fun t : EReal ↦ c + t) hdistrib
+                exact (add_assoc _ _ _).trans
+                  (congrArg (fun t : EReal ↦ c + t) hdistrib)
     have hrhs :
         c + ((L n : ℝ) : EReal) * scaled_bregman_objective f g ω (x n) (L n) xStar =
           non_euclidean_textbook_model f g ω (x n) (L n) xStar := by

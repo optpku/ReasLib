@@ -62,7 +62,7 @@ class IsSFISTAProblem
   optimal_value_isGLB : IsGLB (Set.range H[f.toEReal, h.toEReal, g]) (HOpt : EReal)
 
 /-- The regularizer in an S-FISTA problem is proper. -/
-instance instIsProperExtendedRealFunctionRightOfIsSFISTAProblem
+theorem instIsProperExtendedRealFunctionRightOfIsSFISTAProblem
     {f h : E → ℝ} {g : E → EReal} {XStar : Set E} {HOpt : ℝ}
     {Lf : NNReal} {α β : PosReal}
     (hproblem : IsSFISTAProblem f h g XStar HOpt Lf α β) :
@@ -70,7 +70,7 @@ instance instIsProperExtendedRealFunctionRightOfIsSFISTAProblem
   hproblem.g_proper
 
 /-- The regularizer in an S-FISTA problem is lower semicontinuous. -/
-instance instLowerSemicontinuousRightOfIsSFISTAProblem
+theorem instLowerSemicontinuousRightOfIsSFISTAProblem
     {f h : E → ℝ} {g : E → EReal} {XStar : Set E} {HOpt : ℝ}
     {Lf : NNReal} {α β : PosReal}
     (hproblem : IsSFISTAProblem f h g XStar HOpt Lf α β) :
@@ -78,7 +78,7 @@ instance instLowerSemicontinuousRightOfIsSFISTAProblem
   hproblem.g_closed
 
 /-- An S-FISTA problem yields a `Fact` witness for lower semicontinuity of the regularizer. -/
-instance instFactLowerSemicontinuousRightOfIsSFISTAProblem
+theorem instFactLowerSemicontinuousRightOfIsSFISTAProblem
     {f h : E → ℝ} {g : E → EReal} {XStar : Set E} {HOpt : ℝ}
     {Lf : NNReal} {α β : PosReal}
     (hproblem : IsSFISTAProblem f h g XStar HOpt Lf α β) :
@@ -86,7 +86,7 @@ instance instFactLowerSemicontinuousRightOfIsSFISTAProblem
   ⟨hproblem.g_closed⟩
 
 /-- The regularizer in an S-FISTA problem is convex. -/
-instance instIsConvexFunctionRightOfIsSFISTAProblem
+theorem instIsConvexFunctionRightOfIsSFISTAProblem
     {f h : E → ℝ} {g : E → EReal} {XStar : Set E} {HOpt : ℝ}
     {Lf : NNReal} {α β : PosReal}
     (hproblem : IsSFISTAProblem f h g XStar HOpt Lf α β) :
@@ -94,7 +94,7 @@ instance instIsConvexFunctionRightOfIsSFISTAProblem
   hproblem.g_convex
 
 /-- An S-FISTA problem yields a `Fact` witness for convexity of the regularizer. -/
-instance instFactIsConvexFunctionRightOfIsSFISTAProblem
+theorem instFactIsConvexFunctionRightOfIsSFISTAProblem
     {f h : E → ℝ} {g : E → EReal} {XStar : Set E} {HOpt : ℝ}
     {Lf : NNReal} {α β : PosReal}
     (hproblem : IsSFISTAProblem f h g XStar HOpt Lf α β) :
@@ -140,10 +140,10 @@ theorem is_l_smooth_on_add
     have hxy₂ := hf₂.2 x hx y hy
     have hfderiv_x :
         fderiv ℝ (fun z ↦ f₁ z + f₂ z) x = fderiv ℝ f₁ x + fderiv ℝ f₂ x := by
-      simpa using fderiv_add hf₁x hf₂x
+      simpa using! fderiv_add hf₁x hf₂x
     have hfderiv_y :
         fderiv ℝ (fun z ↦ f₁ z + f₂ z) y = fderiv ℝ f₁ y + fderiv ℝ f₂ y := by
-      simpa using fderiv_add hf₁y hf₂y
+      simpa using! fderiv_add hf₁y hf₂y
     have hnorm :
         ‖fderiv ℝ (fun z ↦ f₁ z + f₂ z) x - fderiv ℝ (fun z ↦ f₁ z + f₂ z) y‖ ≤
           ‖fderiv ℝ f₁ x - fderiv ℝ f₁ y‖ + ‖fderiv ℝ f₂ x - fderiv ℝ f₂ y‖ := by
@@ -322,7 +322,7 @@ theorem toIsFastProximalGradientProblem
         (HμOpt : EReal) := by
     -- Global minimality identifies the optimum as the greatest lower bound of the range.
     have hglb_smoothed : IsGLB (Set.range Fμ) (HμOpt : EReal) := by
-      simpa [hHμOpt_coe] using hxmin.isGLB (by simp : x ∈ (Set.univ : Set E))
+      simpa [hHμOpt_coe] using! hxmin.isGLB (by simp : x ∈ (Set.univ : Set E))
     simpa [Fμ, smoothed_objective_eq_fast_prox_objective (f := f) (hμ := hμ) (g := g)] using
       hglb_smoothed
   have h_fast :

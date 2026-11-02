@@ -232,8 +232,8 @@ theorem two_block_alternating_minimization_step
         (x2 (k + 1)) := by
   -- Read the two canonical `Fin 2` blockwise minimizing clauses at indices `0` and `1`.
   constructor
-  · simpa using is_alternating_minimization_trajectory_step h k 0
-  · simpa using is_alternating_minimization_trajectory_step h k 1
+  · simpa using! is_alternating_minimization_trajectory_step h k 0
+  · simpa using! is_alternating_minimization_trajectory_step h k 1
 
 /-- The textbook two-block step clauses imply the canonical Chapter 14 alternating-minimization
 trajectory for the `Fin 2` block-vector view of the iterates, once the initial point lies in the
@@ -262,8 +262,8 @@ theorem is_alternating_minimization_trajectory_of_two_block_steps
   rcases hstep k with ⟨hx1, hx2⟩
   -- Split on the two blocks of `Fin 2`; each branch is exactly one source-facing step clause.
   fin_cases i
-  · simpa using hx1
-  · simpa using hx2
+  · simpa using! hx1
+  · simpa using! hx2
 
 /-- Algorithm 14.8 in source-facing pair form: `x₂⁰` minimizes the initial second-block slice,
 and for every iteration `k` the updates `x₁^(k+1)` and `x₂^(k+1)` minimize their respective frozen

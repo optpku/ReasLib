@@ -453,7 +453,7 @@ lemma riemannIntegral_linearity {a b α : ℝ} {f g : ℝ → ℝ}
               = ∑ i : Fin P.n,
                   (lowerTag f P i * P.delta i + lowerTag g P i * P.delta i) := by
                     symm
-                    simpa using
+                    simpa using!
                       (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin P.n)))
                         (f := fun i => lowerTag f P i * P.delta i)
                         (g := fun i => lowerTag g P i * P.delta i))
@@ -489,7 +489,7 @@ lemma riemannIntegral_linearity {a b α : ℝ} {f g : ℝ → ℝ}
                 intro i hi
                 ring
           _ = upperDarbouxSum f P + upperDarbouxSum g P := by
-                simpa using
+                simpa using!
                   (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin P.n)))
                     (f := fun i => upperTag f P i * P.delta i)
                     (g := fun i => upperTag g P i * P.delta i))
@@ -867,7 +867,7 @@ lemma darbouxIntegral_add_le_add {a b : ℝ} {f g : ℝ → ℝ}
             = ∑ i : Fin P.n,
                 (lowerTag f P i * P.delta i + lowerTag g P i * P.delta i) := by
                   symm
-                  simpa using
+                  simpa using!
                     (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin P.n)))
                       (f := fun i => lowerTag f P i * P.delta i)
                       (g := fun i => lowerTag g P i * P.delta i))
@@ -903,7 +903,7 @@ lemma darbouxIntegral_add_le_add {a b : ℝ} {f g : ℝ → ℝ}
               intro i hi
               ring
         _ = upperDarbouxSum f P + upperDarbouxSum g P := by
-              simpa using
+              simpa using!
                 (Finset.sum_add_distrib (s := (Finset.univ : Finset (Fin P.n)))
                   (f := fun i => upperTag f P i * P.delta i)
                   (g := fun i => upperTag g P i * P.delta i))

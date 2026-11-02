@@ -168,7 +168,7 @@ theorem mean_value_theorem
   have hderivg' : deriv g c = deriv f c - m := by
     have h :=
       ((hderiv_f.hasDerivAt.sub hderiv_const_at).sub hderiv_linear_at).deriv
-    simpa [g] using h
+    simpa [g] using! h
   have hfm : deriv f c = m := by
     have hzero : deriv f c - m = 0 := by
       simpa [hderivg'] using hderivg
@@ -205,7 +205,7 @@ theorem cauchy_mean_value_theorem
     have hcont2 :
         ContinuousOn (fun x => (φ b - φ a) * f x) (Set.Icc a b) :=
       continuousOn_const.mul hcont_f
-    simpa [g] using hcont1.sub hcont2
+    simpa [g] using! hcont1.sub hcont2
   -- Helper: g is differentiable on the open interval.
   have hdiff_g : DifferentiableOn ℝ g (Set.Ioo a b) := by
     have hdiff1 :
@@ -214,7 +214,7 @@ theorem cauchy_mean_value_theorem
     have hdiff2 :
         DifferentiableOn ℝ (fun x => (φ b - φ a) * f x) (Set.Ioo a b) :=
       hdiff_f.const_mul (φ b - φ a)
-    simpa [g] using hdiff1.sub hdiff2
+    simpa [g] using! hdiff1.sub hdiff2
   obtain ⟨c, hc, hderivg⟩ := rolle hab hcont_g hdiff_g hga
   have hderiv_f : DifferentiableAt ℝ f c :=
     hdiff_f.differentiableAt (isOpen_Ioo.mem_nhds hc)
@@ -233,7 +233,7 @@ theorem cauchy_mean_value_theorem
           ((φ b - φ a) * deriv f c) c := by
       simpa using (hderiv_f.hasDerivAt.const_mul (φ b - φ a))
     have h := (h1.sub h2).deriv
-    simpa [g] using h
+    simpa [g] using! h
   have hzero :
       (f b - f a) * deriv φ c - (φ b - φ a) * deriv f c = 0 := by
     simpa [hderivg'] using hderivg
@@ -552,7 +552,7 @@ lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
         (-Real.cos x⁻¹ / x ^ 2) x := by
     have := (Real.hasDerivAt_sin x⁻¹).comp x h_inv
     simpa [Function.comp, div_eq_mul_inv, pow_two, mul_comm, mul_left_comm,
-      mul_assoc] using this
+      mul_assoc] using! this
   have h_mul :
       HasDerivAt (fun y : ℝ => y * Real.sin y⁻¹)
         (Real.sin x⁻¹ - Real.cos x⁻¹ / x) x := by
@@ -560,12 +560,12 @@ lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
     have hx' : x ≠ 0 := hx
     have := h_id.mul h_sin
     simpa [Function.comp, div_eq_mul_inv, pow_two, mul_comm, mul_left_comm,
-      mul_assoc, sub_eq_add_neg, hx'] using this
+      mul_assoc, sub_eq_add_neg, hx'] using! this
   have h_pow :
       HasDerivAt (fun y : ℝ => (y * Real.sin y⁻¹) ^ 2)
         (2 * (x * Real.sin x⁻¹) *
           (Real.sin x⁻¹ - Real.cos x⁻¹ / x)) x := by
-    simpa using (h_mul.pow 2)
+    simpa using! (h_mul.pow 2)
   have hmain :
       2 * (x * Real.sin x⁻¹) *
           (Real.sin x⁻¹ - Real.cos x⁻¹ / x) =
@@ -597,7 +597,7 @@ lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
         (2 * Real.sin x⁻¹ *
           (x * Real.sin x⁻¹ - Real.cos x⁻¹)) x :=
     by simpa [hmain] using h_pow
-  simpa [oscillatorySquared] using hfinal
+  simpa [oscillatorySquared] using! hfinal
 
 lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared := by
   classical

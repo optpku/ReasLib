@@ -126,7 +126,7 @@ lemma strict_lower_bound_lt_conjugand
   have hu_norm : ‖u‖ = 1 := congrArg (fun t : NNReal ↦ (t : ℝ)) hu_norm_nnnorm
   have h_abs : s < |y u| := by
     -- The approximate norm-attainment statement is expressed through the real absolute value.
-    simpa [Real.norm_eq_abs] using hu_apply
+    simpa [Real.norm_eq_abs] using! hu_apply
   have habs_sq : s ^ (2 : ℕ) < (y u) ^ (2 : ℕ) := by
     have habs_sq' : s ^ (2 : ℕ) < |y u| ^ (2 : ℕ) := by
       nlinarith

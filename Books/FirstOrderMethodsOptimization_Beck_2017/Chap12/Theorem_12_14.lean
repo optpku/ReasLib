@@ -660,7 +660,7 @@ lemma mem_intrinsicInterior_univ_pi_of_forall
             intrinsicInterior ℝ
               (s 0 ×ˢ Set.pi Set.univ (fun i : Fin p ↦ s i.succ)) := by
         -- Split the finite product into its head coordinate and tail block family.
-        simpa [e, Fin.tail] using
+        simpa [e, Fin.tail] using!
           (mem_intrinsicInterior_prod hhead htail)
       have hpre :
           v ∈ intrinsicInterior ℝ (e ⁻¹' (s 0 ×ˢ Set.pi Set.univ (fun i : Fin p ↦ s i.succ))) :=
@@ -699,7 +699,7 @@ lemma constant_block_mem_intrinsicInterior_piLp_separableSum_of_intrinsicInterio
       e ((dual_block_duplication E p).toLinearMap xHat) ∈
         intrinsicInterior ℝ (Set.pi Set.univ (fun i ↦ effective_domain (g i))) := by
     -- First build the raw product intrinsic-interior witness from the coordinatewise data.
-    simpa [e, dual_block_duplication_apply] using
+    simpa [e, dual_block_duplication_apply] using!
       (mem_intrinsicInterior_univ_pi_of_forall hxHat_g)
   -- Then transport that raw witness back to the `PiLp` owner through the coordinate equivalence.
   rw [effective_domain_piLp_separableSum_eq_preimage_raw_product g hg_proper]
@@ -743,7 +743,7 @@ lemma dual_block_problem_to_dual_based_problem :
           simpa [PiLp.separableSum, e, mem_effective_domain] using hz
       g_closed := by
         -- Lower semicontinuity transports along the coordinate equivalence to the `PiLp` owner.
-        simpa [Function.comp, PiLp.separableSum, e] using hsum_closed.comp e.continuous
+        simpa [Function.comp, PiLp.separableSum, e] using! hsum_closed.comp e.continuous
       g_convex := by
         -- Convexity is invariant under precomposition with the coordinate linear equivalence.
         simpa [PiLp.separableSum, e] using
@@ -983,7 +983,7 @@ lemma dual_block_minimization_view_block_partial_gradient_spec
         (InnerProductSpace.toDualMap ℝ E (gradient φ (∑ j : Fin p, w j)))
         (∑ j : Fin p, w j) := by
     -- Rewrite differentiability into the Fréchet derivative shape used by the chain rule.
-    simpa [φ] using hdiffAt.hasGradientAt.hasFDerivAt
+    convert! hdiffAt.hasGradientAt.hasFDerivAt using 1
   have hshift :
       HasFDerivAt
         (fun d : E ↦ (∑ j : Fin p, w j) + d)
@@ -1012,7 +1012,7 @@ lemma dual_block_minimization_view_block_partial_gradient_spec
   -- Route correction: rewrite the block slice through the aggregated block-sum normal form before
   -- consuming the composed derivative.
   rw [hslice]
-  simpa using hcomp
+  simpa using! hcomp
 
 /-- Helper for Theorem 12.14: the block gradient of the minimization-view smooth term is
 `σ⁻¹`-Lipschitz along every coordinate direction. -/
@@ -1159,7 +1159,7 @@ lemma dual_block_minimization_view_randomized_assumptions
     have hclosed :
         LowerSemicontinuous (fun w : Fin p → E ↦ (f∗) (sumCLM w)) :=
       (conjugate_function_closed_and_convex f).1.comp sumCLM.continuous
-    simpa [sumCLM, DualBlockMinimizationView.smoothTerm_apply] using hclosed
+    simpa [sumCLM, DualBlockMinimizationView.smoothTerm_apply] using! hclosed
   have hyStar_minimization :
       yStar ∈ unconstrained_problem_solutions (DualBlockMinimizationView.objective f g) := by
     -- The source dual optimizer is exactly a minimizer of the Chapter 11 minimization view.
@@ -1530,7 +1530,7 @@ lemma randomized_dbpg_dual_value_integrable
       exact Integrable.of_finite
     have hjoint_int :
         Integrable (fun ω ↦ ψ (history ω) (sampled_block k ω)) μ := by
-      simpa [joint, φ] using hφ_int.comp_measurable hjoint_meas
+      simpa [joint, φ] using! hφ_int.comp_measurable hjoint_meas
     rw [hrepr]
     exact hjoint_int
   have hneg_integrable :

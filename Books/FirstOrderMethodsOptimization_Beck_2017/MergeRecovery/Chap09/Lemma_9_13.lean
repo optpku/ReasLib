@@ -310,7 +310,7 @@ lemma source0_mirrorDescentStepVariationalIneq
       (InnerProductSpace.toDual ℝ E
         (v + ∇ (fun z ↦ (ω z).toReal) a)) C a := by
     have hadd := (hlinear.add hpotential).hasFDerivWithinAt (s := C)
-    simpa [mirror_descent_update_objective_apply, v, map_add] using hadd
+    simpa [mirror_descent_update_objective_apply, v, map_add] using! hadd
   have hnonneg :
       0 ≤ inner ℝ (v + ∇ (fun z ↦ (ω z).toReal) a) (u - a) :=
     mirrorDescentGradientNonnegOfIsMinOn

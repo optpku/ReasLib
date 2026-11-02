@@ -75,7 +75,7 @@ theorem IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizati
       optimal_value_isGLB := h.optimal_value_isGLB }
 
 /-- The nonsmooth term of a convex composite smooth minimization problem is proper. -/
-instance instIsProperExtendedRealFunctionRightOfIsConvexCompositeSmoothMinimizationProblem
+theorem instIsProperExtendedRealFunctionRightOfIsConvexCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     IsProperExtendedRealFunction g :=
@@ -83,7 +83,7 @@ instance instIsProperExtendedRealFunctionRightOfIsConvexCompositeSmoothMinimizat
 
 /-- The nonsmooth term of a convex composite smooth minimization problem yields a `Fact` witness
 for lower semicontinuity. -/
-instance instFactLowerSemicontinuousRightOfIsConvexCompositeSmoothMinimizationProblem
+theorem instFactLowerSemicontinuousRightOfIsConvexCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (LowerSemicontinuous g) :=
@@ -91,7 +91,7 @@ instance instFactLowerSemicontinuousRightOfIsConvexCompositeSmoothMinimizationPr
 
 /-- The nonsmooth term of a convex composite smooth minimization problem yields a `Fact` witness
 for convexity. -/
-instance instFactIsConvexFunctionRightOfIsConvexCompositeSmoothMinimizationProblem
+theorem instFactIsConvexFunctionRightOfIsConvexCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (is_convex_function g) :=
@@ -99,7 +99,7 @@ instance instFactIsConvexFunctionRightOfIsConvexCompositeSmoothMinimizationProbl
 
 /-- The smooth term of a convex composite smooth minimization problem yields a `Fact` witness for
 convexity. -/
-instance instIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem
+theorem instIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     is_convex_function f :=
@@ -107,7 +107,7 @@ instance instIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem
 
 /-- The smooth term of a convex composite smooth minimization problem yields a `Fact` witness for
 convexity. -/
-instance instFactIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem
+theorem instFactIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (is_convex_function f) :=

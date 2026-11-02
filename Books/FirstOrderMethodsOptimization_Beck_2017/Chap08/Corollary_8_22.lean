@@ -129,7 +129,7 @@ lemma alternating_projection_prefix_sqdist_le {s : E} (hs : s ∈ S₁ ∩ S₂)
           infDist (x[0] : E) S₁ ^ (2 : ℕ) + dist (x[1] : E) s ^ (2 : ℕ) ≤
             dist (x[0] : E) s ^ (2 : ℕ) := by
         nlinarith [hstep]
-      simpa using hstep'
+      simpa using! hstep'
   | succ K ih =>
       have hstep :=
         alternating_projection_sqdist_step_le
@@ -218,7 +218,7 @@ lemma alternating_projection_infDist_tendsto_zero :
   have hsqrt_tendsto :
       Filter.Tendsto (fun n ↦ Real.sqrt (infDist (x[n] : E) S₁ ^ (2 : ℕ)))
         Filter.atTop (nhds 0) := by
-    simpa using Real.continuous_sqrt.continuousAt.tendsto.comp hsq_tendsto_zero
+    simpa using! Real.continuous_sqrt.continuousAt.tendsto.comp hsq_tendsto_zero
   -- Nonnegativity lets us recover `infDist` from the square root of its square.
   have hEq :
       (fun n ↦ infDist (x[n] : E) S₁) =

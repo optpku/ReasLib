@@ -226,7 +226,7 @@ theorem prox_infDist_eq_singleton_piecewise_metricProjection
   · subst lam
     have hprox :
         prox[fun y : E ↦ (((0 : ℝ) * infDist y C : ℝ) : EReal)] x = {x} := by
-      simpa using (prox_zero_eq_singleton x)
+      simpa using! (prox_zero_eq_singleton x)
     rw [hprox]
     apply congrArg Set.singleton
     have hpiece :=

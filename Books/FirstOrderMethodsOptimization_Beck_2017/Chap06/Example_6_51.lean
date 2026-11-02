@@ -430,7 +430,7 @@ theorem prox_sum_k_largest_abs_eq_singleton_sub_smul_metricProjection
     simp [smul_eq_mul]
   -- With the support-function bridge in place, Theorem 6.46 applies verbatim.
   rw [hpenalty]
-  simpa [constraintProjectionPoint, lamPos] using
+  simpa [constraintProjectionPoint, lamPos] using!
     (prox_support_function_eq_singleton_sub_smul_metricProjection
       (weighted_l1_box_constraint_set unitWeights unitBox (k : ℝ))
       (hC_nonempty k)

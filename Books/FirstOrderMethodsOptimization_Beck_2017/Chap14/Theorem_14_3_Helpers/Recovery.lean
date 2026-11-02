@@ -39,7 +39,7 @@ private theorem alternatingMinimizationRecoverLimitArgminAlongPrefixState.{u} : 
         Filter.atTop
         (nhds xBar) := by
     -- Refining the stage-`i` subsequence preserves convergence to the same base point.
-    simpa [ψ', Function.comp] using hstage.comp hφ.tendsto_atTop
+    simpa [ψ', Function.comp] using! hstage.comp hφ.tendsto_atTop
   have hnext' :
       Filter.Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ' m) (i.1 + 1))
         Filter.atTop
@@ -387,7 +387,7 @@ theorem AlternatingMinimization.ClusterPoint.mem_effective_domain_of_initial_sub
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
     -- Lower semicontinuity closes the initial real sublevel containing the whole trajectory.
-    simpa using hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
+    simpa using! hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
   have hxsublevel :
       xBar ∈ {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
     -- Every iterate stays below the initial objective, so every subsequential limit stays in the
@@ -704,14 +704,14 @@ theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point
   have hiter' :
       Filter.Tendsto (fun m ↦ x (ψ' m)) Filter.atTop (nhds xBar) := by
     -- Refining the original subsequence preserves convergence to the cluster point.
-    simpa [ψ'] using hiter.comp hφ.tendsto_atTop
+    simpa [ψ'] using! hiter.comp hφ.tendsto_atTop
   have hstage' :
       Filter.Tendsto
           (fun m ↦ alternating_minimization_prefix_state x (ψ' m) n)
           Filter.atTop
           (nhds xBar) := by
     -- The stage-`n` prefix-state convergence survives the same refinement.
-    simpa [ψ'] using hstage.comp hφ.tendsto_atTop
+    simpa [ψ'] using! hstage.comp hφ.tendsto_atTop
   have hnext' :
       Filter.Tendsto
           (fun m ↦ alternating_minimization_prefix_state x (ψ' m) (n + 1))
@@ -843,7 +843,7 @@ theorem alternating_minimization_prefix_state_stage_induction_invariant.{u} :
         rcases MapClusterPt.tendsto_subseq hxBar with ⟨ψ, hψ, hiter⟩
         refine ⟨ψ, hψ, hiter, ?_, ?_⟩
         · -- The stage-`0` prefix state is just the current iterate.
-          simpa using hiter
+          simpa using! hiter
         · intro j hj
           exact (Nat.not_lt_zero _ hj).elim
     | succ n ihn =>

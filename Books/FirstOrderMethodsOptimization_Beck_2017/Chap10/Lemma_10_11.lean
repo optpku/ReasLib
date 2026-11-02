@@ -37,7 +37,7 @@ private lemma prox_gradient_operator_eq_singleton_forward (x : E) :
       {T[L; f, g] x} := by
   -- The source-facing prox-gradient operator is defined by choosing the singleton proximal point
   -- of the forward-gradient step.
-  simpa [proximal_gradient_step] using
+  simpa [proximal_gradient_step] using!
     (prox_grad_operator_eq_singleton f.toEReal g L
       (interior_effective_domain_point_of_real f x))
 

@@ -83,7 +83,7 @@ lemma constrained_gap_eq_inner
   -- zero at both feasible endpoints.
   rw [generalized_conditional_gradient_norm_eq_of_mem_argmin hp,
     generalized_conditional_gradient_gap_objective_apply]
-  simp [extendedIndicator, x.2, hpxC]
+  simp [extendedIndicator, x.2, hpxC, ← EReal.coe_sub]
 
 /-- Helper for Lemma 13.26: feasibility of `z` upgrades the constrained argmin condition to the
 linear inequality `⟪∇f(x), px⟫ ≤ ⟪∇f(x), z⟫`. -/

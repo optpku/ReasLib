@@ -80,7 +80,7 @@ lemma proximal_gradient_strong_convexity_linearization_defect_lower_bound_real
     simpa [ψ] using (strongConvexOn_iff_convex.mp hstrong)
   have hφ_convex : ConvexOn ℝ (line ⁻¹' effective_domain f) φ := by
     -- Restrict the shifted convex function to the segment from `y` to `x`.
-    simpa [φ, line] using hψ_convex.comp_affineMap line
+    simpa [φ, line] using! hψ_convex.comp_affineMap line
   have hφ_zero : (0 : ℝ) ∈ line ⁻¹' effective_domain f := by
     simpa [line] using interior_subset y.2
   have hφ_one : (1 : ℝ) ∈ line ⁻¹' effective_domain f := by
@@ -107,7 +107,7 @@ lemma proximal_gradient_strong_convexity_linearization_defect_lower_bound_real
           HasFDerivAt (fun z ↦ (f z).toReal) (fderiv ℝ (fun z ↦ (f z).toReal) (y : E))
             (line 0) := by
         simpa [line] using hy_diff.hasFDerivAt
-      simpa [line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      simpa [line] using! HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ (fun z ↦ (f z).toReal) (y : E) (x - (y : E)) =
           inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (x - (y : E)) := by
@@ -116,7 +116,8 @@ lemma proximal_gradient_strong_convexity_linearization_defect_lower_bound_real
             fderiv ℝ (fun z ↦ (f z).toReal) (y : E) (x - (y : E)) =
               inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (x - (y : E)) from
           HasGradientAt.fderiv_apply hy_diff.hasGradientAt)
-    simpa [hgrad] using hcomp
+    rw [hgrad] at hcomp
+    exact hcomp
   have hφq_deriv :
       HasDerivAt
         (fun s ↦ ((σ : ℝ) / 2) * ‖line s‖ ^ (2 : ℕ))
@@ -126,8 +127,7 @@ lemma proximal_gradient_strong_convexity_linearization_defect_lower_bound_real
     have hnorm_sq : HasDerivAt (fun s ↦ ‖line s‖ ^ (2 : ℕ)) (2 * inner ℝ (y : E) (x - (y : E))) 0 := by
       simpa [line] using hline.norm_sq
     have hscaled := hnorm_sq.const_mul ((σ : ℝ) / 2)
-    convert hscaled using 1
-    ring
+    convert! hscaled using 1 <;> ring
   have hφ_deriv :
       HasDerivAt
         φ
@@ -135,7 +135,7 @@ lemma proximal_gradient_strong_convexity_linearization_defect_lower_bound_real
           (σ : ℝ) * inner ℝ (y : E) (x - (y : E)))
         0 := by
     -- The shifted derivative is the smooth derivative minus the quadratic correction.
-    simpa [φ, ψ] using hφf_deriv.sub hφq_deriv
+    simpa [φ, ψ] using! hφf_deriv.sub hφq_deriv
   have hsecant :
       inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (x - (y : E)) -
           (σ : ℝ) * inner ℝ (y : E) (x - (y : E)) ≤
@@ -252,7 +252,7 @@ lemma proximal_gradient_strongly_convex_step_gap
             ((L k : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ)) : EReal) +
           ℓ[f, xStar, xk] := by
     -- Specialize Theorem 10.16 at the optimizer `xStar` and the current iterate `x^k`.
-    simpa [xk, proximal_gradient_trajectory_succ_eq_operator htraj k] using
+    simpa [xk, proximal_gradient_trajectory_succ_eq_operator htraj k] using!
       (fundamental_prox_grad_inequality
         (f := f)
         (g := g)
@@ -264,7 +264,7 @@ lemma proximal_gradient_strongly_convex_step_gap
       ((((σ : ℝ) / 2) * ‖xStar - x k‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
         ℓ[f, xStar, xk] := by
     -- Insert the strong-convexity lower bound for the linearization defect.
-    simpa [xk] using
+    simpa [xk] using!
       (proximal_gradient_strong_convexity_linearization_defect_lower_bound
         (hstrong := hstrong)
         (hf_ne_bot := hproblem.f_ne_bot)

@@ -77,7 +77,7 @@ lemma effectiveDomain
   · intro hx
     rw [mem_effective_domain] at hx ⊢
     -- The affine perturbation is finite everywhere, so finiteness is inherited from `ψ`.
-    simpa [affinePerturbedPenalty] using
+    simpa [affinePerturbedPenalty] using!
       EReal.add_lt_top (ne_of_lt hx) (EReal.coe_ne_top _)
 
 /-- The affine-perturbed penalty remains proper whenever `ψ` is proper. -/
@@ -135,7 +135,7 @@ lemma effectiveDomain
   · intro hx
     rw [mem_effective_domain] at hx ⊢
     -- The extra linearized term is a finite real scalar, so it preserves the effective domain.
-    simpa [linearizedSecondProxObjective] using
+    simpa [linearizedSecondProxObjective] using!
       EReal.add_lt_top (ne_of_lt hx) (EReal.coe_ne_top _)
 
 /-- If `ω` is a Bregman potential on `dom(ψ)`, the linearized objective is the sum of the

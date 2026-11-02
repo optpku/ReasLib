@@ -106,7 +106,7 @@ theorem isProperExtendedRealFunction_conjugate_function
   exact ⟨g, mem_effective_domain_conjugate_function_of_mem_subdifferential f hproper hg⟩
 
 /-- Instance form of Theorem 4.15 for automation-driven reuse of conjugate properness. -/
-instance instIsProperExtendedRealFunctionConjugateFunction
+theorem instIsProperExtendedRealFunctionConjugateFunction
     (f : E → EReal) [hproper : IsProperExtendedRealFunction f]
     (hconvex : is_convex_function f) :
     IsProperExtendedRealFunction (conjugate_function f) :=

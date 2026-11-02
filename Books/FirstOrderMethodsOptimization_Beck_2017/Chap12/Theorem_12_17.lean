@@ -1179,7 +1179,7 @@ transported Euclidean `PiLp` norm on the same block vector. -/
 lemma rawAmbientNorm_eq_toPiLpNorm
     (v : Fin p → E) :
     ‖v‖ = ‖WithLp.toLp 2 v‖ := by
-  simpa using
+  simpa using!
     (PiLp.norm_seminormedAddCommGroupToPi
       (p := 2)
       (α := fun _ : Fin p ↦ E)
@@ -1192,7 +1192,7 @@ Euclidean product norm on raw block tuples. -/
 lemma blockToPiLp_norm_eq
     (v : Fin p → E) :
     ‖blockToPiLp (E := E) (p := p) v‖ = ‖v‖ := by
-  simpa [blockToPiLp] using
+  simpa [blockToPiLp] using!
     (PiLp.norm_seminormedAddCommGroupToPi
       (p := 2)
       (α := fun _ : Fin p ↦ E)
@@ -1205,7 +1205,7 @@ sum of the squared coordinate norms. -/
 lemma blockNorm_sq_eq_sum_sq
     (v : Fin p → E) :
     ‖v‖ ^ (2 : ℕ) = ∑ i : Fin p, ‖v i‖ ^ (2 : ℕ) := by
-  simpa [blockToPiLp] using
+  simpa [blockToPiLp] using!
     (PiLp.norm_sq_eq_of_L2
       (fun _ : Fin p ↦ E)
       ((blockToPiLp (E := E) (p := p)) v))
@@ -1217,7 +1217,7 @@ Euclidean product norm of the full block tuple. -/
 lemma coordNorm_le_blockNorm
     (v : Fin p → E) (i : Fin p) :
     ‖v i‖ ≤ ‖v‖ := by
-  simpa [blockToPiLp] using
+  simpa [blockToPiLp] using!
     (PiLp.norm_apply_le
       ((blockToPiLp (E := E) (p := p)) v)
       i)
@@ -1230,7 +1230,7 @@ lemma blockNorm_nonneg
     (v : Fin p → E) :
     0 ≤ ‖v‖ := by
   have hEq : ‖v‖ = ‖blockToPiLp (E := E) (p := p) v‖ := by
-    simpa [blockToPiLp] using
+    simpa [blockToPiLp] using!
       (PiLp.norm_seminormedAddCommGroupToPi
         (p := 2)
         (α := fun _ : Fin p ↦ E)
@@ -1245,7 +1245,7 @@ under reversing a blockwise difference. -/
 lemma blockNorm_sub_rev
     (u v : Fin p → E) :
     ‖u - v‖ = ‖v - u‖ := by
-  simpa [blockToPiLp, sub_eq_add_neg] using
+  simpa [blockToPiLp, sub_eq_add_neg] using!
     norm_sub_rev
       ((blockToPiLp (E := E) (p := p)) u)
       ((blockToPiLp (E := E) (p := p)) v)
@@ -1259,7 +1259,7 @@ lemma rawAmbientNorm_le_toPiLpNorm
     ‖v‖ ≤ ‖WithLp.toLp 2 v‖ := by
   -- The local ambient norm is already the transported `PiLp` norm.
   exact le_of_eq <| by
-    simpa using
+    simpa using!
       (PiLp.norm_seminormedAddCommGroupToPi
         (p := 2)
         (α := fun _ : Fin p ↦ E)
@@ -1280,7 +1280,7 @@ lemma sumBlockNorm_le_p_mul_rawAmbientNorm
     _ ≤ ∑ _i : Fin p, ‖v‖ := by
       refine Finset.sum_le_sum ?_
       intro i hi
-      simpa [blockToPiLp] using
+      simpa [blockToPiLp] using!
         (PiLp.norm_apply_le
           ((blockToPiLp (E := E) (p := p)) v)
           i)
@@ -1332,7 +1332,7 @@ lemma dualBlockMinimizationViewInitialRadiusBound
   have hdist :
       dist w yStar = ‖WithLp.toLp 2 w - yStarLp‖ := by
     rw [dist_eq_norm]
-    simpa [yStarLp] using
+    simpa [yStarLp] using!
       rawAmbientNorm_eq_toPiLpNorm (E := E) (p := p) (v := w - yStar)
   refine (Metric.infDist_le_dist_of_mem hyStar_min).trans ?_
   rw [hdist]
@@ -1386,7 +1386,7 @@ lemma dualBlockMinimizationViewOuterStepDecreaseBound
       have hEq :
           ‖zSeq k - zSeq (k + 1)‖ =
             ‖toPiLp (zSeq k - zSeq (k + 1))‖ := by
-        simpa [toPiLp, blockToPiLp] using
+        simpa [toPiLp, blockToPiLp] using!
           (PiLp.norm_seminormedAddCommGroupToPi
             (p := 2)
             (α := fun _ : Fin p ↦ E)
@@ -1612,7 +1612,7 @@ lemma dualBlockMinimizationViewSuffixDisplacementNormLeOuterStepNorm
     have hEq :
         ‖xStage - xCbpg (k + 1)‖ =
           ‖toPiLp (xStage - xCbpg (k + 1))‖ := by
-      simpa [toPiLp, blockToPiLp] using
+      simpa [toPiLp, blockToPiLp] using!
         (PiLp.norm_seminormedAddCommGroupToPi
           (p := 2)
           (α := fun _ : Fin p ↦ E)
@@ -1623,7 +1623,7 @@ lemma dualBlockMinimizationViewSuffixDisplacementNormLeOuterStepNorm
     have hEq :
         ‖xCbpg k - xCbpg (k + 1)‖ =
           ‖toPiLp (xCbpg k - xCbpg (k + 1))‖ := by
-      simpa [toPiLp, blockToPiLp] using
+      simpa [toPiLp, blockToPiLp] using!
         (PiLp.norm_seminormedAddCommGroupToPi
           (p := 2)
           (α := fun _ : Fin p ↦ E)
@@ -1743,7 +1743,7 @@ lemma dualBlockMinimizationViewBlockGradientDriftLeExplicitOuterStep
           j)
     calc
       ‖xCbpg (k + 1) - xStage‖ = ‖xStage - xCbpg (k + 1)‖ := by
-        simpa [blockToPiLp, sub_eq_add_neg] using
+        simpa [blockToPiLp, sub_eq_add_neg] using!
           norm_sub_rev
             ((blockToPiLp (E := E) (p := p)) (xCbpg (k + 1)))
             ((blockToPiLp (E := E) (p := p)) xStage)
@@ -1832,7 +1832,7 @@ lemma dualBlockMinimizationViewFinalResidualCoordinateNormLeExplicitOuterStep
           j
           (hblock.toIsBlockProximalGradientProblem.prox_point (σ⁻¹) j xStage - xStage j) := by
     -- The next inner stage is exactly the owner one-block prox update at block `j`.
-    simpa [xStage] using
+    simpa [xStage] using!
       cyclic_block_proximal_gradient_method_inner_succ hblock x0I k j.2
   have hprox :
       hblock.toIsBlockProximalGradientProblem.prox_point (σ⁻¹) j xStage =
@@ -1871,7 +1871,7 @@ lemma dualBlockMinimizationViewFinalResidualCoordinateNormLeExplicitOuterStep
       _ ≤ (((σ⁻¹ : PosReal) : ℝ)) * ‖xCbpg k - xCbpg (k + 1)‖ := by
         have hcoord :
             ‖xCbpg k j - xCbpg (k + 1) j‖ ≤ ‖xCbpg k - xCbpg (k + 1)‖ := by
-          simpa [Pi.sub_apply, blockToPiLp] using
+          simpa [Pi.sub_apply, blockToPiLp] using!
             (PiLp.norm_apply_le
               ((blockToPiLp (E := E) (p := p)) (xCbpg k - xCbpg (k + 1)))
               j)
@@ -1984,7 +1984,7 @@ lemma dualBlockMinimizationViewFinalResidualNormSqLeExplicitOuterStep
       ‖r‖ ^ (2 : ℕ) ≤ ‖toPiLp r‖ ^ (2 : ℕ) := by
     have hnonneg : 0 ≤ ‖r‖ := by
       have hEq : ‖r‖ = ‖toPiLp r‖ := by
-        simpa [toPiLp, blockToPiLp] using
+        simpa [toPiLp, blockToPiLp] using!
           (PiLp.norm_seminormedAddCommGroupToPi
             (p := 2)
             (α := fun _ : Fin p ↦ E)
@@ -2033,7 +2033,7 @@ lemma dualBlockMinimizationViewFinalResidualNormSqLeExplicitOuterStep
       exact hpilp_sq
     _ ≤ Finset.sum Finset.univ (fun _ : Fin p ↦ (C * s) ^ (2 : ℕ)) := hsum
     _ = (p : ℝ) * (C * s) ^ (2 : ℕ) := by
-      simp [C, s, Finset.card_univ, mul_assoc, mul_left_comm, mul_comm]
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     _ = (p : ℝ) * (C ^ (2 : ℕ)) * (s ^ (2 : ℕ)) := by
       rw [pow_two, pow_two]
       ring
@@ -2087,7 +2087,7 @@ lemma dualBlockMinimizationViewFinalResidualCoordinate_mem_euclideanSubdifferent
           j
           (hblock.toIsBlockProximalGradientProblem.prox_point (σ⁻¹) j xStage - xStage j) := by
     -- The next inner stage is exactly the owner one-block prox update at block `j`.
-    simpa [xStage] using
+    simpa [xStage] using!
       cyclic_block_proximal_gradient_method_inner_succ hblock x0I n j.2
   have hprox :
       hblock.toIsBlockProximalGradientProblem.prox_point (σ⁻¹) j xStage = xNext := by
@@ -2363,7 +2363,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
       (DualBlockMinimizationView.objective f g (xCbpg (n + 1))).toReal =
         (DualBlockMinimizationView.smoothTerm f (xCbpg (n + 1))).toReal +
           ∑ j : Fin p, (((g j)∗) (-(xCbpg (n + 1) j))).toReal := by
-    simpa using congrArg EReal.toReal hobj_xkp1
+    simpa using! congrArg EReal.toReal hobj_xkp1
   have hsum_star :
       (DualBlockMinimizationView.smoothTerm f wStar).toReal +
           ∑ j : Fin p, (((g j)∗) (-wStar j)).toReal =
@@ -2373,7 +2373,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
               ∑ j : Fin p, (((g j)∗) (-wStar j)).toReal : ℝ)) : EReal) =
           (((-EReal.toReal (q_opt(f, g)) : ℝ)) : EReal) := by
       exact hobj_star.symm.trans hopt
-    simpa using congrArg EReal.toReal hstar_eq
+    simpa using! congrArg EReal.toReal hstar_eq
   have hconj_convex : is_convex_function (f∗) := by
     simpa using
       dual_based_proximal_gradient_dual_F_primal_convex
@@ -2418,7 +2418,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
     let ψ : ℝ → ℝ := fun t ↦ φ (line t)
     have hψ_convex :
         ConvexOn ℝ (line ⁻¹' effective_domain (f∗)) ψ := by
-      simpa [ψ, line] using hφ_convex.comp_affineMap line
+      simpa [ψ, line] using! hφ_convex.comp_affineMap line
     have hψ_zero :
         (0 : ℝ) ∈ line ⁻¹' effective_domain (f∗) := by
       simpa [line] using hs_mem
@@ -2445,14 +2445,15 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
         have hbase0 :
             HasFDerivAt φ (fderiv ℝ φ s) (line 0) := by
           simpa [line] using hbase
-        simpa [ψ, line] using HasFDerivAt.comp_hasDerivAt (x := 0) hbase0 hline
+        simpa [ψ, line] using! HasFDerivAt.comp_hasDerivAt (x := 0) hbase0 hline
       have hgrad :
           fderiv ℝ φ s (sStar - s) = inner ℝ (gradient φ s) (sStar - s) := by
         simpa [φ] using
           (show
               fderiv ℝ φ s (sStar - s) = inner ℝ (gradient φ s) (sStar - s)
             from HasGradientAt.fderiv_apply hdiffAt.hasGradientAt)
-      simpa [hgrad] using hcomp
+      rw [hgrad] at hcomp
+      exact hcomp
     have hsecant :
         inner ℝ (gradient φ s) (sStar - s) ≤ slope ψ 0 1 := by
       exact hψ_convex.le_slope_of_hasDerivAt hψ_zero hψ_one zero_lt_one hψ_deriv
@@ -2683,7 +2684,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
       ‖toPiLp (xCbpg (n + 1) - wStar)‖ = dist (xCbpg (n + 1)) wStar := by
     have hdist :
         dist (xCbpg (n + 1)) wStar = ‖xCbpg (n + 1) - wStar‖ := by
-      simpa using dist_eq_norm (xCbpg (n + 1)) wStar
+      simpa using! dist_eq_norm (xCbpg (n + 1)) wStar
     rw [hdist]
     simpa [toPiLp] using
       (rawAmbientNorm_eq_toPiLpNorm

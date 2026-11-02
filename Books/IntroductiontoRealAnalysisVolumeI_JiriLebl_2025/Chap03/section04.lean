@@ -31,7 +31,7 @@ lemma book_uniformContinuous_iff_uniformContinuous {S : Set ℝ} {f : S → ℝ}
     refine ⟨δ, hδpos, ?_⟩
     intro x c hdist
     have hxc : |(x : ℝ) - (c : ℝ)| < δ := by
-      simpa [Real.dist_eq] using hdist
+      simpa [Real.dist_eq] using! hdist
     have hres : |f x - f c| < ε := hδ x c hxc
     simpa [Real.dist_eq] using hres
   · intro h ε hε
@@ -39,7 +39,7 @@ lemma book_uniformContinuous_iff_uniformContinuous {S : Set ℝ} {f : S → ℝ}
     refine ⟨δ, hδpos, ?_⟩
     intro x c hxc
     have hdist : dist x c < δ := by
-      simpa [Real.dist_eq] using hxc
+      simpa [Real.dist_eq] using! hxc
     have hres : dist (f x) (f c) < ε := hδ hdist
     simpa [Real.dist_eq] using hres
 
@@ -130,12 +130,12 @@ lemma book_lipschitzOn_iff_lipschitzWith {S : Set ℝ} {f : S → ℝ} :
     refine ⟨⟨K, hK0⟩, ?_⟩
     refine LipschitzWith.of_dist_le_mul ?_
     intro x y
-    simpa [Real.dist_eq] using hK x y
+    simpa [Real.dist_eq] using! hK x y
   · rintro ⟨K, hK⟩
     refine ⟨(K : ℝ), K.property, ?_⟩
     intro x y
     have h' := (LipschitzWith.dist_le_mul hK x y)
-    simpa [Real.dist_eq] using h'
+    simpa [Real.dist_eq] using! h'
 
 /-- Proposition 3.4.8. A Lipschitz continuous function is uniformly continuous. -/
 lemma uniformContinuous_of_book_lipschitzOn {S : Set ℝ} {f : S → ℝ}

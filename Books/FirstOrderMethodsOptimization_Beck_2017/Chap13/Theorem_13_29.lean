@@ -227,7 +227,7 @@ private lemma randomizedBlockHistoryCurrentBlockObservable_integrable
       Integrable (fun z : (Fin n → ι) × ι ↦ ψ z.1 z.2) (μ.map joint) := by
     -- After mapping to the finite discrete joint space, every real observable is integrable.
     exact Integrable.of_finite
-  simpa [history, joint, randomized_block_history] using
+  simpa [history, joint, randomized_block_history] using!
     hψ_integrable.comp_measurable h_joint_measurable
 
 /-- Helper for Theorem 13.29: if a frozen history atom `ξ` has positive probability, then

@@ -51,7 +51,7 @@ instance instCompleteSpace_continuousMap_interval (a b : ℝ) :
 
 /- Proposition 7.4.6. If `(X,d)` is a complete metric space and `E ⊆ X` is
 closed, then `E` is complete with the subspace metric. -/
-instance instCompleteSpace_closed_subset {X : Type u} [PseudoMetricSpace X]
+def instCompleteSpace_closed_subset {X : Type u} [PseudoMetricSpace X]
     [CompleteSpace X] {E : Set X} (hE : IsClosed E) : CompleteSpace E := by
   have hcomp : IsComplete E := hE.isComplete
   exact (completeSpace_coe_iff_isComplete (s := E)).2 hcomp

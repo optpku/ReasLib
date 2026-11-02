@@ -195,8 +195,10 @@ theorem source0_coordinatewise_negative_gradient_mem_euclideanSubdifferential_of
             (∇ (fun y : Ei i ↦ (f (Function.update xStar i y)).toReal) (xStar i)))
           (xStar i) := by
       -- The update slice has a unique gradient at `xStar i`.
-      simpa using
-        ((target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap14.Lemma_14_2.0.coordinateUpdate_toReal_hasFDerivAt") hmodel xStar hxInterior i).differentiableAt.hasGradientAt.hasFDerivAt
+      convert!
+        ((target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap14.Lemma_14_2.0.coordinateUpdate_toReal_hasFDerivAt") hmodel xStar hxInterior i).differentiableAt.hasGradientAt.hasFDerivAt using 1 <;>
+        ext d <;>
+        simp [← InnerProductSpace.toDual_apply_eq_toDualMap_apply]
     have hdual :
         InnerProductSpace.toDualMap ℝ (Ei i)
           (∇ (fun y : Ei i ↦ (f (Function.update xStar i y)).toReal) (xStar i)) =
@@ -214,8 +216,9 @@ theorem source0_coordinatewise_negative_gradient_mem_euclideanSubdifferential_of
     -- Rewrite the stationary dual vector into the Euclidean subgradient spelling on `Ei i`.
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
+  simp at hnegDual
   rw [mem_innerProductSubdifferential_iff]
-  simpa [hnegDual] using hstationary.2
+  simpa [hnegDual] using! hstationary.2
 
 /- Lemma 14.2: under the standing composite-model assumptions from Assumption 14.6, every
 coordinate-wise minimum of the composite objective `F(x) = f(x) + ∑ i, g_i(x_i)` is a stationary

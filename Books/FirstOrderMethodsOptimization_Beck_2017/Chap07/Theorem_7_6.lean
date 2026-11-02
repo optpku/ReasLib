@@ -208,7 +208,7 @@ private lemma rectangularDiagonalProfile_perm_extension_apply
               simp_rw [hleft]
               rfl
       _ = rectangularDiagonalProfile z (σm i) (σn j) := by
-            simpa [Matrix.vecMul, dotProduct] using hright
+            simpa [Matrix.vecMul, dotProduct] using! hright
   have hmain :
       (orthogonalRectangularDiagonalProfileMap
           (permutationOrthogonalMatrix σm) (permutationOrthogonalMatrix σn) z) i j =
@@ -644,7 +644,7 @@ private lemma dotProduct_conjugate_profile_is_absolutely_permutation_symmetric
                 rw [hσmul]
           _ = (fun i ↦ |x i|) := by
                 simp
-      simpa using hperm_smul
+      simpa using! hperm_smul
     have hA_to_x :
         ((A : Matrix (Fin (min m n)) (Fin (min m n)) ℝ)).mulVec xdesc = x := by
       -- Route correction: first unsort `|x|↓` to `|x|`, then restore the signs coordinatewise.
@@ -801,14 +801,14 @@ lemma absolutely_symmetric_spectral_closed_convex_forward
       (fun Y : 𝕄 ↦ conjugate_function (f ∘ singular_value_function) ↑(toDualMap ℝ 𝕄 Y)) =
         fconj ∘ singular_value_function := by
     -- The first spectral conjugate formula identifies the matrix conjugate with the vector one.
-    simpa [fconj, Function.comp] using matrix_spectral_conjugate_formula f hf
+    simpa [fconj, Function.comp] using! matrix_spectral_conjugate_formula f hf
   have hmatrix_conj_conj :
       (fun Y : 𝕄 ↦ conjugate_function (fconj ∘ singular_value_function) ↑(toDualMap ℝ 𝕄 Y)) =
         (fun x : Fin (min m n) → ℝ ↦
           conjugate_function fconj (dotProductEquiv ℝ (Fin (min m n)) x)) ∘
           singular_value_function := by
     -- Apply the same spectral formula once more to the conjugate profile.
-    simpa [Function.comp] using matrix_spectral_conjugate_formula fconj hfconj_symm
+    simpa [Function.comp] using! matrix_spectral_conjugate_formula fconj hfconj_symm
   have hproper : IsProperExtendedRealFunction f := ⟨hf.ne_bot, hf.effective_domain_nonempty⟩
   have hself : biconjugate_function f = f :=
     biconjugate_function_eq_self_of_proper_closed_convex f hproper hf_closed hf_convex

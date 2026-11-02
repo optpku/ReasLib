@@ -138,7 +138,7 @@ theorem gradient_mapping_eq_zero_iff_optimal_composite_model_objective
   have hoptimal :
       IsMinOn (composite_model_objective f g) (effective_domain g) xStar ↔
         is_stationary_point f g xStar := by
-    simpa [isMinOn_composite_model_objective_iff] using
+    simpa [isMinOn_composite_model_objective_iff] using!
       (isMinOn_iff_is_stationary_point
         hfproper
         (inferInstance : IsProperExtendedRealFunction g)

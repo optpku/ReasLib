@@ -132,7 +132,7 @@ lemma source0_constant_block_mem_intrinsicInterior_piLp_separableSum_of_intrinsi
       e ((source0_dual_block_duplication E p).toLinearMap xHat) ∈
         intrinsicInterior ℝ (Set.pi Set.univ (fun i ↦ effective_domain (g i))) := by
     -- First build the raw product intrinsic-interior witness from the coordinatewise data.
-    simpa [e, source0_dual_block_duplication_apply] using
+    simpa [e, source0_dual_block_duplication_apply] using!
       (mem_intrinsicInterior_univ_pi_of_forall hxHat_g)
   -- Then transport that raw witness back to the `PiLp` owner through the coordinate equivalence.
   rw [effective_domain_piLp_separableSum_eq_preimage_raw_product g hg_proper]
@@ -176,7 +176,7 @@ lemma source0_dual_block_problem_to_dual_based_problem :
           simpa [PiLp.separableSum, e, mem_effective_domain] using hz
       g_closed := by
         -- Lower semicontinuity transports along the coordinate equivalence to the `PiLp` owner.
-        simpa [Function.comp, PiLp.separableSum, e] using hsum_closed.comp e.continuous
+        simpa [Function.comp, PiLp.separableSum, e] using! hsum_closed.comp e.continuous
       g_convex := by
         -- Convexity is invariant under precomposition with the coordinate linear equivalence.
         simpa [PiLp.separableSum, e] using
@@ -436,7 +436,7 @@ lemma source0_randomized_dbpg_realized_minimization_view_method_eq
             {hcore.prox_point (σ⁻¹) (sampled_block n ω) yRBPG} := by
         -- The owner-level prox point is the unique active-block proximal point of the
         -- minimization-view Chapter 11 problem.
-        simpa [IsBlockProximalGradientProblem.source0_prox_point, hσ] using
+        simpa [IsBlockProximalGradientProblem.source0_prox_point, hσ] using!
           source0_block_partial_prox_grad_point_eq_singleton
             (fun i z ↦ ((g i)∗) (-z))
             (fun _ : Fin p ↦ fun w : Fin p → E ↦
@@ -458,7 +458,7 @@ lemma source0_randomized_dbpg_realized_minimization_view_method_eq
       ext j
       by_cases hj : j = sampled_block n ω
       · subst hj
-        simpa [yRBPG, block_coordinate_update] using hactive_eq
+        simpa [yRBPG, block_coordinate_update] using! hactive_eq
       · simpa [yRBPG, block_coordinate_update_apply_ne, hj] using hrest j hj
 
 /- Helper for Theorem 12.14: the sampled dual objective at time `k + 1` should be integrable

@@ -38,7 +38,7 @@ lemma source0_mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdiffe
         ‖x‖ ≤ 1 ∧
           LinearMap.toContinuousLinearMap (lpPairingDual (1 : ENNReal) (ofLp a)) x =
             ‖LinearMap.toContinuousLinearMap (lpPairingDual (1 : ENNReal) (ofLp a))‖ := by
-      simpa using hx
+      simpa using! hx
     have hxnorm : ‖x‖ ≤ 1 := hx'.1
     have hxa :
         dotProduct (ofLp x) (ofLp a) = ‖ofLp a‖ := by
@@ -87,7 +87,7 @@ lemma source0_mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdiffe
           _ = -dotProduct (ofLp a) (ofLp x) := by simp
       have hzero' : 0 ≥ ‖ofLp a‖ - dotProduct (ofLp a) (ofLp x) := by
         -- Specializing the subgradient inequality at `0` gives the lower supporting bound.
-        simpa [hpair0] using hzero
+        simpa [hpair0] using! hzero
       have hge' : ‖ofLp a‖ ≤ dotProduct (ofLp a) (ofLp x) := by
         linarith
       simpa [dotProduct_comm] using hge'
@@ -163,7 +163,7 @@ lemma source0_mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdiffe
         _ = ‖ofLp a‖ := hxa
         _ = ‖LinearMap.toContinuousLinearMap (lpPairingDual (1 : ENNReal) (ofLp a))‖ := by
           rw [(target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_60.0.lpPairingDual_one_operatorNorm_eq_linf")]
-    simpa using And.intro hxnorm hpair
+    simpa using! And.intro hxnorm hpair
 
 /- Proposition 10.60 has two layers:
 - `source-facing`: the Chapter 10 owner `Λ[·]` on the primal `ℓ₁` space, with the dual

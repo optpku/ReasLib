@@ -185,7 +185,7 @@ lemma cluster_point_mem_optimal_set_of_polyak_stepsize {y : E}
   have hsubseq_cont :
       Filter.Tendsto (fun n ↦ (f (x[ψ n] : E)).toReal) Filter.atTop (nhds ((f y).toReal)) := by
     -- The subsequence converges to `y`, so continuity identifies the objective limit there.
-    simpa [Function.comp] using hcont.tendsto.comp hψtendsto
+    simpa [Function.comp] using! hcont.tendsto.comp hψtendsto
   have hyOpt : (f y).toReal = fOpt :=
     tendsto_nhds_unique hsubseq_cont hsubseq_obj
   exact mem_optimal_set_of_mem_C_of_toReal_eq_fOpt

@@ -380,7 +380,7 @@ theorem coordinatewise_max_shifted_log_sum_exp_is_smooth_approximation_nonneg
         (fun x : E ↦ (log_sum_exp_function (((1 / (μ : ℝ)) • x).ofLp)).toReal) := by
     -- Route correction: transport convexity through the scaling affine map instead of building a
     -- bespoke Euclidean conjugacy bridge.
-    simpa [Function.comp, LinearMap.coe_toAffineMap, DistribSMul.toLinearMap_apply] using
+    simpa [Function.comp, LinearMap.coe_toAffineMap, DistribSMul.toLinearMap_apply] using!
       (log_sum_exp_function_toReal_convexOn hn).comp_affineMap
         (DistribSMul.toLinearMap ℝ E ((1 / (μ : ℝ)) : ℝ)).toAffineMap
   have hfun :
@@ -398,7 +398,7 @@ theorem coordinatewise_max_shifted_log_sum_exp_is_smooth_approximation_nonneg
   have hconv :
       ConvexOn ℝ Set.univ (shifted_log_sum_exp_smoothing μ : E → ℝ) := by
     -- Positive scaling preserves convexity, and the final shift is an additive constant.
-    simpa [hfun, sub_eq_add_neg] using
+    simpa [hfun, sub_eq_add_neg] using!
       (hpreconv.smul (le_of_lt (PosReal.coe_pos μ))).add_const
         (-(μ : ℝ) * Real.log (n : ℝ))
   refine ⟨hconv, ?_, ?_, ?_⟩
@@ -424,7 +424,7 @@ theorem coordinatewise_max_shifted_log_sum_exp_is_smooth_approximation
       1 (log_cardinality_posreal hn) μ := by
   -- The only change from the nonnegative formulation is upgrading the error parameter from
   -- `NNReal` to `PosReal`.
-  simpa [IsSmoothApproximation, log_cardinality_nonneg, log_cardinality_posreal] using
+  simpa [IsSmoothApproximation, log_cardinality_nonneg, log_cardinality_posreal] using!
     (coordinatewise_max_shifted_log_sum_exp_is_smooth_approximation_nonneg
       (Nat.lt_trans Nat.zero_lt_one hn) μ)
 

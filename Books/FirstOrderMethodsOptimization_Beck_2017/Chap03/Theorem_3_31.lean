@@ -96,7 +96,7 @@ lemma subdifferential_add_extendedIndicator_eq_subdifferential_add_normalCone
     · simpa [F] using hx.1
     · simpa [F, effective_domain_extendedIndicator] using hx.2
   -- Apply the finite-sum rule to the two-term family `f, δ_ C`.
-  simpa [F, Fin.sum_univ_two, subdifferential_extended_indicator_eq_normal_cone] using
+  simpa [F, Fin.sum_univ_two, subdifferential_extended_indicator_eq_normal_cone] using!
     subdifferential_finset_sum_eq_sum_subdifferential_of_nonempty_iInter_relativeInterior
       F xStar hneBot hconvF hqual
 

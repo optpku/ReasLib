@@ -24,11 +24,11 @@ The canonical owner in this chapter is therefore a direct definition on
 `interior (effective_domain f)`, reusing `prox_grad_operator` rather than repackaging the same
 operator through a new problem structure. -/
 
-instance instLowerSemicontinuousOfFact (g : E → EReal) [Fact (LowerSemicontinuous g)] :
+theorem instLowerSemicontinuousOfFact (g : E → EReal) [Fact (LowerSemicontinuous g)] :
     LowerSemicontinuous g :=
   ‹Fact (LowerSemicontinuous g)›.1
 
-instance instIsConvexFunctionOfFact (g : E → EReal) [Fact (is_convex_function g)] :
+theorem instIsConvexFunctionOfFact (g : E → EReal) [Fact (is_convex_function g)] :
     is_convex_function g :=
   ‹Fact (is_convex_function g)›.1
 

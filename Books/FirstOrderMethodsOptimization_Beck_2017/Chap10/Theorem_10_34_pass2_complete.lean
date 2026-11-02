@@ -443,7 +443,7 @@ private theorem fistaAcceptedProxGapReal
   have hxPlus :
       xPlus ∈ effective_domain g := by
     -- The prox-gradient step at the real base point always lands in `effective_domain g`.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (prox_grad_step_mem_effective_domain_g (f := f.toEReal) (g := g) yI Lbar)
   have haccepts' :
       proximal_gradient_backtracking_B2_accepts f.toEReal g Lbar yI := by
@@ -458,7 +458,7 @@ private theorem fistaAcceptedProxGapReal
         composite_model_objective f.toEReal g xPoint -
           composite_model_objective f.toEReal g xPlus := by
     -- Specialize the fundamental prox-gradient inequality at `xPoint` and the accepted point.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (fundamental_prox_grad_inequality
         (f := f.toEReal) (g := g) xPoint yI Lbar haccepts')
   have hxPoint_f :
@@ -994,7 +994,7 @@ theorem fistaEnergyStep
           (2 / (L n : ℝ)) * fistaT hproblem x0 L n ^ (2 : ℕ) * vR (n + 1) := by
     -- Compose the raw balance with the one-line denominator transport.
     nlinarith [hbalance, htransport]
-  simpa [ER] using hfinal
+  simpa [ER] using! hfinal
 
 /-- Theorem 10.34: under Assumption 10.31, FISTA satisfies the textbook
 `O(1 / k^2)` objective-gap bound. -/

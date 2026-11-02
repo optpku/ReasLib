@@ -31,7 +31,7 @@ theorem source0_example_8_19_subgradient_direction_mem (x : E) :
       innerProductSubdifferentialAt example_8_19_objective x := by
   -- Proposition 3.19 provides the sign-vector subgradient for the affine `ℓ¹` representation.
   simpa [example_8_19_subgradient_direction, example_8_19_objective, example_8_19_matrix,
-    Matrix.toLpLin_apply, Fin.sum_univ_two] using
+    Matrix.toLpLin_apply, Fin.sum_univ_two] using!
     source0_transpose_sgn_mem_subdifferentialAt_affine_l1 example_8_19_matrix (0 : E) x
 
 -- Proof sketch: the two sign coordinates in `sgn (A x)` each take only the values `±1`, so the

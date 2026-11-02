@@ -597,7 +597,7 @@ private theorem zero_mem_intrinsicInterior_effectiveDomain_localZeroCaseValue
   -- neighborhood already constructed there.
   rw [mem_intrinsicInterior, hspan_D_aff]
   refine ⟨⟨(0 : W), by simp [Submodule.mem_toAffineSubspace]⟩, ?_, rfl⟩
-  simpa [D, Submodule.mem_toAffineSubspace] using hW_zero
+  simpa [D, Submodule.mem_toAffineSubspace] using! hW_zero
 
 /-- Helper for Theorem 12.2: every Fenchel dual objective value is bounded above by the zero-case
 perturbation value at `0`. -/
@@ -730,7 +730,7 @@ private theorem splitZeroCaseValue_zero_eqSplitFenchelPrimalInfimum
           (composite_model_objective (f ∘ Prod.fst) (g ∘ Prod.snd))
           (extendedIndicator (Set.univ.graphOn A)))) := by
   -- Specialize the generic zero-case identity to the split objective plus graph indicator.
-  simpa [splitZeroCaseValue, composite_model_objective_apply] using
+  simpa [splitZeroCaseValue, composite_model_objective_apply] using!
     (localZeroCaseValue_zero_eq_primalValue
       (composite_model_objective (f ∘ Prod.fst) (g ∘ Prod.snd))
       (extendedIndicator (Set.univ.graphOn A)))

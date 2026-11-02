@@ -227,7 +227,7 @@ lemma gradient_mapping_quadratic_bound
       (one_div_nonneg.mpr (le_of_lt L₂.2))
   have hmul := mul_le_mul_of_nonneg_left hcs hcoeff_nonneg
   exact le_trans hcore <| by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+    simpa [mul_assoc, mul_left_comm, mul_comm] using! hmul
 
 /-- Helper for Theorem 10.9: the quadratic norm inequality implies both the monotonicity of
 `‖G_L(x)‖` and the antitonicity of `‖G_L(x)‖ / L`. -/

@@ -231,7 +231,7 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
                 simpa [hxpos] using piLp_sum_negative_log_barrier_apply x
               rw [Set.mem_preimage, hsum]
               exact hx'
-        simpa [hpreimage] using isOpen_lt hg continuous_const
+        simpa [hpreimage] using! isOpen_lt hg continuous_const
   · have hne_bot :
         ∀ x ∈ effective_domain F, F x ≠ ⊥ := by
         intro x hx

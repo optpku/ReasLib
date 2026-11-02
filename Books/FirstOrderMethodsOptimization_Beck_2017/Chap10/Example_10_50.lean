@@ -438,7 +438,7 @@ theorem absolute_value_log_sum_exp_smoothing_is_smooth_approximation
       (log_cardinality_posreal (show 1 < 2 by decide))
       μ := by
   -- Upgrade the exact nonnegative theorem by observing that `log 2` is strictly positive.
-  simpa [IsSmoothApproximation, log_cardinality_nonneg, log_cardinality_posreal] using
+  simpa [IsSmoothApproximation, log_cardinality_nonneg, log_cardinality_posreal] using!
     absolute_value_log_sum_exp_smoothing_has_exact_nonneg_bound μ
 
 -- Proof sketch: the lower bound `β ≥ log 2` follows from the asymptotic gap
@@ -495,14 +495,15 @@ theorem absolute_value_log_sum_exp_smoothing_parameter_lower_bounds
           Filter.Tendsto (fun t : ℝ ↦ -2 * t) Filter.atTop Filter.atBot := by
         simpa using Filter.tendsto_id.const_mul_atTop_of_neg (by norm_num : (-2 : ℝ) < 0)
       convert Real.tendsto_exp_atBot.comp hneg_two using 1
+      rfl
     have hlog :
         Filter.Tendsto (fun t : ℝ ↦ Real.log (1 + Real.exp (-2 * t))) Filter.atTop (nhds 0) := by
       have hcont :
           ContinuousAt (fun s : ℝ ↦ Real.log (1 + s)) 0 := by
-        simpa using
+        simpa using!
           (Real.continuousAt_log (by norm_num : (1 : ℝ) + 0 ≠ 0)).comp
             (continuousAt_const.add continuousAt_id)
-      simpa using hcont.tendsto.comp hexp
+      simpa using! hcont.tendsto.comp hexp
     have hlim : Filter.Tendsto g Filter.atTop (nhds (Real.log 2)) := by
       simpa [g] using tendsto_const_nhds.sub hlog
     have hclosed : IsClosed {r : ℝ | r ≤ (β : ℝ)} :=

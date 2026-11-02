@@ -335,7 +335,7 @@ lemma translated_quadratic_penalty_is_convex_function
     · intro z hz
       simpa [q0] using (EReal.coe_ne_bot (a * ‖z‖ ^ (2 : ℕ)))
     · rw [hdom]
-      simpa [q0] using hnorm_sq.smul ha
+      simpa [q0] using! hnorm_sq.smul ha
   simpa [q0, sub_eq_add_neg] using
     is_convex_function_precompose_linearMap_add hbase (LinearMap.id : E →ₗ[ℝ] E) (-x)
 

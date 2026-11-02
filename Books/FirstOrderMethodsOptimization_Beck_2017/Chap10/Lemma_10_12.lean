@@ -29,7 +29,7 @@ private lemma prox_gradient_operator_eq_singleton_forward
     prox[((((1 / L : PosReal) : EReal) • g))] (x - (1 / (L : ℝ)) • ∇ f x) =
       {T[L; f, g] x} := by
   -- Unfold the source-facing prox-gradient operator into the singleton proximal step.
-  simpa [proximal_gradient_step] using
+  simpa [proximal_gradient_step] using!
     (prox_grad_operator_eq_singleton f.toEReal g L
       (interior_effective_domain_point_of_real f x))
 

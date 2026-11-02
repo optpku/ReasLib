@@ -568,7 +568,7 @@ theorem source0_subsequence_converging_to_limsup_liminf {x : RealSequence}
   have h_limsup_subsequence :
       ∃ s : RealSubsequence x,
         ConvergesTo (s.asSequence) (source0_limsupSequence x) :=
-    ⟨⟨idx, hstrict_idx⟩, by simpa [RealSubsequence.asSequence] using hsub_conv⟩
+    ⟨⟨idx, hstrict_idx⟩, by simpa [RealSubsequence.asSequence] using! hsub_conv⟩
   -- indices for the liminf subsequence
   let idxInf : ℕ → ℕ :=
     fun n =>
@@ -705,7 +705,7 @@ theorem source0_subsequence_converging_to_limsup_liminf {x : RealSequence}
       ∃ s : RealSubsequence x,
         ConvergesTo (s.asSequence) (liminfSequence x) :=
     ⟨⟨idxInf, hstrict_idxInf⟩,
-      by simpa [RealSubsequence.asSequence] using hsub_inf_conv⟩
+      by simpa [RealSubsequence.asSequence] using! hsub_inf_conv⟩
   exact ⟨h_limsup_subsequence, h_liminf_subsequence⟩
 
 /- Proposition 2.3.5: A bounded sequence `{x_n}` converges if and only if its
@@ -882,12 +882,12 @@ lemma source0_limsup_liminf_subsequence_bounds {x : RealSequence} (hx : BoundedS
       tailSupSequence (s.asSequence) n ≤ tailSupSequence x n := by
     intro n
     have h := csSup_le_csSup (hBddAboveA n) (hNonemptyC n) (hsubset n)
-    simpa [tailSupSequence, A, C] using h
+    simpa [tailSupSequence, A, C] using! h
   have htailInf_le : ∀ n,
       tailInfSequence x n ≤ tailInfSequence (s.asSequence) n := by
     intro n
     have h := csInf_le_csInf (hBddBelowA n) (hNonemptyC n) (hsubset n)
-    simpa [tailInfSequence, A, C] using h
+    simpa [tailInfSequence, A, C] using! h
   have hbounded_subseq : BoundedSequence (s.asSequence) := by
     refine ⟨B, ?_⟩
     intro n
@@ -908,7 +908,7 @@ lemma source0_limsup_liminf_subsequence_bounds {x : RealSequence} (hx : BoundedS
     have hge_x : -B ≤ x (s.indices n) := hLower _
     have hsup : x (s.indices n) ≤ tailSupSequence (s.asSequence) n := by
       have h := le_csSup (hBddAboveC n) hmem
-      simpa [tailSupSequence, C] using h
+      simpa [tailSupSequence, C] using! h
     linarith
   have hlimsup_le_tailsup :
       ∀ n, source0_limsupSequence (s.asSequence) ≤
@@ -945,7 +945,7 @@ lemma source0_limsup_liminf_subsequence_bounds {x : RealSequence} (hx : BoundedS
         intro y hy
         rcases hy with ⟨k, hk, rfl⟩
         exact hLower (s.indices k)) hmem
-      simpa [tailInfSequence, C] using h
+      simpa [tailInfSequence, C] using! h
     exact le_trans hinf (by simpa using hUpper _)
   have htailInf_le_liminf :
       ∀ n, tailInfSequence x n ≤ liminfSequence (s.asSequence) := by

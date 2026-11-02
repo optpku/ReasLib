@@ -206,12 +206,12 @@ lemma source0_cbpg_partial_gradient_mapping_difference_le_block_gradient_differe
   have hprox_x :
       prox[((((1 / M : PosReal) : EReal) • g j))] zx = {ux} := by
     -- The owner-level prox point at `x` is the singleton proximal point of the frozen block model.
-    simpa [zx, ux] using
+    simpa [zx, ux] using!
       hproblem.toIsBlockProximalGradientProblem.prox_point_eq_singleton M j x
   have hprox_y :
       prox[((((1 / M : PosReal) : EReal) • g j))] zy = {uy} := by
     -- The same singleton description holds for the frozen block model based at `y`.
-    simpa [zy, uy] using
+    simpa [zy, uy] using!
       hproblem.toIsBlockProximalGradientProblem.prox_point_eq_singleton M j y
   have hprox_nonexp :
       ‖ux - uy‖ ≤ ‖zx - zy‖ := by

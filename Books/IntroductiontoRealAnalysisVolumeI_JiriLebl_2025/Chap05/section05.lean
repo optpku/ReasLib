@@ -889,7 +889,7 @@ lemma intervalIntegrable_one_div_sub {c : ℝ} (hc : 2 < c) :
     IntervalIntegrable (fun x : ℝ => 1 / (x - 1)) MeasureTheory.volume 2 c := by
   have hle : (2 : ℝ) ≤ c := by linarith
   have hcont_den : ContinuousOn (fun x : ℝ => x - 1) (Set.Icc 2 c) := by
-    simpa [sub_eq_add_neg] using (continuousOn_id.sub continuousOn_const)
+    simpa [Pi.sub_apply, id_eq, sub_eq_add_neg] using! (continuousOn_id.sub continuousOn_const)
   have hden : ∀ x ∈ Set.Icc 2 c, x - 1 ≠ 0 := by
     intro x hx
     have hxpos : 0 < x - 1 := by linarith [hx.1]
@@ -906,7 +906,7 @@ lemma intervalIntegrable_one_div_add {c : ℝ} (hc : 2 < c) :
     IntervalIntegrable (fun x : ℝ => 1 / (x + 1)) MeasureTheory.volume 2 c := by
   have hle : (2 : ℝ) ≤ c := by linarith
   have hcont_den : ContinuousOn (fun x : ℝ => x + 1) (Set.Icc 2 c) := by
-    simpa using (continuousOn_id.add continuousOn_const)
+    simpa [Pi.add_apply, id_eq] using! (continuousOn_id.add continuousOn_const)
   have hden : ∀ x ∈ Set.Icc 2 c, x + 1 ≠ 0 := by
     intro x hx
     have hxpos : 0 < x + 1 := by linarith [hx.1]
@@ -1020,8 +1020,8 @@ lemma integrableOn_two_over_x_sq_sub_one_Icc (c : ℝ) :
   by_cases hc : (2 : ℝ) ≤ c
   · have hcont_den : ContinuousOn (fun x : ℝ => x ^ 2 - 1) (Set.Icc 2 c) := by
       have hcont_sq : ContinuousOn (fun x : ℝ => x ^ 2) (Set.Icc 2 c) := by
-        simpa [pow_two] using (continuousOn_id.mul continuousOn_id)
-      simpa using hcont_sq.sub continuousOn_const
+        simpa [Pi.mul_apply, id_eq, pow_two] using! (continuousOn_id.mul continuousOn_id)
+      simpa [Pi.sub_apply] using! hcont_sq.sub continuousOn_const
     have hden : ∀ x ∈ Set.Icc 2 c, x ^ 2 - 1 ≠ 0 := by
       intro x hx
       have hxpos : 0 < x ^ 2 - 1 := by nlinarith [hx.1]
@@ -1409,7 +1409,7 @@ by
     have hSymmTend :
         Tendsto (fun a : ℝ => ∫ x in (-a)..a, f x) atTop (nhds l) := by
       have hcomp := hProd.comp hpair
-      simpa [hval] using hcomp
+      simpa [Function.comp_def, hval] using! hcomp
     exact ⟨l, hImp, hSymmTend⟩
 
 /-- Example 5.5.11. For the function `f(x) = x / |x|` with `f(0) = 0`,
@@ -1562,7 +1562,7 @@ lemma sinc_tail_bound {s t : ℝ} (hs : (1 : ℝ) ≤ s) (hst : s ≤ t) :
   have hv :
       ∀ x ∈ Set.uIcc s t, HasDerivAt (fun y : ℝ => -Real.cos y) (Real.sin x) x := by
     intro x hx
-    simpa using (hasDerivAt_cos x).neg
+    simpa [Pi.neg_apply] using! (hasDerivAt_cos x).neg
   have huInt :
       IntervalIntegrable (fun x : ℝ => -((x ^ 2)⁻¹)) MeasureTheory.volume s t := by
     refine ContinuousOn.intervalIntegrable ?_
@@ -1596,7 +1596,7 @@ lemma sinc_tail_bound {s t : ℝ} (hs : (1 : ℝ) ≤ s) (hst : s ≤ t) :
     have h_rpow :
         ∫ x in s..t, (x ^ 2)⁻¹ = (t ^ (-1 : ℝ) - s ^ (-1 : ℝ)) / (-1 : ℝ) := by
       have hm : ((-2 : ℝ) + 1) = (-1 : ℝ) := by norm_num
-      simpa [hm] using h_rpow0
+      convert! h_rpow0 using 1 <;> norm_num <;> rfl
     calc
       ∫ x in s..t, (x ^ 2)⁻¹ = (t ^ (-1 : ℝ) - s ^ (-1 : ℝ)) / (-1 : ℝ) := h_rpow
       _ = s⁻¹ - t⁻¹ := by
@@ -1678,7 +1678,7 @@ lemma sinc_primitive_tendsto_atTop_exists :
   let F : ℝ → ℝ := fun t => ∫ x in (0 : ℝ)..t, _root_.sinc x
   have hInt : ∀ a b : ℝ, IntervalIntegrable _root_.sinc MeasureTheory.volume a b := by
     intro a b
-    simpa using (Real.continuous_sinc.intervalIntegrable a b)
+    convert! (Real.continuous_sinc.intervalIntegrable a b) using 1 <;> infer_instance
   have hCauchy : Cauchy (Filter.map F atTop) := by
     rw [Metric.cauchy_iff]
     refine ⟨(Filter.map_neBot_iff F).2 atTop_neBot, ?_⟩
@@ -1954,7 +1954,7 @@ lemma integrableOn_exp_mul_comp_of_tendsto
   have hExpInt : MeasureTheory.IntegrableOn (fun x : ℝ => Real.exp (-x)) (Set.Ioi 0) := by
     simpa [mul_comm] using (integrableOn_exp_mul_Ioi (a := (-1 : ℝ)) (by norm_num) 0)
   have hbound_int : MeasureTheory.IntegrableOn (fun x : ℝ => M * Real.exp (-x)) (Set.Ioi (0 : ℝ)) := by
-    simpa [mul_assoc, mul_comm, mul_left_comm] using hExpInt.const_mul M
+    simpa [MeasureTheory.IntegrableOn, mul_assoc, mul_comm, mul_left_comm] using! hExpInt.const_mul M
   have hcontFn : Continuous (fun x : ℝ => Real.exp (-x) * F (a * x)) := by
     refine (Real.continuous_exp.comp (continuous_id.neg)).mul ?_
     exact hFcont.comp (continuous_const.mul continuous_id)
@@ -2005,7 +2005,7 @@ lemma abel_weighted_tendsto_of_tendsto (F : ℝ → ℝ) (L : ℝ)
   have hbound_int : MeasureTheory.IntegrableOn (fun x : ℝ => M * Real.exp (-x)) (Set.Ioi (0 : ℝ)) := by
     have hExpInt : MeasureTheory.IntegrableOn (fun x : ℝ => Real.exp (-x)) (Set.Ioi 0) :=
       by simpa [mul_comm] using (integrableOn_exp_mul_Ioi (a := (-1 : ℝ)) (by norm_num) 0)
-    simpa [mul_assoc, mul_comm, mul_left_comm] using hExpInt.const_mul M
+    simpa [MeasureTheory.IntegrableOn, mul_assoc, mul_comm, mul_left_comm] using! hExpInt.const_mul M
   have hDom :
       Tendsto (fun n : ℕ => ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))
         atTop (nhds (∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * L)) := by
@@ -2019,7 +2019,7 @@ lemma abel_weighted_tendsto_of_tendsto (F : ℝ → ℝ) (L : ℝ)
         refine (Real.continuous_exp.comp (continuous_id.neg)).mul ?_
         exact hFcont.comp (continuous_const.mul continuous_id)
       exact hcontFn.aestronglyMeasurable
-    · simpa using hbound_int
+    · simpa [MeasureTheory.IntegrableOn] using! hbound_int
     · intro n
       refine MeasureTheory.ae_restrict_of_forall_mem (μ := MeasureTheory.volume) measurableSet_Ioi ?_
       intro x hx
@@ -2102,7 +2102,7 @@ lemma weighted_primitive_eval
       simpa [Real.norm_eq_abs] using hmul
   have hIntA :
       MeasureTheory.IntegrableOn (fun x : ℝ => Real.exp (-x) * (α * Real.sinc (α * x))) (Set.Ioi 0) := by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using hIntSincBase.const_mul α
+    simpa [MeasureTheory.IntegrableOn, mul_assoc, mul_left_comm, mul_comm] using! hIntSincBase.const_mul α
   have hIntDeriv :
       MeasureTheory.IntegrableOn
         (fun x : ℝ => Real.exp (-x) * (α * Real.sinc (α * x) - F (α * x))) (Set.Ioi 0) := by
@@ -2132,11 +2132,11 @@ lemma weighted_primitive_eval
           (Real.exp (-x) * (α * Real.sinc (α * x) - F (α * x))) x := by
     intro x hx
     have hExpDeriv : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
-      simpa using (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_neg x)
+      simpa [Function.comp_def] using! (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_neg x)
     have hFScaleDeriv : HasDerivAt (fun y : ℝ => F (α * y)) (α * Real.sinc (α * x)) x := by
-      simpa [mul_assoc, mul_left_comm, mul_comm] using
+      simpa [Function.comp_def, mul_assoc, mul_left_comm, mul_comm] using!
         (hFderiv (x * α)).comp x (hasDerivAt_mul_const (x := x) α)
-    convert hExpDeriv.mul hFScaleDeriv using 1 <;> ring
+    convert! hExpDeriv.mul hFScaleDeriv using 1 <;> ring
   have hDerivIntEq :
       ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * (α * Real.sinc (α * x) - F (α * x)) = 0 := by
     have hFTC := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto'
@@ -2424,7 +2424,7 @@ theorem improperIntegral_sinc_conditional :
     have hsymm_to_l :
         Tendsto (fun a : ℝ => ∫ x in (-a)..a, |_root_.sinc x|) atTop (nhds l) := by
       have hcomp := hAbsTendsto.comp hpath
-      simpa using hcomp
+      simpa [Function.comp_def] using! hcomp
     have hseq_to_l :
         Tendsto (fun n : ℕ => ∫ x in (-(((n : ℝ) + 1) * Real.pi))..(((n : ℝ) + 1) * Real.pi),
           |_root_.sinc x|) atTop (nhds l) := by
@@ -2706,7 +2706,7 @@ theorem integral_test_for_series {f : ℝ → ℝ} {k : ℕ}
         simpa [add_assoc, add_left_comm, add_comm] using
           (Filter.tendsto_atTop_add_const_left (l := atTop) (C := (k : ℝ)) hNatCast)
       have hA_tend : Tendsto A atTop (nhds l) := by
-        simpa [A] using (hl.2.comp hNat)
+        simpa [A, Function.comp_def] using! (hl.2.comp hNat)
       have hA_event : ∀ᶠ n : ℕ in atTop, A n ≤ l + 1 := by
         refine (hA_tend.eventually (gt_mem_nhds (lt_add_of_pos_right l zero_lt_one))).mono ?_
         intro n hn
@@ -2738,7 +2738,7 @@ theorem integral_test_for_series {f : ℝ → ℝ} {k : ℕ}
       simpa [add_assoc, add_left_comm, add_comm] using
         (Filter.tendsto_atTop_add_const_left (l := atTop) (C := (k : ℝ)) hNatCast)
     have hA_tend : Tendsto A atTop (nhds l) := by
-      simpa [A] using (hl.2.comp hNat)
+      simpa [A, Function.comp_def] using! (hl.2.comp hNat)
     have hS_tend : Tendsto S atTop (nhds T) := by
       simpa [S, T] using hs.hasSum.tendsto_sum_nat
     have hleft : l ≤ T := by

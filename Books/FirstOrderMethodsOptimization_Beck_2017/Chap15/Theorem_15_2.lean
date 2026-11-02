@@ -765,14 +765,14 @@ private theorem oneBlockQuadraticPenaltyHasGradientAt
   rw [hasGradientAt_iff_hasFDerivAt]
   have hShift : HasFDerivAt (fun v : E ↦ v - u0) (1 : E →L[ℝ] E) u := by
     -- The anchor shift contributes the identity derivative.
-    simpa using (ContinuousLinearMap.id ℝ E).hasFDerivAt.sub_const u0
+    simpa using! (ContinuousLinearMap.id ℝ E).hasFDerivAt.sub_const u0
   have hInner :=
     hShift.inner ℝ ((LinearMap.toContinuousLinearMap P).hasFDerivAt.comp u hShift)
   -- Rewrite the quadratic penalty to its inner-product form before simplifying the derivative.
   change HasFDerivAt
     (fun v : E ↦ (1 / 2 : ℝ) * inner ℝ (v - u0) (P (v - u0)))
     ((toDual ℝ E) (P (u - u0))) u
-  convert hInner.const_smul (1 / 2 : ℝ) using 1
+  convert! hInner.const_smul (1 / 2 : ℝ) using 1
   ext w
   simp only [map_sub, ContinuousLinearMap.coe_sub', Pi.sub_apply,
     InnerProductSpace.toDual_apply_apply, one_div, LinearMap.coe_toContinuousLinearMap',
@@ -821,17 +821,17 @@ private theorem oneBlockSmoothHasGradientAt
         (fun v : E ↦ ((ρ : ℝ) / 2) * ‖L v + d‖ ^ (2 : ℕ))
         ((toDual ℝ E) (LinearMap.adjoint L ((ρ : ℝ) • (L u + d)))) u := by
     -- Normalize the norm-square derivative to the adjoint-based source formula.
-    convert (hAffine.norm_sq).const_smul ((ρ : ℝ) / 2) using 1
+    convert! (hAffine.norm_sq).const_smul ((ρ : ℝ) / 2) using 1
     ext w
     simp [ContinuousLinearMap.innerSL_apply_comp, LinearMap.adjoint_eq_toCLM_adjoint, two_smul]
-    ring_nf
+    ring
   have hPenalty :
       HasFDerivAt
         (fun v : E ↦ (1 / 2 : ℝ) * quadraticPenaltyOfLinearMap P (v - u0))
         ((toDual ℝ E) (P (u - u0))) u :=
     (oneBlockQuadraticPenaltyHasGradientAt P u0 u hP).hasFDerivAt
   -- Add the two explicit Fréchet derivatives and repackage them as the displayed gradient.
-  simpa using hNorm.add hPenalty
+  simpa using! hNorm.add hPenalty
 
 /-- Helper for Theorem 15.2: coercing the smooth one-block real model to `EReal` yields an
 everywhere-finite objective. -/
@@ -967,7 +967,7 @@ private theorem oneBlockProximalFirstOrderComparisonAtTestPoint
     refine ⟨?_, ?_⟩
     · rw [hsmoothFinite]
       simp
-    · simpa [smoothEReal, smooth, Function.toEReal] using
+    · simpa [smoothEReal, smooth, Function.toEReal] using!
         (oneBlockSmoothHasGradientAt ρ L P u0 d hP uNext).differentiableAt
   have hMinSmoothFirst : IsMinOn (fun x ↦ smoothEReal x + h x) Set.univ uNext := by
     -- The stationary-point theorem expects the smooth term first in the composite objective.
@@ -988,7 +988,7 @@ private theorem oneBlockProximalFirstOrderComparisonAtTestPoint
       ∇ (fun y ↦ (smoothEReal y).toReal) uNext =
         LinearMap.adjoint L ((ρ : ℝ) • (L uNext + d)) + P (uNext - u0) := by
     -- Identify the abstract gradient from stationarity with the explicit one-block formula.
-    simpa [smoothEReal, smooth, Function.toEReal] using
+    simpa [smoothEReal, smooth, Function.toEReal] using!
       (oneBlockSmoothHasGradientAt ρ L P u0 d hP uNext).gradient
   have hSub :
       (-toDual ℝ E
@@ -1144,7 +1144,7 @@ private theorem zUpdateLinearComparisonAtTestPoint
     intro u
     simpa only [ad_pmm_z_update_objective_apply, sub_eq_add_neg, add_assoc, add_left_comm,
       add_comm]
-      using hzStepMin u
+      using! hzStepMin u
   have hCompare :=
     oneBlockProximalFirstOrderComparisonAtTestPoint
       ρ hAssump.h₂_proper hAssump.h₂_convex
@@ -1762,7 +1762,7 @@ private theorem ergodicGapWithArbitraryMultiplier
           (fun k ↦ (H[h₁, h₂] (x (k + 1), z (k + 1))).toReal) := by
     -- Jensen bounds the objective at the ergodic center of mass by the averaged sampled values.
     rw [hCenter]
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       hConvToReal.map_centerMass_le
         (t := Finset.range (n + 1)) (w := fun _ ↦ (1 : ℝ))
         (p := fun k ↦ (x (k + 1), z (k + 1)))

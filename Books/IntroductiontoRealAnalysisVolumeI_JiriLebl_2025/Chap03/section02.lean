@@ -46,7 +46,7 @@ theorem continuousAtInSet_iff (S : Set ℝ) (f : S → ℝ) (c : S) :
     refine ⟨δ, hδ, ?_⟩
     intro x hx
     have hx' : |(x : ℝ) - (c : ℝ)| < δ := by
-      simpa [Real.dist_eq] using hx
+      simpa [Real.dist_eq] using! hx
     have hfx : |f x - f c| < ε := hδprop x hx'
     simpa [Real.dist_eq] using hfx
   · intro h
@@ -56,7 +56,7 @@ theorem continuousAtInSet_iff (S : Set ℝ) (f : S → ℝ) (c : S) :
     refine ⟨δ, hδ, ?_⟩
     intro x hx
     have hx' : dist x c < δ := by
-      simpa [Real.dist_eq] using hx
+      simpa [Real.dist_eq] using! hx
     have hfx : dist (f x) (f c) < ε := hδprop (x := x) hx'
     simpa [Real.dist_eq] using hfx
 
@@ -152,7 +152,7 @@ lemma proposition_3_2_2 (S : Set ℝ) (f : S → ℝ) (c : S) :
         simpa [tendsto_iff_dist_tendsto_zero] using hu
       have hdist_sub :
           Tendsto (fun n => dist (u n) c) atTop (𝓝 (0 : ℝ)) := by
-        simpa using hdist_real
+        simpa using! hdist_real
       have hu_sub :
           Tendsto u atTop (𝓝 c) := by
         simpa [tendsto_iff_dist_tendsto_zero] using hdist_sub
@@ -189,7 +189,7 @@ lemma proposition_3_2_2 (S : Set ℝ) (f : S → ℝ) (c : S) :
         obtain ⟨x, hx_ball, hx_not⟩ := Set.not_subset.1 hsubset
         have hx_dist :
             dist (x : ℝ) (c : ℝ) < δ := by
-          simpa [Metric.mem_ball] using hx_ball
+          simpa [Metric.mem_ball] using! hx_ball
         have hx_ge :
             ε ≤ dist (f x) (f c) := by
           have hnot_lt :
@@ -288,10 +288,10 @@ lemma proposition_3_2_5 {S : Set ℝ} {f g : S → ℝ} {c : S}
       ContinuousAt (fun x : S => f x * g x) c ∧
       ContinuousAt (fun x : S => f x / g x) c := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa using hf.add hg
-  · simpa [sub_eq_add_neg] using hf.add hg.neg
-  · simpa using hf.mul hg
-  · simpa using hf.div hg (h0 c)
+  · simpa using! hf.add hg
+  · simpa [sub_eq_add_neg] using! hf.add hg.neg
+  · simpa using! hf.mul hg
+  · simpa using! hf.div hg (h0 c)
 
 /- The real sine function is continuous. -/
 #check (Real.continuous_sin : Continuous (fun x : ℝ => Real.sin x))
@@ -342,7 +342,7 @@ lemma example_3_2_8 :
       (ContinuousOn.div continuousOn_const continuousOn_id (fun _ hx => ne_of_gt hx) :
         ContinuousOn (fun x : ℝ => 1 / x) (Set.Ioi 0))
       (fun _ _ => Set.mem_univ _)
-  simpa [pow_two] using hsin.mul hsin
+  simpa [pow_two] using! hsin.mul hsin
 
 /-- Proposition 3.2.9. If there exists a sequence `(x_n)` in `S` converging to
 `c` such that `(f (x_n))` does not converge to `f c`, then `f` is

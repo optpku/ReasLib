@@ -118,13 +118,13 @@ theorem mirror_descent_half_squared_norm_step_iff_projected_subgradient_step
   constructor
   · intro hmin
     have hconst : IsMinOn (fun _ : E ↦ ω₂ (x - t • g)) C xNext := isMinOn_const
-    convert hmin.add hconst using 1
+    convert! hmin.add hconst using 1
     ext y
     exact
       (mirror_descent_update_objective_half_squared_norm_add_const_apply x g y t).symm
   · intro hmin
     have hconst : IsMinOn (fun _ : E ↦ -(ω₂ (x - t • g))) C xNext := isMinOn_const
-    convert hmin.add hconst using 1
+    convert! hmin.add hconst using 1
     ext y
     exact
       (half_squared_distance_add_neg_const_eq_mirror_descent_update_objective_apply x g y t).symm

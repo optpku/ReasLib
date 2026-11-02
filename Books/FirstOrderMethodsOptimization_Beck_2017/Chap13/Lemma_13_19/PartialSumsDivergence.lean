@@ -57,14 +57,14 @@ theorem exists_strictly_positive_limit_weights_of_summable_ratio
   have hval_tendsto :
       Filter.Tendsto (fun m ↦ v[ψ m]) Filter.atTop (nhds (wBar : Fin l → ℝ)) := by
     -- Passing from the simplex subtype to its ambient coordinate space preserves convergence.
-    simpa [u, Function.comp] using
+    simpa [u, Function.comp] using!
       (continuous_subtype_val.tendsto (wBar : stdSimplex ℝ (Fin l))).comp hψtendsto
   have hwBar_pos : ∀ j, 0 < wBar j := by
     intro j
     have hcoord_tendsto :
         Filter.Tendsto (fun m ↦ v[ψ m] j) Filter.atTop (nhds (wBar j)) := by
       -- Coordinatewise convergence follows by composing with the continuous evaluation map.
-      simpa [Function.comp] using
+      simpa [Function.comp] using!
         ((continuous_apply j).tendsto (wBar : Fin l → ℝ)).comp hval_tendsto
     have hwBar_ge : δ * v0 j ≤ wBar j := by
       -- The uniform lower bound survives in the limit because closed rays are closed.
@@ -102,7 +102,7 @@ theorem boundary_optimizer_eq_weighted_sum_of_limit_weights
       Filter.Tendsto (fun m ↦ ∑ j, v[ψ m] j • a j) Filter.atTop
         (nhds (∑ j, wBar j • a j)) := by
     -- Applying the barycentric map transports the weight convergence to vertex combinations.
-    simpa [bary, Function.comp] using (hbary_cont.tendsto (wBar : Fin l → ℝ)).comp hψtendsto
+    simpa [bary, Function.comp] using! (hbary_cont.tendsto (wBar : Fin l → ℝ)).comp hψtendsto
   have hxSub_tendsto :
       Filter.Tendsto (fun m ↦ (x (ψ m) : Fin n → ℝ)) Filter.atTop (nhds xStar) := by
     -- Every subsequence inherits the convergence of the full iterate sequence to `xStar`.

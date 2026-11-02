@@ -113,7 +113,7 @@ lemma shifted_geometric_series_eq_reciprocalOneSub_and_analyticAt_two :
       have hsub : AnalyticAt ℝ (fun y : ℝ => 1 - y) 2 :=
         analyticAt_const.sub analyticAt_id
       have hne : (1 - (2 : ℝ)) ≠ 0 := by norm_num
-      simpa [one_div] using hsub.inv hne
+      simpa [one_div] using! hsub.inv hne
 
 /-- Helper for Lemma 4.1.2: for `x ∈ (1,3)`, the shifted variable satisfies `|x-2| < 1`. -/
 lemma helperForLemma_4_1_2_abs_shift_lt_one {x : ℝ} (hx : x ∈ Set.Ioo (1 : ℝ) 3) :

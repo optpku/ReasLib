@@ -112,7 +112,7 @@ lemma backtracking_B1_acceptance_ineq_at_iterate
     rfl
   -- Unfold the accepted B1 decrease test and identify its point data with the trajectory iterate.
   simpa [xkEff, proximal_gradient_backtracking_accepts, hLk, hxInterior,
-    proximal_gradient_trajectory_succ_eq_prox_grad_operator htraj k] using haccepts
+    proximal_gradient_trajectory_succ_eq_prox_grad_operator htraj k] using! haccepts
 
 -- Proof sketch: compare the coefficients using `L_k ≤ max {s, η L_f / (2 (1 - γ))}` and compare
 -- the residuals using the monotonicity `‖G_s(x^k)‖ ≤ ‖G_Lk(x^k)‖` from Theorem 10.9. Multiplying
@@ -251,7 +251,7 @@ by
           barL (proximal_gradient_trajectory_iterate htraj k)
   -- Rewrite the prox-gradient update as the realized successor `x^(k+1)`.
   simpa [xk, proximal_gradient_trajectory_succ_eq_prox_grad_operator
-    htraj k] using hdescent
+    htraj k] using! hdescent
 
 -- Proof sketch: for the accepted B1 stepsize `L_k`, use the `accepts` field of the
 -- backtracking-index owner to get the sufficient-decrease estimate

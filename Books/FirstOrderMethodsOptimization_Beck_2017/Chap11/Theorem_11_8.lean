@@ -93,7 +93,7 @@ lemma block_slice_hasGradientAt
       HasFDerivAt φ
         (InnerProductSpace.toDualMap ℝ (PiLp (2 : ENNReal) E) (∇ φ (x + 𝒰[i] d)))
         (x + 𝒰[i] d) := by
-    simpa using (hφ_diff (x + 𝒰[i] d)).hasGradientAt.hasFDerivAt
+    convert! (hφ_diff (x + 𝒰[i] d)).hasGradientAt.hasFDerivAt using 1
   have hcomp := hφ'.comp d hL
   rw [show
       (InnerProductSpace.toDualMap ℝ (PiLp (2 : ENNReal) E) (∇ φ (x + 𝒰[i] d))).comp L =
@@ -101,7 +101,7 @@ lemma block_slice_hasGradientAt
       simpa [L, block_partial_gradient_eq_gradient] using
         toDual_comp_block_single_eq_block_toDual
           (E := E) (i := i) (v := ∇ φ (x + 𝒰[i] d))] at hcomp
-  simpa using hcomp
+  simpa using! hcomp
 
 /-- Helper for Theorem 11.8: every frozen one-block slice inherits the corresponding smoothness
 constant from the block partial-gradient Lipschitz hypothesis. -/
@@ -153,13 +153,13 @@ lemma convex_supporting_plane_nonnegative
   let g : ℝ → ℝ := fun t ↦ φ (line t)
   -- Restrict the convex function to the segment joining `y` and `x`.
   have hg_convex : ConvexOn ℝ Set.univ g := by
-    simpa [g, line] using hφ_convex.comp_affineMap line
+    simpa [g, line] using! hφ_convex.comp_affineMap line
   have hg_deriv : HasDerivAt g (inner ℝ (∇ φ y) (x - y)) 0 := by
     have hφ' :
         HasFDerivAt φ
           (InnerProductSpace.toDualMap ℝ (PiLp (2 : ENNReal) E) (∇ φ y))
           y := by
-      simpa using (hφ_diff y).hasGradientAt.hasFDerivAt
+      convert! (hφ_diff y).hasGradientAt.hasFDerivAt using 1
     have hφ'' :
         HasFDerivAt φ
           (InnerProductSpace.toDualMap ℝ (PiLp (2 : ENNReal) E) (∇ φ y))
@@ -169,7 +169,7 @@ lemma convex_supporting_plane_nonnegative
       simpa [line] using
         (AffineMap.hasDerivAt_lineMap (a := y) (b := x) (x := (0 : ℝ)))
     have hcomp := HasFDerivAt.comp_hasDerivAt (x := 0) hφ'' hline
-    simpa [g, line, AffineMap.lineMap_apply_zero] using hcomp
+    simpa [g, line, AffineMap.lineMap_apply_zero] using! hcomp
   have hslope :=
     ConvexOn.le_slope_of_hasDerivAt (S := Set.univ) (f := g) hg_convex
       (by simp)
@@ -416,13 +416,13 @@ lemma auxiliary_function_gradient_norm_sq_le_two_mul_sum_Li_mul_value
           (∇ φ y)
           z := by
       rw [hasGradientAt_iff_hasFDerivAt]
-      simpa using
+      simpa only [ContinuousLinearMap.comp_id] using!
         ((InnerProductSpace.toDualMap ℝ (PiLp (2 : ENNReal) E) (∇ φ y)).hasFDerivAt.comp z hsub')
     have haux' :
         HasGradientAt aux (∇ φ z - ∇ φ y) z := by
       -- Differentiate `φ`, subtract the constant `φ y`, then subtract the affine term.
       rw [hasGradientAt_iff_hasFDerivAt] at hφ' hlin' ⊢
-      simpa [aux, map_sub] using (hφ'.sub_const (φ y)).sub hlin'
+      simpa [aux, map_sub] using! (hφ'.sub_const (φ y)).sub hlin'
     exact haux'.gradient
   have haux_nonneg :
       ∀ z : PiLp (2 : ENNReal) E, 0 ≤ aux z := by

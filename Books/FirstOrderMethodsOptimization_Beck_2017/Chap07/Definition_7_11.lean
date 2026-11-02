@@ -14,7 +14,7 @@ noncomputable section
 theorem symmetricSubtype_isHermitian {n : ℕ} (X : 𝕊[n]) :
     (X : Matrix (Fin n) (Fin n) ℝ).IsHermitian := by
   -- Over `ℝ`, the conjugate transpose is the ordinary transpose, so symmetry is Hermitianity.
-  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using X.property
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! X.property
 
 /-- Helper for Definition 7.11: the zero real matrix is symmetric, so it defines a point of
 `𝕊[n]`. -/

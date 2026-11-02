@@ -321,7 +321,7 @@ theorem source0_subdifferentialAt_coordinatewiseMax_eq_image_activeCoordinateFac
     obtain ⟨z, rfl⟩ := (InnerProductSpace.toDual ℝ E).surjective g
     have hz :
         z ∈ innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x := by
-      simpa [mem_innerProductSubdifferentialAt_iff] using hg
+      simpa [mem_innerProductSubdifferentialAt_iff] using! hg
     rw [source0_euclidean_subdifferentialAt_coordinatewiseMax_eq_activeCoordinateFace] at hz
     rcases hz with ⟨w, hw, rfl⟩
     exact ⟨toLp 2 w, ⟨w, hw, rfl⟩, rfl⟩

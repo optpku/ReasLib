@@ -204,12 +204,12 @@ lemma is_l_smooth_on_precompose_continuousLinearMap
     have hxderiv :
         fderiv ℝ (fun z : Y ↦ h (A z)) x =
           (fderiv ℝ h (A x)).comp A := by
-      simpa [Function.comp, ContinuousLinearMap.comp_apply] using
+      simpa [Function.comp, ContinuousLinearMap.comp_apply] using!
         (fderiv_comp x (hh.1 (A x) (by simp)) A.differentiableAt)
     have hyderiv :
         fderiv ℝ (fun z : Y ↦ h (A z)) y =
           (fderiv ℝ h (A y)).comp A := by
-      simpa [Function.comp, ContinuousLinearMap.comp_apply] using
+      simpa [Function.comp, ContinuousLinearMap.comp_apply] using!
         (fderiv_comp y (hh.1 (A y) (by simp)) A.differentiableAt)
     have hmap :
         ‖A x - A y‖ ≤ ‖A‖ * ‖x - y‖ := by
@@ -265,7 +265,7 @@ lemma is_l_smooth_on_const_mul_sub_const
         _ = fderiv ℝ (fun z : E ↦ c • h z) x - fderiv ℝ (fun _ : E ↦ d) x := by
               rw [fderiv_sub hxmul (differentiableAt_const d)]
         _ = c • fderiv ℝ h x := by
-              simpa using congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := h) c) x
+              simpa using! congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := h) c) x
     have hyderiv :
         fderiv ℝ (fun z : E ↦ c * h z - d) y = c • fderiv ℝ h y := by
       calc
@@ -275,7 +275,7 @@ lemma is_l_smooth_on_const_mul_sub_const
         _ = fderiv ℝ (fun z : E ↦ c • h z) y - fderiv ℝ (fun _ : E ↦ d) y := by
               rw [fderiv_sub hymul (differentiableAt_const d)]
         _ = c • fderiv ℝ h y := by
-              simpa using congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := h) c) y
+              simpa using! congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := h) c) y
     calc
       ‖fderiv ℝ (fun z : E ↦ c * h z - d) x - fderiv ℝ (fun z : E ↦ c * h z - d) y‖
           = ‖c • (fderiv ℝ h x - fderiv ℝ h y)‖ := by

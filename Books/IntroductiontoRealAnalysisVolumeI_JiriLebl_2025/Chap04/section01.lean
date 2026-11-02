@@ -40,8 +40,8 @@ as `x → c` is `2c`. -/
 example (c : ℝ) : HasDerivAt (fun x => x ^ 2) (2 * c) c := by
   -- Derivative of `x ↦ x` is `1`, so apply the product rule to `fun x ↦ x * x`.
   have h_id : HasDerivAt (fun x : ℝ => x) 1 c := by
-    simpa using (hasDerivAt_id c)
-  simpa [pow_two, two_mul] using h_id.mul h_id
+    simpa using! (hasDerivAt_id c)
+  simpa [pow_two, two_mul] using! h_id.mul h_id
 
 section
 variable (a b c : ℝ)
@@ -155,7 +155,7 @@ example {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}
     (hf.hasDerivAt.mul hg.hasDerivAt :
       HasDerivAt (fun x => f x * g x) (deriv f c * g c + f c * deriv g c) c)
   refine ⟨h.differentiableAt, ?_⟩
-  simpa [add_comm] using h.deriv
+  simpa [add_comm] using! h.deriv
 
 section
 variable {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}
@@ -183,7 +183,7 @@ example {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}
   have h :
       HasDerivAt (fun x => f x / g x)
         ((deriv f c * g c - f c * deriv g c) / (g c) ^ 2) c := by
-    simpa using (hf.hasDerivAt.div hg.hasDerivAt hgnz')
+    simpa using! (hf.hasDerivAt.div hg.hasDerivAt hgnz')
   exact ⟨h.differentiableAt, h.deriv⟩
 
 section

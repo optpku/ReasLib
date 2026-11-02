@@ -43,7 +43,7 @@ theorem norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier
   rcases hLam with ⟨hLam_mem, hLam_max⟩
   -- Convert the feasible maximizer into the `IsLUB` witness required by strong duality.
   have hdual_value : IsLUB (q '' dual_problem_feasible_set m) (q lam) := by
-    simpa using hLam_max.isLUB hLam_mem
+    simpa using! hLam_max.isLUB hLam_mem
   -- Strong duality identifies the dual value at an optimal multiplier with `fOpt`.
   have hq_eq : q lam = (fOpt : EReal) := by
     simpa using dual_projected_subgradient_problem_strong_duality h_problem hdual_value

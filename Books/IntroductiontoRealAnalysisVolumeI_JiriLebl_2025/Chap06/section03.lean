@@ -2,6 +2,7 @@ module
 
 
 public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.ODE.PicardLindelof
 public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.NumberTheory.Real.Irrational
@@ -52,7 +53,7 @@ theorem sequentialContinuousAt_iff {U : Set (ℝ × ℝ)} {F : U → ℝ} {p : U
           Tendsto (F ∘ s) atTop (𝓝 (F p)) := by
       intro s hs
       have hs' := (tendsto_subtype_coord_iff (s := s) (p := p)).1 hs
-      simpa [Function.comp] using h s hs'.1 hs'.2
+      convert! h s hs'.1 hs'.2 using 1
     have hcont : Tendsto F (𝓝 p) (𝓝 (F p)) :=
       (tendsto_nhds_iff_seq_tendsto).2 hseq
     simpa [ContinuousAt] using hcont
@@ -61,7 +62,7 @@ theorem sequentialContinuousAt_iff {U : Set (ℝ × ℝ)} {F : U → ℝ} {p : U
       (tendsto_subtype_coord_iff (s := s) (p := p)).2 ⟨hs1, hs2⟩
     have hcont : Tendsto F (𝓝 p) (𝓝 (F p)) := by
       simpa [ContinuousAt] using h
-    simpa [Function.comp] using hcont.comp hs
+    convert! hcont.comp hs using 1
 
 /-- Sequential continuity on `U` is equivalent to the usual notion of
 continuity. -/
@@ -209,18 +210,18 @@ theorem picard_existence_uniqueness
       have ht' : t ∈ Set.Icc a b := hsub_time ht
       have hy' : y ∈ Set.Icc c d := by
         have : Metric.closedBall y₀ (aRad : ℝ) ⊆ Set.Icc c d := by
-          simpa [aRad] using hball
+          convert! hball using 1
         exact this hy
       have hz' : z ∈ Set.Icc c d := by
         have : Metric.closedBall y₀ (aRad : ℝ) ⊆ Set.Icc c d := by
-          simpa [aRad] using hball
+          convert! hball using 1
         exact this hz
       have hdist := hL' t ht' y hy' z hz'
-      simpa [Real.dist_eq] using hdist
+      convert! hdist using 1 <;> simp [Real.dist_eq, K]
     · intro x hx
       have hx' : x ∈ Set.Icc c d := by
         have : Metric.closedBall y₀ (aRad : ℝ) ⊆ Set.Icc c d := by
-          simpa [aRad] using hball
+          convert! hball using 1
         exact this hx
       simpa using
         (ODE.continuousOn_comp (f := fun t y => F t y)
@@ -233,11 +234,11 @@ theorem picard_existence_uniqueness
       have ht' : t ∈ Set.Icc a b := hsub_time ht
       have hx' : x ∈ Set.Icc c d := by
         have : Metric.closedBall y₀ (aRad : ℝ) ⊆ Set.Icc c d := by
-          simpa [aRad] using hball
+          convert! hball using 1
         exact this hx
       have hp : (t, x) ∈ (Set.Icc a b ×ˢ Set.Icc c d) := ⟨ht', hx'⟩
       simpa using hM (t, x) hp
-    · simpa [tmin, tmax, t₀', aRad] using hMh
+    · convert! hMh using 1 <;> simp [tmin, tmax, t₀', aRad] <;> rfl
   -- Construct the solution via the fixed point
   have hx_init : y₀ ∈ Metric.closedBall y₀ ((0 : NNReal) : ℝ) := by simp
   obtain ⟨αsol, hαsol⟩ := ODE.FunSpace.exists_isFixedPt_next hf hx_init
@@ -272,7 +273,7 @@ theorem picard_existence_uniqueness
     have ht' : f t ∈ Metric.closedBall y₀ (aRad : ℝ) := by
       simpa [f] using (αsol.compProj_mem_closedBall hf.mul_max_le (t := t))
     have : Metric.closedBall y₀ (aRad : ℝ) ⊆ Set.Icc c d := by
-      simpa [aRad] using hball
+      convert! hball using 1
     exact this ht'
   -- package the result with uniqueness on `Set.Icc (x₀-h) (x₀+h)`
   refine ⟨h, hpos, ?_, ⟨f, ?_, ?_, ?_, hf0, ?_⟩⟩
@@ -292,7 +293,7 @@ theorem picard_existence_uniqueness
       intro y hy z hz
       have ht' : t ∈ Set.Icc a b := hsub_time (Set.Ioo_subset_Icc_self ht)
       have hdist := hL' t ht' y hy z hz
-      simpa [Real.dist_eq] using hdist
+      convert! hdist using 1 <;> simp [Real.dist_eq, K]
     have ht0' : x₀ ∈ Set.Ioo tmin tmax := by
       constructor <;> linarith [hpos]
     have hfcont : ContinuousOn f (Set.Icc tmin tmax) := by
@@ -397,8 +398,8 @@ lemma picard_exponential_example :
           ∀ t : ℝ, t ∈ Set.Ioo (-h) h →
             LipschitzOnWith (1 : NNReal) (fun y : ℝ => y) (Set.univ : Set ℝ) := by
         intro t ht
-        simpa using
-          (LipschitzWith.id.lipschitzOnWith (s := (Set.univ : Set ℝ)))
+        convert!
+          (LipschitzWith.id.lipschitzOnWith (s := (Set.univ : Set ℝ))) using 1
       have ht0 : (0 : ℝ) ∈ Set.Ioo (-h) h := by
         constructor <;> linarith [hpos]
       refine
@@ -451,8 +452,8 @@ lemma exp_unique_solution :
         ∀ t : ℝ, t ∈ Set.Ioo a b →
           LipschitzOnWith (1 : NNReal) (fun y : ℝ => y) (Set.univ : Set ℝ) := by
       intro t ht
-      simpa using
-        (LipschitzWith.id.lipschitzOnWith (s := (Set.univ : Set ℝ)))
+      convert!
+        (LipschitzWith.id.lipschitzOnWith (s := (Set.univ : Set ℝ))) using 1
     have hcontg : ContinuousOn g (Set.Icc a b) := by
       intro t ht
       exact (hgderiv t).continuousAt.continuousWithinAt
@@ -493,8 +494,8 @@ lemma hasDerivAt_inv_one_sub {x : ℝ} (hx : x < 1) :
   have h_const : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 x := by
     simpa using (hasDerivAt_const x (1 : ℝ))
   have h_sub : HasDerivAt (fun x : ℝ => 1 - x) (-1) x := by
-    simpa using h_const.sub (hasDerivAt_id x)
-  simpa using h_inv.comp x h_sub
+    convert! h_const.sub (hasDerivAt_id x) using 1 <;> simp
+  convert! h_inv.comp x h_sub using 1 <;> simp
 
 /-- Example 6.3.4: For the ODE `f' = f ^ 2` with initial condition `f 0 = 1`,
 the solution is `f x = (1 - x)⁻¹`, defined on the interval `(-∞, 1)`. The

@@ -372,7 +372,7 @@ lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf
   have hz' := hz
   have hzNorm : ‖z‖₁ ≤ 1 := hz'.1
   have hpair : dotProduct (ofLp x) (ofLp z) = ‖ofLp x‖ := by
-    simpa [toDualMap_apply_eq_dotProduct] using hz'.2
+    simpa [toDualMap_apply_eq_dotProduct] using! hz'.2
   have hxnorm_pos : 0 < ‖ofLp x‖ := by
     have hx' : ofLp x ≠ 0 := by
       simpa using hx

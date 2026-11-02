@@ -52,7 +52,7 @@ attribute [simp] is_coordinatewise_minimum_iff
   simp
 
 /-- The coordinate-wise minimum owner exposes effective-domain membership to typeclass search. -/
-instance instEffectiveDomainOfIsCoordinatewiseMinimum
+theorem instEffectiveDomainOfIsCoordinatewiseMinimum
     {F : ((i : Fin p) → Ei i) → EReal} {xStar : (i : Fin p) → Ei i}
     [h : is_coordinatewise_minimum F xStar] :
     xStar ∈ effective_domain F :=

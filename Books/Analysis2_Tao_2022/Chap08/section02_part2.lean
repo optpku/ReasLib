@@ -407,7 +407,7 @@ lemma positive_lower_bound_for_denominators_nonrat
   let S : Set ℝ :=
     {ε : ℝ | ∀ q : ℕ, q ≤ N → ∀ p : ℤ, ε ≤ dist x ((p : ℤ) / (q : ℕ))}
   have hS_nhds : S ∈ nhds (0 : ℝ) := by
-    simpa [S] using hx_irr.eventually_forall_le_dist_cast_div_of_denom_le N
+    simpa [S] using! hx_irr.eventually_forall_le_dist_cast_div_of_denom_le N
   rcases Metric.mem_nhds_iff.mp hS_nhds with ⟨ε, hεpos, hεball⟩
   have hhalf_mem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
     rw [Metric.mem_ball, Real.dist_eq]

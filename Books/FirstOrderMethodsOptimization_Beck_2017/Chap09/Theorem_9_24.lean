@@ -89,7 +89,7 @@ private theorem dualLinearPerturbation_lowerSemicontinuous
     refine hlinear_closed.add' hg_closed ?_
     intro x
     exact EReal.continuousAt_add (.inl (EReal.coe_ne_top (a x))) (.inl (EReal.coe_ne_bot (a x)))
-  simpa [Pi.add_apply] using hsum_closed
+  simpa [Pi.add_apply] using! hsum_closed
 
 variable [FiniteDimensional ℝ E]
 

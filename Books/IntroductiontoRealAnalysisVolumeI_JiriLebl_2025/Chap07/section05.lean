@@ -162,7 +162,7 @@ theorem intervalIntegral_continuous_on_rectangle {a b c d : ℝ}
     -- swap coordinates to match `hf`
     have hswap : Continuous fun p : Set.Icc c d × ℝ => ((p.2), (p.1 : ℝ)) := by
       continuity
-    simpa [Function.uncurry] using (hf.comp hswap)
+    simpa [Function.uncurry] using! (hf.comp hswap)
   -- apply the library lemma with parameter `y` and variable `x`
   simpa using
     (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'

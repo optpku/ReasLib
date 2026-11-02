@@ -47,7 +47,7 @@ lemma example6_2_1_fn_continuous (n : ℕ) :
       exact_mod_cast (Nat.succ_ne_zero n)
     simp [hne]
   have hf : Continuous fun x : ℝ => 1 - (Nat.succ n : ℝ) * x := by
-    simpa using (continuous_const.sub (continuous_const.mul continuous_id))
+    simpa using! (continuous_const.sub (continuous_const.mul continuous_id))
   have hg : Continuous fun _x : ℝ => (0 : ℝ) := continuous_const
   simpa [example6_2_1_fn] using
     (Continuous.if (p := fun x : ℝ => x < (1 : ℝ) / (Nat.succ n))
@@ -872,7 +872,7 @@ lemma example6_2_8_deriv (n : ℕ) (x : ℝ) :
       HasDerivAt (fun y : ℝ => Real.sin ((Nat.succ n : ℝ) * y))
         (Real.cos ((Nat.succ n : ℝ) * x) * (Nat.succ n : ℝ)) x := by
     have h := (Real.hasDerivAt_sin ((Nat.succ n : ℝ) * x)).comp x h_inner
-    simpa [Function.comp] using h
+    simpa [Function.comp] using! h
   have h_mul :
       HasDerivAt
         (fun y : ℝ => Real.sin ((Nat.succ n : ℝ) * y) * (Nat.succ n : ℝ)⁻¹)
@@ -1345,18 +1345,18 @@ theorem uniform_limit_of_uniform_deriv
       have hcontOn :
           ContinuousOn (fun x => derivWithin (fSeq n) (Set.Icc a b) x) (Set.Icc a b) :=
         (hcont n).continuousOn_derivWithin h_unique (by simp)
-      simpa using hcontOn.restrict
+      simpa using! hcontOn.restrict
     have hderiv_restrict :
         TendstoUniformly (fun n (x : {x // x ∈ Set.Icc a b}) =>
           derivWithin (fSeq n) (Set.Icc a b) x) (fun x => g x) atTop := by
-      simpa [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe] using hderiv
+      simpa [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe] using! hderiv
     have hcont_g_subtype :
         Continuous (fun x : {x // x ∈ Set.Icc a b} => g x) :=
       continuous_of_uniformLimit (S := Set.Icc a b)
         (fSeq := fun n x => derivWithin (fSeq n) (Set.Icc a b) x)
         (f := fun x => g x) hderiv_cont hderiv_restrict
     have hcont_g : ContinuousOn g (Set.Icc a b) := by
-      simpa [continuousOn_iff_continuous_restrict] using hcont_g_subtype
+      simpa [continuousOn_iff_continuous_restrict] using! hcont_g_subtype
     let f : ℝ → ℝ := fun x => l + ∫ t in c..x, g t
     have hf_hasDeriv :
         ∀ x ∈ Set.Icc a b, HasDerivWithinAt f (g x) (Set.Icc a b) x := by
@@ -2181,7 +2181,7 @@ theorem deriv_powerSeries_eq_series {a ρ : ℝ} {c : ℕ → ℝ}
       exact hdiff_at.differentiableWithinAt
     have hdiff_pow :
         DifferentiableWithinAt ℝ (fun y : ℝ => (y - a) ^ n) (Set.Icc (a - r) (a + r)) x := by
-      simpa using hdiff_sub.pow n
+      simpa using! hdiff_sub.pow n
     have hderiv_sub :
         derivWithin (fun y : ℝ => y - a) (Set.Icc (a - r) (a + r)) x = 1 := by
       have hunique : UniqueDiffWithinAt ℝ (Set.Icc (a - r) (a + r)) x := h_unique x hx
@@ -2321,7 +2321,7 @@ theorem deriv_powerSeries_eq_series {a ρ : ℝ} {c : ℕ → ℝ}
     have hshift :
         Tendsto (fun N => partialSum (Nat.succ N) y) atTop
           (𝓝 (tsum fun n => c n * (y - a) ^ n)) := by
-      simpa [Nat.succ_eq_add_one] using hlim0.comp (tendsto_add_atTop_nat 1)
+      simpa [Nat.succ_eq_add_one] using! hlim0.comp (tendsto_add_atTop_nat 1)
     simpa [fSeq] using hshift
   have hf_eq :
       ∀ y ∈ Set.Icc (a - r) (a + r),

@@ -132,21 +132,21 @@ theorem IsFastProximalGradientProblem.toIsCompositeSmoothMinimizationProblem
   h.toIsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizationProblem
 
 /-- In Assumption 10.31, the nonsmooth term `g` is proper. -/
-instance instIsProperExtendedRealFunctionRightOfIsFastProximalGradientProblem
+theorem instIsProperExtendedRealFunctionRightOfIsFastProximalGradientProblem
     {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsFastProximalGradientProblem f g XStar FOpt Lf) :
     IsProperExtendedRealFunction g :=
   h.g_proper
 
 /-- In Assumption 10.31, the nonsmooth term `g` is lower semicontinuous. -/
-instance instFactLowerSemicontinuousRightOfIsFastProximalGradientProblem
+theorem instFactLowerSemicontinuousRightOfIsFastProximalGradientProblem
     {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsFastProximalGradientProblem f g XStar FOpt Lf) :
     Fact (LowerSemicontinuous g) :=
   ⟨h.g_closed⟩
 
 /-- In Assumption 10.31, the nonsmooth term `g` is convex. -/
-instance instFactIsConvexFunctionRightOfIsFastProximalGradientProblem
+theorem instFactIsConvexFunctionRightOfIsFastProximalGradientProblem
     {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
     (h : IsFastProximalGradientProblem f g XStar FOpt Lf) :
     Fact (is_convex_function g) :=

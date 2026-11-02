@@ -178,7 +178,7 @@ theorem isMinOn_alternating_minimization_full_objective_iff_isMinOn_composite_bl
           yi =
         alternating_minimization_composite_block_objective f g xk xNext i yi +
           inactivePenalty := by
-            simpa using congrFun
+            simpa using! congrFun
               (alternating_minimization_block_objective_composite_model_eq_add_inactive_penalty
                 f g xk xNext i) yi
       _ = alternating_minimization_composite_block_objective f g xk xNext i yi +

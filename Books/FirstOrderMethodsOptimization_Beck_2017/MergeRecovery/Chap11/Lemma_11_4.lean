@@ -155,7 +155,7 @@ lemma source0_cbpg_auxiliary_iterate_mem_effective_domain_of_outer_iterate
                 x[k, m] jm) ∈
             effective_domain (separableSum g) := by
         -- Domain membership propagates through one owner-level prox update.
-        simpa [xm] using
+        simpa [xm] using!
           hproblem.block_coordinate_update_prox_point_mem_effective_domain
             (Li jm)
             xm
@@ -305,7 +305,7 @@ theorem source0_cbpg_auxiliary_sufficient_decrease_gradient_mapping
     simpa [block_coordinate_update] using
       source0_cyclic_block_proximal_gradient_method_inner_succ hproblem x0' k j.2
   -- Apply the owner one-block sufficient-decrease theorem at the current auxiliary iterate.
-  simpa [xj, hsucc] using
+  simpa [xj, hsucc] using!
     hproblem.block_partial_gradient_sufficient_decrease j xj
 
 -- Proof sketch: apply Proposition 11.1 to the auxiliary state `x^{k,j}`, then identify the
@@ -331,7 +331,7 @@ theorem source0_cbpg_auxiliary_sufficient_decrease_step_norm
     simpa [block_coordinate_update] using
       source0_cyclic_block_proximal_gradient_method_inner_succ hproblem x0' k j.2
   -- Reuse Proposition 11.1 at the auxiliary iterate and rewrite its updated point.
-  simpa [xj, hsucc] using
+  simpa [xj, hsucc] using!
     hproblem.block_partial_gradient_sufficient_decrease_step_norm j xj
 
 -- Proof sketch: sum the one-block inequality from equation (11.10) over one full cycle

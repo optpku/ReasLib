@@ -317,7 +317,7 @@ lemma helperForTheorem_4_2_1_analyticOnSubtypeExtension_iteratedDerivativeSub
       AnalyticOn ℝ
         (fun x : ℝ => (iteratedFDerivWithin ℝ k (SubtypeExtension E f) E x) (fun _ => (1 : ℝ)))
         E := by
-    simpa [evalOnes, Function.comp] using ContinuousLinearMap.comp_analyticOn evalOnes hIterF
+    simpa [evalOnes, Function.comp] using! ContinuousLinearMap.comp_analyticOn evalOnes hIterF
   have hDerivWithin :
       AnalyticOn ℝ (iteratedDerivWithin k (SubtypeExtension E f) E) E := by
     refine hScalar.congr ?_

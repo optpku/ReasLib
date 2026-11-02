@@ -104,7 +104,7 @@ lemma source0_cyclic_block_proximal_gradient_prefix_fold_eq_inner_iterate
     _ =
       source0_cyclic_block_proximal_gradient_inner_iterate hproblem xk i := by
       -- Rewriting `min i p = i` recovers the owner definition of the stage-`i` inner iterate.
-      simpa [source0_cyclic_block_proximal_gradient_inner_iterate] using
+      simpa [source0_cyclic_block_proximal_gradient_inner_iterate] using!
         congrArg (fun F => F xk) <|
           (Fin.foldl_congr
             (w := Nat.min_eq_left (Nat.le_of_lt hi))
@@ -131,7 +131,7 @@ theorem source0_cyclic_block_proximal_gradient_inner_iterate_succ
             block_coordinate_update x i' (xi' - x i'))
           xk := by
     -- The truncation length is `i + 1` because the current block index satisfies `i < p`.
-    simpa [source0_cyclic_block_proximal_gradient_inner_iterate] using
+    simpa [source0_cyclic_block_proximal_gradient_inner_iterate] using!
       congrArg (fun F => F xk) <|
         (Fin.foldl_congr
           (w := Nat.min_eq_left (Nat.succ_le_of_lt hi))

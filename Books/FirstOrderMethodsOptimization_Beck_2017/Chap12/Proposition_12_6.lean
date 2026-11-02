@@ -254,7 +254,7 @@ lemma horizontal_edge_square_sum_le_four_mul_frobenius_sq
                 2 * (∑ i : Fin m, ∑ j : Fin (n + 1), x i j ^ (2 : ℕ)) := hsum
           _ = 4 * ∑ i : Fin m, ∑ j : Fin (n + 1), x i j ^ (2 : ℕ) := hfour
       -- Transport the simplified successor-indexed estimate back to the original cast-heavy form.
-      convert hmain using 1
+      convert! hmain using 1
 
 /-- Helper for Proposition 12.6: the vertically adjacent endpoint-square sum with the textbook
 prefactor is bounded by `4‖x‖²`. -/
@@ -320,7 +320,7 @@ lemma vertical_edge_square_sum_le_four_mul_frobenius_sq
                 2 * (∑ i : Fin (m + 1), ∑ j : Fin n, x i j ^ (2 : ℕ)) := hsum
           _ = 4 * ∑ i : Fin (m + 1), ∑ j : Fin n, x i j ^ (2 : ℕ) := hfour
       -- Transport the simplified successor-indexed estimate back to the original cast-heavy form.
-      convert hmain using 1
+      convert! hmain using 1
 
 -- Proof sketch: expand the `WithLp 2` norm on the codomain with
 -- `ProdLp.prod_norm_sq_eq_of_L2`, rewrite the horizontal and vertical components of `A[m, n] x`
@@ -401,7 +401,7 @@ theorem two_dimensional_total_variation_difference_opNorm_sq_le_eight :
     -- Feed the pointwise norm bound into the operator-norm characterization.
     refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg 8) ?_
     intro x
-    simpa [mul_comm] using h_apply x
+    convert! h_apply x using 1
   -- Square the operator bound and simplify `(\sqrt 8)^2`.
   calc
     ‖(A[m, n]).toContinuousLinearMap‖ ^ (2 : ℕ) ≤ (Real.sqrt 8) ^ (2 : ℕ) := by

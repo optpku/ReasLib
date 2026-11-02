@@ -73,9 +73,9 @@ private lemma generalized_conditional_gradient_optimal_value_eq_of_mem_optimal_s
     F_opt = F xStar := by
   -- Rewrite optimizer membership as global minimality, then identify the infimum with that value.
   have hxmin : IsMinOn F Set.univ xStar := by
-    simpa using hxStar
+    simpa using! hxStar
   have hglb : IsGLB (Set.range F) (F xStar) := by
-    simpa using hxmin.isGLB (by simp : xStar ∈ (Set.univ : Set E))
+    simpa using! hxmin.isGLB (by simp : xStar ∈ (Set.univ : Set E))
   rw [generalized_conditional_gradient_optimal_value_eq_sInf]
   exact hglb.csInf_eq ⟨F xStar, ⟨xStar, rfl⟩⟩
 
@@ -318,7 +318,7 @@ lemma generalized_conditional_gradient_objective_gap_eq_coe_sub_optimal_value
   -- Rewrite the iterate value and the optimal value through finite feasible witnesses.
   obtain ⟨xStar, hxStar⟩ := generalized_conditional_gradient_optimal_set_nonempty hproblem
   have hxmin : IsMinOn F Set.univ xStar := by
-    simpa using hxStar
+    simpa using! hxStar
   obtain ⟨y0, hy0⟩ :=
     hproblem.toIsProperExtendedRealFunction.effective_domain_nonempty
   have hFy0_lt_top : F y0 < ⊤ := by
@@ -704,7 +704,7 @@ lemma generalized_conditional_gradient_objective_gap_toReal_le_norm_toReal
     (hproblem.is_differentiable_at ⟨x k, hxk_f⟩).2
   have hgap_ereal :
       F (x k) - F_opt ≤ S[f, g](x k) := by
-    simpa [ge_iff_le] using
+    simpa [ge_iff_le] using!
       (generalized_conditional_gradient_gap_ge_objective_gap
         (fun y ↦ EReal.coe_ne_bot (f y))
         (Function.toEReal_isConvexFunction hf_convex)

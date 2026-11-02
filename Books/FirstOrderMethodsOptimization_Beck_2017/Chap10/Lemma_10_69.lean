@@ -85,7 +85,7 @@ lemma convex_support_at_iterate_fderiv
   let ψ : ℝ → ℝ := fun t ↦ f (line t)
   have hψ_convex : ConvexOn ℝ Set.univ ψ := by
     -- Restrict the ambient convex objective to the affine line through `x` and `y`.
-    simpa [ψ, line] using
+    simpa [ψ, line] using!
       hf_convex.comp_affineMap (AffineMap.lineMap xBase yBase)
   have hψ_deriv : HasDerivAt ψ (fderiv ℝ f xBase (yBase - xBase)) 0 := by
     -- Differentiate the line restriction at the base point `x`.
@@ -95,7 +95,7 @@ lemma convex_support_at_iterate_fderiv
       simpa [line] using
         (show HasDerivAt (AffineMap.lineMap xBase yBase) (yBase - xBase) (0 : ℝ) from
           AffineMap.hasDerivAt_lineMap)
-    simpa [ψ, line] using
+    simpa [ψ, line] using!
       HasFDerivAt.comp_hasDerivAt 0 hbase hline
   have hsecant :
       fderiv ℝ f xBase (yBase - xBase) ≤ slope ψ 0 1 := by

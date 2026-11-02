@@ -88,7 +88,7 @@ def absFun : ℝ → ℝ := fun x => |x|
 /-- Helper for Proposition 3.20: `absFun` is not differentiable at `0`. -/
 lemma helperForProposition_3_20_not_differentiableAt_absFun_zero :
     ¬ DifferentiableAt ℝ absFun 0 := by
-  simpa [absFun] using
+  simpa [absFun] using!
     (not_differentiableAt_abs_zero : ¬ DifferentiableAt ℝ (abs : ℝ → ℝ) 0)
 
 /-- Helper for Proposition 3.20: `Set.Icc (-1) 1` is a neighborhood of `0`. -/
@@ -123,7 +123,7 @@ lemma helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero :
     (DifferentiableWithinAt.differentiableAt hwithin
       helperForProposition_3_20_Icc_mem_nhds_zero)
   have hAt' : DifferentiableAt ℝ absFun 0 := by
-    simpa [sqrtShiftedSeq_zero, absFun] using hAt
+    simpa [sqrtShiftedSeq_zero, absFun] using! hAt
   exact helperForProposition_3_20_not_differentiableAt_absFun_zero hAt'
 
 /-- Helper for Proposition 3.20: the full differentiability claim over all `n` is false. -/

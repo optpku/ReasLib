@@ -41,12 +41,12 @@ lemma erealReal_sub_iInf_eq_iSup_sub {ι : Sort*} (r : ℝ) (φ : ι → EReal) 
       simpa [F] using
         EReal.continuousAt_add (p := ((r : EReal), -(⨅ i, φ i)))
           (.inl (EReal.coe_ne_top r)) (.inl (EReal.coe_ne_bot r))
-    simpa [sub_eq_add_neg] using
+    simpa [sub_eq_add_neg] using!
       hadd.comp hF
   have hantitone : Antitone fun t : EReal ↦ (r : EReal) - t := by
     intro a b hab
     simpa [sub_eq_add_neg] using add_le_add_right (show -b ≤ -a by simpa using hab) (r : EReal)
-  simpa [Function.comp, sub_eq_add_neg] using
+  simpa [Function.comp, sub_eq_add_neg] using!
     (Antitone.map_iInf_of_continuousAt (g := φ) hcont hantitone (by simp))
 
 /-- Helper for Theorem 4.7: after the change of variables `x = u + v`, the infimal-convolution

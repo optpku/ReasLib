@@ -324,7 +324,7 @@ private lemma componentOuterSubgradientExists_ofFeasible
     exact componentInteriorEffectiveDomain_of_feasible
       (h_problem := h_problem) (h_incremental := h_incremental) (x[k]).property ii
   -- Reuse the dimension-free Chapter 3 dominated-functional route before asking for continuity.
-  simpa [ii] using
+  simpa [ii] using!
     subdifferentialNonempty_ofInteriorProperConvex
       (f := fi ii) (x := (x[k] : E)) (h_incremental.convex ii) hxk_int
 
@@ -343,11 +343,11 @@ private lemma strongDualSubdifferentialNonempty_ofInteriorProperClosedConvex
   have hfx_ne_bot : f x ≠ ⊥ := IsProperExtendedRealFunction.ne_bot x
   have hsublevel_closed : ∀ n : ℕ, IsClosed {y : E | f y ≤ (n : ℝ)} := by
     intro n
-    simpa using h_closed.isClosed_real_sublevelSet (n : ℝ)
+    simpa using! h_closed.isClosed_real_sublevelSet (n : ℝ)
   have hA_convex : Convex ℝ A := by
     simpa [A] using (is_convex_function_iff_convex_real_epigraph f).mp h_convex
   have hA_closed : IsClosed A := by
-    simpa [A] using h_closed.isClosed_real_epigraph
+    simpa [A] using! h_closed.isClosed_real_epigraph
   have hA_int : (interior A).Nonempty := by
     rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hx) with ⟨ε, hε_pos, hε_subset⟩
     let B : Set E := Metric.ball x ε
@@ -387,7 +387,7 @@ private lemma strongDualSubdifferentialNonempty_ofInteriorProperClosedConvex
         exact hρ₁_ball (by
           simpa [Metric.mem_ball] using lt_of_lt_of_le hy_lt (min_le_left _ _))
       have hy_subtype : (⟨y, hyB⟩ : B) ∈ Metric.ball z ρ₂ := by
-        simpa [Metric.mem_ball] using lt_of_lt_of_le hy_lt (min_le_right _ _)
+        simpa [Metric.mem_ball] using! lt_of_lt_of_le hy_lt (min_le_right _ _)
       have hyFn : (⟨y, hyB⟩ : B) ∈ F n := interior_subset (hρ₂_ball hy_subtype)
       exact hyFn
     let O : Set (E × ℝ) := Metric.ball (z : E) ρ ×ˢ Set.Ioi (n : ℝ)

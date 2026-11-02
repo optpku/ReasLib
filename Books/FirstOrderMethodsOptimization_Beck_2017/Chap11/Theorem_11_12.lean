@@ -36,7 +36,7 @@ private lemma objective_gap_tendsto_zero_of_antitone_bddBelow
         Filter.Tendsto (fun k : ℕ ↦ k + 1) Filter.atTop Filter.atTop :=
       (show StrictMono (fun k : ℕ ↦ k + 1) from
         fun a b hab ↦ Nat.add_lt_add_right hab 1).tendsto_atTop
-    simpa [ℓ] using hobj.comp hshift
+    simpa [ℓ] using! hobj.comp hshift
   -- Subtracting the shifted copy leaves a sequence converging to `ℓ - ℓ = 0`.
   simpa [ℓ] using hobj.sub hobj_shift
 
@@ -81,7 +81,7 @@ private lemma tendsto_zero_of_scaled_sq_norm_tendsto_zero
   have hsqrt_tendsto_zero :
       Filter.Tendsto (fun k ↦ Real.sqrt (‖u k‖ ^ (2 : ℕ))) Filter.atTop (nhds 0) := by
     let hsqrt_cont : ContinuousAt Real.sqrt 0 := Real.continuous_sqrt.continuousAt
-    simpa only [Function.comp, Real.sqrt_zero] using hsqrt_cont.tendsto.comp hsq_tendsto_zero
+    simpa only [Function.comp, Real.sqrt_zero] using! hsqrt_cont.tendsto.comp hsq_tendsto_zero
   have hnorm_eq_sqrt :
       ∀ k, ‖u k‖ = Real.sqrt (‖u k‖ ^ (2 : ℕ)) := by
     intro k

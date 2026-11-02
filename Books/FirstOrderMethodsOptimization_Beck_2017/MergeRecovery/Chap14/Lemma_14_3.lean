@@ -111,7 +111,7 @@ theorem source0_alternating_minimization_two_block_half_step_sufficient_decrease
         simp [xPg, block_coordinate_update_eq_update_target]
   -- Then import the one-block sufficient-decrease bound for the prox-gradient candidate.
   have hprox : F xk - F xPg ≥ c := by
-    simpa [xPg, c] using
+    simpa [xPg, c] using!
       IsBlockProximalGradientProblem.source0_block_partial_gradient_sufficient_decrease_of_block_lipschitz
         (hproblem := hcore)
         (hf_effective_domain_convex := hconvex)
@@ -178,7 +178,7 @@ theorem source0_alternating_minimization_two_block_next_step_sufficient_decrease
       _ = F xPg := by
         simp [xPg, block_coordinate_update_eq_update_target]
   have hprox : F xHalf - F xPg ≥ c := by
-    simpa [xPg, c] using
+    simpa [xPg, c] using!
       IsBlockProximalGradientProblem.source0_block_partial_gradient_sufficient_decrease_of_block_lipschitz
         (hproblem := hcore)
         (hf_effective_domain_convex := hconvex)

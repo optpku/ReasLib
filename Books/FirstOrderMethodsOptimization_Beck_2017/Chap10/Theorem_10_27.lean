@@ -72,7 +72,7 @@ theorem proximal_gradient_mapping_norm_nonincreasing_of_constant_stepsize
   have hsmooth_stepsize : is_l_smooth_on f Set.univ (PosReal.toNNReal hLconst.stepsize) := by
     -- The constant-rule owner upgrades `L_f` to the positive stepsize
     -- parameter used by Lemma 10.12.
-    simpa [uses_proximal_gradient_Lf_stepsize_rule.coe_stepsize] using hf_smooth
+    simpa [uses_proximal_gradient_Lf_stepsize_rule.coe_stepsize] using! hf_smooth
   have hk_stepsize : L k = hLconst.stepsize := by
     -- The exact constant-rule owner identifies the realized parameter `L_k` with `L_f`.
     ext
@@ -88,7 +88,7 @@ theorem proximal_gradient_mapping_norm_nonincreasing_of_constant_stepsize
       prox_grad_step_gradient_mapping_norm_monotone
         f g (L k) hf_convex hsmooth_k (x k)
   have hsucc : x (k + 1) = T[L k; f, g] (x k) := by
-    simpa [proximal_gradient_trajectory_iterate, hLconst k] using
+    simpa [proximal_gradient_trajectory_iterate, hLconst k] using!
       proximal_gradient_trajectory_succ_eq_operator htraj k
   have hsucc' : x (k + 1) = T[hLconst.stepsize; f, g] (x k) := by
     simpa [hk_stepsize] using hsucc
@@ -193,7 +193,7 @@ lemma constantStepsizeBestAchievedGradientMappingNorm_le_sublinearRate
   have hrate :=
     proximal_gradient_best_gradient_mapping_norm_le_sublinear_rate
       htraj hruleConst hxStar k hk hLlower
-  simpa [β, constantRuleSublinearRateResidualStepsize_eq_stepsize htraj hLconst hsub] using hrate
+  simpa [β, constantRuleSublinearRateResidualStepsize_eq_stepsize htraj hLconst hsub] using! hrate
 
 -- Proof sketch: combine clause (a) with the Theorem 10.26 owner-level running-minimum bridge in
 -- the constant-stepsize regime. The canonical upstream rate is on the residual norm itself and is
@@ -221,7 +221,7 @@ theorem proximal_gradient_mapping_norm_sq_le_one_div_k_of_constant_stepsize
         best_achieved_function_value
           (fun y ↦ ‖G[hLconst.stepsize; f, g] y‖) x (k + 1) := by
     -- Antitonicity identifies the current residual with the exact prefix minimum.
-    simpa using antitone_eq_bestAchievedFunctionValue hanti (k + 1)
+    simpa using! antitone_eq_bestAchievedFunctionValue hanti (k + 1)
   have hk_succ : 1 ≤ k + 1 := by
     exact Nat.succ_le_succ (Nat.zero_le k)
   have hbest_rate_succ :

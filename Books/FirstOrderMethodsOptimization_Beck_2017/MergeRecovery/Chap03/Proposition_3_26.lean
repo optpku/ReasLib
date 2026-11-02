@@ -39,14 +39,14 @@ theorem source0_euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdi
     have hg_convexOn : ConvexOn ℝ Set.univ g := by
       -- The residual `ℓ∞` norm is the ambient norm on coordinates composed with the `ofLp` map.
       have hconv : ConvexOn ℝ Set.univ (fun y : Em ↦ ‖coordMap y‖) := by
-        simpa using convexOn_univ_norm.comp_linearMap coordMap
+        simpa using! convexOn_univ_norm.comp_linearMap coordMap
       simpa [g, coordMap] using hconv
     have hprecompose :
         ∂ (fun y : En ↦ ((‖ofLp (A.toEuclideanLin y + b)‖ : ℝ) : EReal))(x) =
           A.toEuclideanLin.dualMap ''
             ∂ (fun y : Em ↦ ((‖ofLp y‖ : ℝ) : EReal))(A.toEuclideanLin x + b) := by
       -- Apply the owner affine chain rule exactly once at the residual affine map `φ`.
-      simpa [φ, g, Function.toEReal] using
+      simpa [φ, g, Function.toEReal] using!
         (subdifferential_precompose_affineMap_eq
           (f := g.toEReal) (φ := φ) (x := x)
           (hconvex := Function.toEReal_isConvexFunction hg_convexOn)

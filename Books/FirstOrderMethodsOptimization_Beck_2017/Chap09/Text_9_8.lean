@@ -60,7 +60,7 @@ constant vector with coordinates `1 / n`. -/
   ext i
   have hbary :
       ((stdSimplex.barycenter : stdSimplex ℝ (Fin n)) : Fin n → ℝ) i = (↑n : ℝ)⁻¹ := by
-    simpa only [Fintype.card_fin] using
+    simpa only [Fintype.card_fin] using!
       (stdSimplex.barycenter_apply (𝕜 := ℝ) (X := Fin n) i)
   simpa [uniform_simplex_point] using hbary
 
@@ -109,7 +109,7 @@ lemma mem_subdifferential_domain_halfSquaredNorm (z : E) :
       fderiv_mem_subdifferentialAt_of_convexOn_univ hconvex_real
         (hasGradientAt_half_squared_norm_div_two z).differentiableAt
   rw [mem_subdifferential_domain]
-  exact ⟨fderiv ℝ ω z, by simpa [subdifferentialAt, Function.toEReal] using hsub⟩
+  exact ⟨fderiv ℝ ω z, by simpa [subdifferentialAt, Function.toEReal] using! hsub⟩
 
 /-- The Euclidean mirror map `ω(x) = ‖x‖² / 2` is a Bregman potential with modulus `1` on the
 transported simplex `Δ`. -/

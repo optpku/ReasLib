@@ -32,10 +32,10 @@ lemma helperForTheorem_7_3_coordinateFunctions_of_isLebesgueMeasurableFunction
   intro V hV
   let W : Set (EuclideanSpace ℝ (Fin m)) := {x | x j ∈ V}
   have hWOpen : IsOpen W := by
-    simpa [W] using hV.preimage (EuclideanSpace.proj j).continuous
+    simpa [W] using! hV.preimage (EuclideanSpace.proj j).continuous
   rcases hf.2 W hWOpen with ⟨E, hENull, hEq⟩
   refine ⟨E, hENull, ?_⟩
-  simpa [W] using hEq
+  simpa [W] using! hEq
 
 /-- Helper for Theorem 7.3: in positive codimension, coordinate measurability implies
 `Ω` is null measurable. -/
@@ -790,7 +790,7 @@ lemma helperForTheorem_7_4_comp_continuous_scalar
   have hPreOpen : IsOpen (φ ⁻¹' V) := hV.preimage hφ
   rcases hf.2 (φ ⁻¹' V) hPreOpen with ⟨E, hENull, hEq⟩
   refine ⟨E, hENull, ?_⟩
-  simpa using hEq
+  simpa using! hEq
 
 /-- Helper for Theorem 7.4: the absolute value of a scalar Lebesgue measurable
 function is scalar Lebesgue measurable. -/
@@ -864,7 +864,7 @@ lemma helperForTheorem_7_5_comp_continuous_scalar_of_vector
   have hPreOpen : IsOpen (φ ⁻¹' V) := hV.preimage hφ
   rcases hF.2 (φ ⁻¹' V) hPreOpen with ⟨E, hENull, hEq⟩
   refine ⟨E, hENull, ?_⟩
-  simpa using hEq
+  simpa using! hEq
 
 /-- Helper for Theorem 7.5: binary scalar operations induced by a continuous map
 `ℝ² → ℝ` preserve scalar Lebesgue measurability. -/

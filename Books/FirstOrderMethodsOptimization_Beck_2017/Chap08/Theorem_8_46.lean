@@ -180,7 +180,7 @@ lemma dualFeasiblePairing_le_positiveConstraintViolation
     have hg_le : g i x ≤ max (g i x) 0 := le_max_left _ _
     have hmul :=
       mul_le_mul_of_nonneg_left hg_le (hLam_nonneg i)
-    simpa [posVec] using hmul
+    simpa [posVec] using! hmul
   have hsum_le :
       ∑ i, lam i * g i x ≤ ∑ i, lam i * posVec i := by
     exact Finset.sum_le_sum fun i _ ↦ hcoord_le i
@@ -579,12 +579,12 @@ theorem dual_projected_subgradient_full_average_rate_max_le_log_over_sqrt
         nlinarith
       linarith [show
         f (fullAvg k) - fOpt + 2 * α * positive_constraint_violation gVec (fullAvg k) ≤ rhs by
-          simpa [rhs] using hpen]
+          simpa [rhs] using! hpen]
     have hviol :
         α * positive_constraint_violation gVec (fullAvg k) ≤ rhs := by
       linarith [show
         f (fullAvg k) - fOpt + 2 * α * positive_constraint_violation gVec (fullAvg k) ≤ rhs by
-          simpa [rhs] using hpen,
+          simpa [rhs] using! hpen,
         show
           0 ≤ f (fullAvg k) - fOpt + α * positive_constraint_violation gVec (fullAvg k) by
             simpa [α] using hsupport]

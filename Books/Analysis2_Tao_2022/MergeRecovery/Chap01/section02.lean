@@ -49,7 +49,7 @@ by
       IsOpen (ULift.up ⁻¹' ((ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2)) :=
     (ULift.isOpen_iff (s := (ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2)).1 hopen
   have hopen' : IsOpen (Set.Ico (1 : ℝ) 2) := by
-    simpa using hpre
+    simpa using! hpre
   exact not_isOpen_Ico (by norm_num : (1 : ℝ) < 2) hopen'
 
 /- Helper for Proposition 1.35: the lifted `Ico (1,2)` is not closed. -/

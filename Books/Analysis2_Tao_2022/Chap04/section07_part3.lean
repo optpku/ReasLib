@@ -160,7 +160,7 @@ lemma helperForProposition_4_7_14_exists_large_local_secant
         dsimp [q]
         ring
       have ht_lt : t < q / 2 := by
-        simpa [q, t] using (show
+        simpa [q, t] using! (show
           |scaledCosineSeriesFunction b - scaledCosineSeriesFunction x₀| < 1 / (2 * (4 : ℝ) ^ m)
             from hb_lt)
       have hqhalf_le : q / 2 ≤ |scaledCosineSeriesFunction x₀ - scaledCosineSeriesFunction a| := by

@@ -96,7 +96,7 @@ lemma qA_hasGradientAt
   -- to match the source objective `qA`.
   have hinner :
       HasFDerivAt (fun y : E ↦ ⟪T y, y⟫) (2 • innerSL ℝ (T x)) x := by
-    simpa [hsymm.coe_reApplyInnerSelf_apply] using
+    simpa [hsymm.coe_reApplyInnerSelf_apply] using!
       (hsymm.hasStrictFDerivAt_reApplyInnerSelf x).hasFDerivAt
   have hscaled :
       HasFDerivAt (fun y : E ↦ -((1 / 2 : ℝ) * ⟪T y, y⟫))

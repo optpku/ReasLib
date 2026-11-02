@@ -45,9 +45,9 @@ theorem alternating_minimization_failure_ii_objective_convex :
   let l34 : ℝ × ℝ →ₗ[ℝ] ℝ := 3 • LinearMap.fst ℝ ℝ ℝ + 4 • LinearMap.snd ℝ ℝ ℝ
   let l12 : ℝ × ℝ →ₗ[ℝ] ℝ := LinearMap.fst ℝ ℝ ℝ - 2 • LinearMap.snd ℝ ℝ ℝ
   have h34 : ConvexOn ℝ Set.univ (fun x : ℝ × ℝ ↦ ‖l34 x‖) := by
-    simpa using convexOn_univ_norm.comp_linearMap l34
+    simpa using! convexOn_univ_norm.comp_linearMap l34
   have h12 : ConvexOn ℝ Set.univ (fun x : ℝ × ℝ ↦ ‖l12 x‖) := by
-    simpa using convexOn_univ_norm.comp_linearMap l12
+    simpa using! convexOn_univ_norm.comp_linearMap l12
   refine (h34.add h12).congr ?_
   intro x hx
   simp [alternating_minimization_failure_ii_objective, l34, l12, Real.norm_eq_abs]

@@ -255,7 +255,7 @@ lemma non_euclidean_model_eq_constant_add_scaled_bregman_objective
     let c : EReal := ((B[ω] x xk : ℝ) : EReal)
     have hrecip_cast :
         (((Lk : ℝ) : EReal) * (((Lk : ℝ)⁻¹ : EReal))) = 1 := by
-      simpa [EReal.coe_mul] using
+      simpa [EReal.coe_mul] using!
         congrArg (fun t : ℝ ↦ (t : EReal)) (mul_inv_cancel₀ hL_ne_zero)
     have hfirst :
         (((Lk : ℝ) : EReal) * a) =
@@ -338,7 +338,7 @@ lemma scaled_bregman_objective_eq_top_of_not_mem_effective_domain
     exact le_antisymm le_top (not_lt.mp (by simpa using hy))
   have hscaled_top :
       (((Lk : ℝ)⁻¹ : EReal) * (⊤ : EReal)) = ⊤ := by
-    simpa using EReal.coe_mul_top_of_pos (inv_pos.mpr (PosReal.coe_pos Lk))
+    simpa using! EReal.coe_mul_top_of_pos (inv_pos.mpr (PosReal.coe_pos Lk))
   -- Once the `g` term is `⊤`, the remaining finite casts cannot change that.
   rw [scaled_bregman_objective_apply, hgy_top, hscaled_top]
   rw [EReal.add_top_of_ne_bot (EReal.coe_ne_bot _)]
@@ -439,9 +439,10 @@ theorem isMinOn_mirror_c_update_iff_isMinOn_textbook_model
             (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹))
           (finite_domain ω) xNext ↔
         IsMinOn (scaled_bregman_objective f g ω xk Lk) (finite_domain ω) xNext := by
-          simpa [scaled_bregman_objective] using
-            isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
-              g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext
+          convert!
+            (isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
+              g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext) using 1 <;>
+            simp [scaled_bregman_objective, secondProxObjective, EReal.coe_mul, EReal.coe_inv]
       _ ↔ IsMinOn (non_euclidean_textbook_model f g ω xk Lk) (finite_domain ω) xNext :=
         isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model f g ω xk xNext Lk hfxk
 
@@ -510,9 +511,10 @@ theorem
     rcases (non_euclidean_proximal_gradient_step_iff.mp hstep) with ⟨_, hxNext_fin, hmin⟩
     have hscaled_finite :
         IsMinOn (scaled_bregman_objective f g ω xk Lk) (finite_domain ω) xNext := by
-      simpa [scaled_bregman_objective] using
+      convert!
         (isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
-          g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mp hmin
+          g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mp hmin using 1 <;>
+        simp [scaled_bregman_objective, secondProxObjective, EReal.coe_mul, EReal.coe_inv]
     rcases
         (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
           f g ω xk xNext Lk hω hxk).mp hscaled_finite with
@@ -621,9 +623,10 @@ theorem
     -- transport that minimizer from `finite_domain ω` to `Set.univ`.
     have hscaled_finite :
         IsMinOn (scaled_bregman_objective f g ω xk Lk) (finite_domain ω) xNext := by
-      simpa [scaled_bregman_objective] using
+      convert!
         (isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
-          g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext).mp hmin
+          g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext).mp hmin using 1 <;>
+        simp [scaled_bregman_objective, secondProxObjective, EReal.coe_mul, EReal.coe_inv]
     exact
       (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
         f g ω xk xNext Lk hω hxk).mp hscaled_finite

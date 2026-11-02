@@ -171,7 +171,7 @@ theorem source0_euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem
       (infDist x C) • innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
           innerProductSubdifferentialAt (source0_halfSqPosPart ∘ fun y : E ↦ infDist y C) x := by
             symm
-            simpa [(target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.deriv_halfSqPosPart_of_pos") hdist_pos] using
+            simpa [(target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.deriv_halfSqPosPart_of_pos") hdist_pos] using!
               (euclideanSubdifferentialAt_comp_eq_smul
                 (convexOn_infDist C hC_convex) (target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.convexOn_halfSqPosPart") (target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.monotone_halfSqPosPart")
                 ((target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.differentiableAt_halfSqPosPart_of_pos") hdist_pos))

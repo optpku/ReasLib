@@ -599,7 +599,7 @@ private lemma translatedBlockCoordinateSlice_hasFDerivAt
         (xPoint j - xPoint j) := by
     simpa using hblock_partial_gradient_spec j hxPoint
   -- First translate the one-block slice from displacement `0` to the actual block coordinate.
-  simpa [block_coordinate_slice_apply, Function.comp] using
+  simpa [block_coordinate_slice_apply, Function.comp] using!
     (HasFDerivAt.comp
       (f := fun y : Ei j ↦ y - xPoint j)
       (g := block_coordinate_slice f xPoint j)
@@ -659,7 +659,7 @@ private lemma ambientGradientCoordinate_eq_blockGradient
         xPoint := by
     -- Rewrite the ambient differentiability witness into the `HasFDerivAt` form used for
     -- restriction along the singleton block insertion.
-    simpa using hdiffAt.hasGradientAt.hasFDerivAt
+    convert! hdiffAt.hasGradientAt.hasFDerivAt using 1
   have hcomp :
       HasFDerivAt
         (fun y : Ei j ↦ (f (block_coordinate_update xPoint j (y - xPoint j))).toReal)
@@ -682,7 +682,7 @@ private lemma ambientGradientCoordinate_eq_blockGradient
           (block_coordinate_update xPoint j (xPoint j - xPoint j)) := by
       exact hupdate.symm ▸ hambient
     -- Restrict the ambient derivative to the singleton block direction.
-    simpa [Function.comp, hupdate] using
+    simpa [Function.comp, hupdate] using!
       hambientAtUpdate.comp (xPoint j)
         (rawBlockCoordinateUpdate_hasFDerivAt_single (Ei := Ei) xPoint j)
   have hdual :

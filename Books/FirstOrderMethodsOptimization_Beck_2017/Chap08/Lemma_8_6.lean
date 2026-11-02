@@ -104,7 +104,7 @@ lemma wolfe_example_quadratic_hasGradientAt {γ : ℝ}
     simpa [two_mul, p1] using (hp1.pow 2)
   -- Add the two coordinate contributions to obtain the full quadratic derivative.
   simpa [p0, p1, smul_smul, mul_comm, mul_left_comm, mul_assoc,
-    add_comm, add_left_comm, add_assoc] using
+    add_comm, add_left_comm, add_assoc] using!
     hsq0.add (hsq1.const_mul γ)
 
 /-- Helper for Lemma 8.6: on the strict ellipsoidal branch `|x₂| < x₁`, the Wolfe example

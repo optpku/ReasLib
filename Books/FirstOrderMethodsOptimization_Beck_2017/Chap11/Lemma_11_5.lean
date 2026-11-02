@@ -112,7 +112,7 @@ lemma fderiv_comp_single_eq_block_toDual
         (InnerProductSpace.toDualMap ℝ (Ei j) (block_gradient j x))
         (x j) := by
     -- Translate the primitive block-slice derivative from displacement `0` to the coordinate.
-    simpa [block_coordinate_slice_apply] using
+    simpa [block_coordinate_slice_apply] using!
       (translated_block_coordinate_slice_hasGradientAt
         (i := j)
         (x := x)
@@ -159,7 +159,7 @@ lemma fderiv_comp_single_eq_block_toDual
           (ContinuousLinearMap.single ℝ Ei j))
         (x j) := by
     -- Compose the ambient derivative with the singleton block insertion derivative.
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       hambient.comp (x j) hupdate
   exact hcomp.unique htranslated
 
@@ -217,7 +217,7 @@ lemma cbpg_block_gradient_difference_le_lf_mul_toPiLp_norm
     have hnorm :
         ‖InnerProductSpace.toDualMap ℝ (Ei j) (block_gradient j x - block_gradient j y)‖ =
           ‖block_gradient j x - block_gradient j y‖ := by
-      simpa using
+      simpa using!
         (InnerProductSpace.toDual ℝ (Ei j)).norm_map
           (block_gradient j x - block_gradient j y)
     rw [← hnorm, ← hdual]

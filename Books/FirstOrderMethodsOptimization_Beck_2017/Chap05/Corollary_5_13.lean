@@ -110,7 +110,7 @@ lemma hessianBilinear_isPosSemidef
       (show ContDiff ℝ 2 (fun t : ℝ ↦ f (t • ((x + v) - (x - v)) + (x - v))) from by
         fun_prop)
   have hconvexφ : ConvexOn ℝ Set.univ φ := by
-    simpa [φ] using hconvex.comp_affineMap (AffineMap.lineMap (x - v) (x + v))
+    simpa [φ] using! hconvex.comp_affineMap (AffineMap.lineMap (x - v) (x + v))
   have hmono : Monotone (deriv φ) := by
     simpa using
       (hconvexφ.monotoneOn_deriv fun t ht ↦ (hφ.differentiable (by norm_num)) t)
@@ -157,7 +157,7 @@ lemma hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian
             rw [real_inner_comm]
     _ = bilinearIteratedFDerivTwo ℝ f x w v := by
           rw [Matrix.inner_toEuclideanCLM]
-          simpa [hessian_matrix] using
+          simpa [hessian_matrix] using!
             (LinearMap.BilinForm.apply_eq_dotProduct_toMatrix_mulVec
               ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (bilinearIteratedFDerivTwo ℝ f x)
               w v).symm
@@ -184,7 +184,7 @@ lemma hessianOperatorNNNorm_eq_hessianMatrixNNNorm
       ‖fderiv ℝ (fderiv ℝ f) x‖
           = ‖InnerProductSpace.continuousLinearMapOfBilin (fderiv ℝ (fderiv ℝ f) x)‖ := by
               symm
-              simpa [InnerProductSpace.continuousLinearMapOfBilin] using
+              simpa [InnerProductSpace.continuousLinearMapOfBilin] using!
                 (LinearIsometry.norm_toContinuousLinearMap_comp
                   (f := (InnerProductSpace.toDual ℝ E).symm.toLinearIsometry)
                   (g := fderiv ℝ (fderiv ℝ f) x))

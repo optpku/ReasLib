@@ -302,7 +302,7 @@ theorem alternating_minimization_prefix_state_limit_inseparable_update
     intro j
     by_cases hji : j = i
     · subst j
-      simpa [Function.update] using (continuous_apply i).tendsto y |>.comp hnext
+      simpa [Function.update] using! (continuous_apply i).tendsto y |>.comp hnext
     · have hstage_j :
           Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ m) i.1 j)
             atTop
@@ -350,7 +350,7 @@ lemma alternating_minimization_initial_sublevel_compact
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
-    simpa using hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
+    simpa using! hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
   have hsublevel_bounded :
       Bornology.IsBounded {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
     simpa using hlevel ((F (x 0)).toReal)
@@ -877,7 +877,7 @@ lemma stage_succ_has_convergent_refinement
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   let C : Set ((i : Fin p) → Ei i) := {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)}
   have hC_closed : IsClosed C := by
-    simpa [C] using hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
+    simpa [C] using! hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
   have hC_bounded : Bornology.IsBounded C := by
     simpa [C] using hlevel ((F (x 0)).toReal)
   have hC_compact : IsCompact C :=
@@ -904,7 +904,7 @@ lemma stage_succ_has_convergent_refinement
     (Filter.Eventually.of_forall huC).frequently
   rcases hC_compact.exists_mapClusterPt_of_frequently hfreq with ⟨y, -, hyCluster⟩
   rcases MapClusterPt.tendsto_subseq hyCluster with ⟨φ, hφ, hφtendsto⟩
-  exact ⟨φ, hφ, y, by simpa [u] using hφtendsto⟩
+  exact ⟨φ, hφ, y, by simpa [u] using! hφtendsto⟩
 
 end PrefixState
 
@@ -965,7 +965,7 @@ lemma alternating_minimization_prefix_state_limit_mem_initial_sublevel
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
-    simpa using hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
+    simpa using! hclosed.isClosed_preimage ((((F (x 0)).toReal : ℝ) : EReal))
   refine hsublevel_closed.mem_of_tendsto hu ?_
   exact Filter.Eventually.of_forall fun m ↦
     alternating_minimization_prefix_state_mem_initial_sublevel F x htraj (ψ m) n hn

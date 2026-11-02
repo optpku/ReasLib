@@ -43,12 +43,12 @@ lemma differentiableAtOn_iff_hasDerivAt {I : Set ℝ} {f : ℝ → ℝ} {c : ℝ
   · rintro ⟨hcI, L, hL⟩
     refine ⟨hcI, L, ?_⟩
     apply (hasDerivAt_iff_tendsto_slope).2
-    simpa [differenceQuotient, slope_fun_def_field] using hL
+    simpa [differenceQuotient, slope_fun_def_field] using! hL
   · rintro ⟨hcI, L, hL⟩
     refine ⟨hcI, L, ?_⟩
     have hL' : Tendsto (slope f c) (𝓝[≠] c) (𝓝 L) :=
       (hasDerivAt_iff_tendsto_slope).1 hL
-    simpa [differenceQuotient, slope_fun_def_field] using hL'
+    simpa [differenceQuotient, slope_fun_def_field] using! hL'
 
 /- If a function is differentiable at every point of an interval, the
 derivative defines a function `I → ℝ`. -/
@@ -62,8 +62,8 @@ as `x → c` is `2c`. -/
 lemma hasDerivAt_sq (c : ℝ) : HasDerivAt (fun x => x ^ 2) (2 * c) c := by
   -- Derivative of `x ↦ x` is `1`, so apply the product rule to `fun x ↦ x * x`.
   have h_id : HasDerivAt (fun x : ℝ => x) 1 c := by
-    simpa using (hasDerivAt_id c)
-  simpa [pow_two, two_mul] using h_id.mul h_id
+    simpa using! (hasDerivAt_id c)
+  simpa [pow_two, two_mul] using! h_id.mul h_id
 
 /- Example 4.1.3: For an affine function `f x = a * x + b` with real coefficients,
 the difference quotient simplifies to `a`, so the derivative at any point `c` is
@@ -147,7 +147,7 @@ theorem deriv_mul_at {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}
     (hf.hasDerivAt.mul hg.hasDerivAt :
       HasDerivAt (fun x => f x * g x) (deriv f c * g c + f c * deriv g c) c)
   refine ⟨h.differentiableAt, ?_⟩
-  simpa [add_comm] using h.deriv
+  simpa [add_comm] using! h.deriv
 
 /- Proposition 4.1.9 (Quotient rule): For an interval `I` and functions
 `f g : ℝ → ℝ` differentiable at `c ∈ I`, with `g x ≠ 0` for all `x ∈ I`, the
@@ -164,7 +164,7 @@ theorem deriv_div_at {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}
   have h :
       HasDerivAt (fun x => f x / g x)
         ((deriv f c * g c - f c * deriv g c) / (g c) ^ 2) c := by
-    simpa using (hf.hasDerivAt.div hg.hasDerivAt hgnz')
+    simpa using! (hf.hasDerivAt.div hg.hasDerivAt hgnz')
   exact ⟨h.differentiableAt, h.deriv⟩
 
 /- Helper lemma for Proposition 4.1.10: differentiability of the composition
@@ -173,7 +173,7 @@ lemma hasDerivAt_comp_at {f g : ℝ → ℝ} {c : ℝ}
     (hgd : DifferentiableAt ℝ g c) (hfd : DifferentiableAt ℝ f (g c)) :
     HasDerivAt (fun x => f (g x)) (deriv f (g c) * deriv g c) c := by
   classical
-  simpa using (hfd.hasDerivAt.comp c hgd.hasDerivAt)
+  simpa using! (hfd.hasDerivAt.comp c hgd.hasDerivAt)
 
 /- Proposition 4.1.10 (Chain rule): Let `I₁, I₂` be intervals, with
 `g : ℝ → ℝ` differentiable at `c ∈ I₁` and taking values in `I₂`, and

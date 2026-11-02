@@ -66,7 +66,7 @@ theorem affine_norm_smooth_approximation_is_smooth_approximation
   have h1 : PosReal.toNNReal (1 : PosReal) = (1 : NNReal) := by
     ext
     rfl
-  simpa only [affine_norm, affine_norm_smooth_approximation, h1, one_mul] using
+  simpa only [affine_norm, affine_norm_smooth_approximation, h1, one_mul] using!
     (norm_smooth_approximation_is_smooth_approximation μ).toNonneg.precompose_linearMap_add A b
 
 end

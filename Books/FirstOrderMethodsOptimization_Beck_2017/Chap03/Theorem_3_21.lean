@@ -78,7 +78,7 @@ lemma directional_derivative_comp_eq_smul
     have hg_hasDeriv :
         HasDerivAt g (deriv g (f x)) (lineF 0) := by
       simpa [lineF] using hg_diff.hasDerivAt
-    simpa [lineH, lineF] using hg_hasDeriv.comp_hasDerivWithinAt (x := 0) hlineF
+    simpa [lineH, lineF] using! hg_hasDeriv.comp_hasDerivWithinAt (x := 0) hlineF
   have hlineH_tendsto :
       Tendsto (fun t : ℝ ↦ (lineH t - lineH 0) / t) (𝓝[>] (0 : ℝ))
         (𝓝 (deriv g (f x) * ℓ)) := by
@@ -312,7 +312,7 @@ theorem subdifferentialAt_comp_eq_smul_subdifferentialAt
     -- Scalar multiplication sends compact sets to compact sets.
     simpa [Set.image_smul] using
       (isCompact_subdifferentialAt_of_convexOn hf x).image
-        (continuous_const.smul continuous_id)
+        ((continuous_const : Continuous (fun _ : StrongDual ℝ E ↦ a)).smul continuous_id)
   -- The support functions agree on all evaluation functionals, so compact convexity forces
   -- equality of the two strong-dual subdifferentials.
   exact eq_of_supportFunction_eq_forall_evalPoint
@@ -331,7 +331,7 @@ theorem subdifferentialAt_const_mul_eq_smul_subdifferentialAt
   have hderiv : deriv (fun t : ℝ ↦ a * t) (f x) = a := by
     simpa [one_mul] using
       (deriv_const_mul a (differentiableAt_id : DifferentiableAt ℝ (fun t : ℝ ↦ t) (f x)))
-  simpa [Function.comp, hderiv] using
+  simpa [Function.comp, hderiv] using!
     (subdifferentialAt_comp_eq_smul_subdifferentialAt
       hf ((convexOn_id convex_univ).smul ha)
       (monotone_mul_left_of_nonneg ha)

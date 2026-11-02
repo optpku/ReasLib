@@ -269,7 +269,7 @@ theorem zero_mem_convexHull_activeResidualSubdifferential
   have hconvex_last : is_convex_function (r (Fin.last m)) := by
     -- The last branch is the objective gap `f - f xstar`.
     have hgap : ConvexOn ℝ Set.univ (fun y ↦ f y - f xstar) := by
-      simpa [sub_eq_add_neg] using hf.add_const (-f xstar)
+      simpa [sub_eq_add_neg] using! hf.add_const (-f xstar)
     have hbranch : is_convex_function (fun y ↦ ((f y : EReal) - (f xstar : EReal))) := by
       refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
       · intro y hy
@@ -418,7 +418,7 @@ theorem exists_fritz_john_multipliers_of_isMinOn
       exact ⟨φ, by simpa [r] using hφ⟩
     · -- The last branch is the shifted objective `f - f xstar`.
       have hgap : ConvexOn ℝ Set.univ (fun y ↦ f y - f xstar) := by
-        simpa [sub_eq_add_neg] using hf.add_const (-f xstar)
+        simpa [sub_eq_add_neg] using! hf.add_const (-f xstar)
       rcases
           subdifferentialAt_nonempty_of_convexOn
             (f := fun y ↦ f y - f xstar) (hf := hgap) xstar with

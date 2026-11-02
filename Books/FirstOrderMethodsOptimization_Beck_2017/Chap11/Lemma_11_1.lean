@@ -97,7 +97,7 @@ lemma piLp_block_update_hasFDerivAt
         hsingle
         hsub).const_add x
   -- Compose the raw affine update with the canonical `WithLp.toLp` transport once.
-  simpa using
+  simpa using!
     (PiLp.hasFDerivAt_toLp (p := (2 : ENNReal)) (𝕜 := ℝ)
       (E := Ei) (f := block_coordinate_update x i (x i - x i))).comp (x i) hupdate
 
@@ -128,7 +128,7 @@ lemma ambient_fderiv_comp_single_eq_block_toDual
         (x i) := by
     -- The Chapter 11 translated one-block slice is exactly the ambient `PiLp` function along the
     -- singleton block-update curve.
-    simpa [ambientFun, block_coordinate_slice_apply] using
+    simpa [ambientFun, block_coordinate_slice_apply] using!
       (translated_block_coordinate_slice_hasGradientAt
         (i := i)
         (x := x)
@@ -142,7 +142,7 @@ lemma ambient_fderiv_comp_single_eq_block_toDual
     -- Transport differentiability from raw tuples to the canonical `PiLp` owner.
     have hcomp :
         DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
-      simpa [ambientFun, Function.comp] using hrawDiffAt
+      simpa [ambientFun, Function.comp] using! hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
       (f := ambientFun) (x := x))).1 hcomp
@@ -161,7 +161,7 @@ lemma ambient_fderiv_comp_single_eq_block_toDual
         ((fderiv ℝ ambientFun (WithLp.toLp 2 x)).comp singlePi)
         (x i) := by
     -- Restrict the ambient derivative to the singleton block direction.
-    simpa [ambientFun, Function.comp] using
+    simpa [ambientFun, Function.comp] using!
       hambientAt.comp (x i) (piLp_block_update_hasFDerivAt x i)
   exact hcomp.unique htranslated
 
@@ -188,7 +188,7 @@ lemma ambient_gradient_coordinate_eq_block_gradient
     -- The ambient `PiLp` model is just the raw tuple model viewed through `toPiLp`.
     have hcomp :
         DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
-      simpa [ambientFun, Function.comp] using hrawDiffAt
+      simpa [ambientFun, Function.comp] using! hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
       (f := ambientFun) (x := x))).1 hcomp
@@ -198,7 +198,7 @@ lemma ambient_gradient_coordinate_eq_block_gradient
   have hfderiv :
       fderiv ℝ ambientFun (WithLp.toLp 2 x) =
         InnerProductSpace.toDualMap ℝ (PiLp 2 Ei) (∇ ambientFun (WithLp.toLp 2 x)) := by
-    simpa using hambientGrad.hasFDerivAt.fderiv
+    convert! hambientGrad.hasFDerivAt.fderiv using 1
   have hdual :
       InnerProductSpace.toDualMap ℝ (Ei i) ((∇ ambientFun (WithLp.toLp 2 x)) i) =
         InnerProductSpace.toDualMap ℝ (Ei i) (block_gradient i x) := by
@@ -239,7 +239,7 @@ theorem ambientHasGradientAt_blockGradient
     -- Transport differentiability of `f.toReal` to the canonical `PiLp` ambient model.
     have hcomp :
         DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
-      simpa [ambientFun, Function.comp] using hrawDiffAt
+      simpa [ambientFun, Function.comp] using! hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
       (f := ambientFun) (x := x))).1 hcomp

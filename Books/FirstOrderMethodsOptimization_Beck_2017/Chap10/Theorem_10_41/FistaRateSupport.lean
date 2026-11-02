@@ -387,7 +387,7 @@ private theorem fistaAcceptedProxGapReal
   have hxPlus :
       xPlus ∈ effective_domain g := by
     -- The prox-gradient step at the real base point always lands in `effective_domain g`.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (prox_grad_step_mem_effective_domain_g (f := f.toEReal) (g := g) yI Lbar)
   have haccepts' :
       proximal_gradient_backtracking_B2_accepts f.toEReal g Lbar yI := by
@@ -402,7 +402,7 @@ private theorem fistaAcceptedProxGapReal
         composite_model_objective f.toEReal g xPoint -
           composite_model_objective f.toEReal g xPlus := by
     -- Apply the fundamental prox-gradient inequality at the accepted point.
-    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using
+    simpa [xPlus, yI, IsFastProximalGradientProblem.proxPoint] using!
       (fundamental_prox_grad_inequality
         (f := f.toEReal) (g := g) xPoint yI Lbar haccepts')
   have hxPoint_f :

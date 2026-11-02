@@ -228,16 +228,16 @@ theorem moreau_envelope_separableSum_eq_sum
     have hsep_bot : PiLp.separableSum f z = ⊥ := by
       -- Put the bad coordinate into the product point; one `⊥` summand forces the whole sum to `⊥`.
       rw [PiLp.separableSum_apply]
-      simpa [z, hu] using
+      simpa [z, hu] using!
         (WithBot.sum_eq_bot_iff (s := Finset.univ) (f := fun j ↦ f j (z j))).2
-          ⟨i, by simp, by simpa [z] using hu⟩
+          ⟨i, by simp, by simpa [z] using! hu⟩
     have hsep_bot_exists : ∃ z : PiLp (2 : ENNReal) E, PiLp.separableSum f z = ⊥ := ⟨z, hsep_bot⟩
     have hlhs_bot : M[μ, PiLp.separableSum f] x = ⊥ := by
       exact moreau_envelope_eq_bot_of_exists_eq_bot hsep_bot_exists μ x
     have hcoord_bot : M[μ, f i] (x i) = ⊥ := by
       exact moreau_envelope_eq_bot_of_exists_eq_bot ⟨u, hu⟩ μ (x i)
     have hrhs_bot : (∑ j, M[μ, f j] (x j)) = ⊥ := by
-      simpa using
+      simpa using!
         (WithBot.sum_eq_bot_iff (s := Finset.univ) (f := fun j ↦ M[μ, f j] (x j))).2
           ⟨i, by simp, hcoord_bot⟩
     rw [hlhs_bot, hrhs_bot]
@@ -256,7 +256,7 @@ theorem moreau_envelope_separableSum_eq_sum
       rcases hdom i with ⟨u, hu_dom⟩
       refine ⟨u, ?_⟩
       -- The domain witness gives a finite function value, and the quadratic term is always finite.
-      simpa [G] using
+      simpa [G] using!
         EReal.add_lt_top (lt_top_iff_ne_top.mp hu_dom) (EReal.coe_ne_top _)
     let e : ((i : ι) → E i) ≃ PiLp (2 : ENNReal) E :=
       (WithLp.equiv 2 ((i : ι) → E i)).symm

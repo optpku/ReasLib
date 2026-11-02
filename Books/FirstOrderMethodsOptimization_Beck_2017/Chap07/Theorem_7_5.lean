@@ -159,9 +159,9 @@ theorem squared_tail_antitone_rectangularProfile (x : Fin (min m n) → ℝ)
     · have hxj : 0 ≤ x ⟨j.1, hj⟩ := hx_nonneg _
       have hle : x ⟨j.1, hj⟩ ≤ x ⟨i.1, hi⟩ := hx_antitone (by simpa using hij)
       have hsquare : x ⟨j.1, hj⟩ ^ 2 ≤ x ⟨i.1, hi⟩ ^ 2 := pow_le_pow_left₀ hxj hle 2
-      simpa only [hi, hj] using hsquare
+      simpa only [hi, hj] using! hsquare
     · have hxi : 0 ≤ x ⟨i.1, hi⟩ := hx_nonneg _
-      simpa only [hi, hj] using sq_nonneg (x ⟨i.1, hi⟩)
+      simpa only [hi, hj] using! sq_nonneg (x ⟨i.1, hi⟩)
   · have hj : ¬ j.1 < min m n := by
       intro hj
       exact hi (lt_of_le_of_lt (show i.1 ≤ j.1 by simpa using hij) hj)
@@ -181,7 +181,7 @@ theorem diagonal_eigenvalues_zero_indexed_eq_rectangularProfile
   have hcast_anti :
       Antitone (fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j)) := by
     -- Transport antitonicity across the standard `Fin.cast` reindexing.
-    simpa using hy.comp_monotone
+    simpa using! hy.comp_monotone
       (show Monotone (fun j : Fin (Fintype.card (Fin n)) ↦ Fin.cast (by simp) j) by
         intro a b hab
         simpa using hab)
@@ -315,7 +315,7 @@ lemma function_descendingRearrangement_eq_descendingRearrangement
     simpa [Fin.univ_val_map] using hlist
   have htuple_multiset :
       Multiset.map (descendingRearrangement x) Finset.univ.val = Multiset.map x Finset.univ.val := by
-    simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using
+    simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using!
       (multiset_map_comp_perm x (Tuple.sort x * Fin.revPerm))
   exact antitone_eq_of_multiset_eq hfun_antitone (antitone_descendingRearrangement x)
     (hfun_multiset.trans htuple_multiset.symm)
@@ -773,7 +773,7 @@ theorem matrix_spectral_conjugate_formula
       -- The linear term improves under `|x|↓`, while `f` is unchanged by absolute permutation
       -- symmetry.
       rw [show f x = f xCanon by
-        simpa [xCanon] using hf.map_eq_abs_descendingRearrangement x]
+        simpa [xCanon] using! hf.map_eq_abs_descendingRearrangement x]
       simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
         add_le_add_left hdotE (-f xCanon)
     have htrace :

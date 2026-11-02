@@ -39,19 +39,19 @@ variable (i : ι) [ProperSpace (Ei i)]
 -- Local instance justification (proof-local temporary data): `hg_proper i` supplies the
 -- properness instance required by the existing class-based proximal and gradient-mapping API
 -- in this fixed-block section.
-local instance : IsProperExtendedRealFunction (g i) :=
+private abbrev blockPenaltyProper : IsProperExtendedRealFunction (g i) :=
   hg_proper i
 
 -- Local instance justification (proof-local temporary data): `hg_closed i` supplies the
 -- lower-semicontinuity Fact instance required by the existing class-based proximal and
 -- gradient-mapping API in this fixed-block section.
-local instance : Fact (LowerSemicontinuous (g i)) :=
+private abbrev blockPenaltyClosed : Fact (LowerSemicontinuous (g i)) :=
   ⟨hg_closed i⟩
 
 -- Local instance justification (proof-local temporary data): `hg_convex i` supplies the
 -- convexity Fact instance required by the existing class-based proximal and gradient-mapping
 -- API in this fixed-block section.
-local instance : Fact (is_convex_function (g i)) :=
+private abbrev blockPenaltyConvex : Fact (is_convex_function (g i)) :=
   ⟨hg_convex i⟩
 
 /-- Helper for Theorem 11.2: translating the block slice from the displacement variable `d`
@@ -71,14 +71,14 @@ lemma translated_block_coordinate_slice_hasGradientAt
         (block_coordinate_slice f x i)
         (InnerProductSpace.toDualMap ℝ (Ei i) (block_gradient i x))
         (x i - x i) := by
-    simpa using hblock.hasFDerivAt
-  simpa [Function.comp] using
+    convert! hblock.hasFDerivAt using 1 <;> simp
+  convert!
     (HasFDerivAt.comp
       (f := fun y : Ei i ↦ y - x i)
       (g := block_coordinate_slice f x i)
       (x := x i)
       houter
-      (hasFDerivAt_sub_const (x i)))
+      (hasFDerivAt_sub_const (x i))) using 1 <;> simp [Function.comp]
 
 /-- Helper for Theorem 11.2: the Chapter 11 one-block prox point is the unique proximal point of
 `(1 / L) g_i` at the forward block-gradient point. -/
@@ -180,7 +180,7 @@ lemma translated_gradient_mapping_eq_block_mapping
   -- Once both mappings are expanded as `L • (current point - prox point)`, the prox-point bridge
   -- makes the residuals coincide.
   rw [prox_gradient_mapping_apply, gradient_mapping_apply]
-  simpa [block_partial_gradient_mapping_def] using
+  simpa [block_partial_gradient_mapping_def, interior_effective_domain_point_of_real] using!
     congrArg
       (fun z : Ei i ↦ (L : ℝ) • (x i - z))
       (translated_prox_point_eq_block_prox_point
@@ -504,7 +504,7 @@ lemma block_partial_gradient_mapping_quadratic_bound
       (one_div_nonneg.mpr (le_of_lt L₂.2))
   have hmul := mul_le_mul_of_nonneg_left hcs hcoeff_nonneg
   exact le_trans hcore <| by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+    simpa [G₁, G₂, mul_assoc, mul_left_comm, mul_comm] using! hmul
 
 /-- Helper for Theorem 11.2: the quadratic bound forces both monotonicity of
 `‖G_L^i(x)‖` and antitonicity of `‖G_L^i(x)‖ / L` in the block stepsize. -/

@@ -21,6 +21,7 @@ section Section03
 lemma lemma_3_3_1 {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc a b)) :
     ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M := by
+  have _ := hle
   simpa only [Real.norm_eq_abs] using isCompact_Icc.exists_bound_of_continuousOn hf
 
 /-- Helper lemma for Theorem 3.3.2: a continuous function reaches its minimum on `[a, b]`. -/
@@ -150,7 +151,7 @@ lemma example_3_3_5 :
     have h :=
         (continuousOn_id : ContinuousOn (fun x : ℝ => x) (Set.Ioi (0 : ℝ)))
     have hne : ∀ x ∈ Set.Ioi (0 : ℝ), x ≠ 0 := fun x hx => ne_of_gt hx
-    simpa [one_div] using h.inv₀ hne
+    simpa only [one_div] using! h.inv₀ hne
   have hsubset : Set.Ioo (0 : ℝ) 1 ⊆ Set.Ioi (0 : ℝ) := by
     intro x hx
     exact hx.1
@@ -226,8 +227,7 @@ lemma example_3_3_5 :
       have h := (continuous_id : Continuous fun x : ℝ => x)
       have hne : ((fun x : ℝ => x) 1) ≠ 0 := by simp
       have hcont := h.continuousAt.inv₀ hne
-      convert hcont using 1
-      · simp [one_div]
+      simpa only [one_div] using! hcont
     intro ε hε
     obtain ⟨δ, hδ_pos, hδ⟩ :=
         (Metric.continuousAt_iff).1 hcontAt ε hε
@@ -350,8 +350,8 @@ lemma example_3_3_9 :
     have : 0 < (223 : ℝ) / 512 := by norm_num
     simp [hf_fifteen_eighths_val]
   have hcont_fun : Continuous fun x : ℝ => f x := by
-    have h₁ : Continuous fun x : ℝ => x ^ 3 := by simpa using (continuous_id.pow 3)
-    have h₂ : Continuous fun x : ℝ => x ^ 2 := by simpa using (continuous_id.pow 2)
+    have h₁ : Continuous fun x : ℝ => x ^ 3 := by exact continuous_id.pow 3
+    have h₂ : Continuous fun x : ℝ => x ^ 2 := by exact continuous_id.pow 2
     have hterm : Continuous fun x : ℝ => 2 * x ^ 2 := continuous_const.mul h₂
     have hsub : Continuous fun x : ℝ => x ^ 3 - 2 * x ^ 2 := h₁.sub hterm
     have hadd : Continuous fun x : ℝ => (x ^ 3 - 2 * x ^ 2) + x := hsub.add continuous_id

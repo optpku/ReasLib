@@ -119,9 +119,9 @@ theorem squared_tail_antitone (x : Fin (min m n) → ℝ)
     · have hxj : 0 ≤ x ⟨j.1, hj⟩ := hx_nonneg _
       have hle : x ⟨j.1, hj⟩ ≤ x ⟨i.1, hi⟩ := hx_antitone (by simpa using hij)
       have hsquare : x ⟨j.1, hj⟩ ^ 2 ≤ x ⟨i.1, hi⟩ ^ 2 := pow_le_pow_left₀ hxj hle 2
-      simpa only [hi, hj] using hsquare
+      simpa only [hi, hj] using! hsquare
     · have hxi : 0 ≤ x ⟨i.1, hi⟩ := hx_nonneg _
-      simpa only [hi, hj] using sq_nonneg (x ⟨i.1, hi⟩)
+      simpa only [hi, hj] using! sq_nonneg (x ⟨i.1, hi⟩)
   · have hj : ¬ j.1 < min m n := by
       intro hj
       exact hi (lt_of_le_of_lt (show i.1 ≤ j.1 by simpa using hij) hj)
@@ -140,7 +140,7 @@ theorem diagonal_eigenvalues_zero_indexed_eq (y : Fin n → ℝ) (hy : Antitone 
   have hcast_anti :
       Antitone (fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j)) := by
     -- Transport antitonicity across the standard `Fin.cast` reindexing.
-    simpa using hy.comp_monotone
+    simpa using! hy.comp_monotone
       (show Monotone (fun j : Fin (Fintype.card (Fin n)) ↦ Fin.cast (by simp) j) by
         intro a b hab
         simpa using hab)

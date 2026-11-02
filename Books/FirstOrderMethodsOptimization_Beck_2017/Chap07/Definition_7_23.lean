@@ -66,7 +66,7 @@ private theorem diagonal_eigenvalues_zero_indexed (x : Fin n → ℝ) :
   have hcast_anti :
       Antitone (fun j : Fin (Fintype.card (Fin n)) ↦ x↓ (Fin.cast (by simp) j)) := by
     -- Transport the antitonicity of `x↓` across the order-preserving `Fin.cast`.
-    simpa using (antitone_descendingRearrangement x).comp_monotone
+    simpa using! (antitone_descendingRearrangement x).comp_monotone
       (show Monotone (fun j : Fin (Fintype.card (Fin n)) ↦ Fin.cast (by simp) j) by
         intro a b hab
         simpa using hab)
@@ -115,7 +115,7 @@ private theorem symmetricEigenvalues_descendingDiagonalMatrix_eq_comp_perm (x : 
 private theorem descendingRearrangement_idem (x : Fin n → ℝ) : (x↓)↓ = x↓ := by
   -- The first rearrangement already differs from `x` only by a permutation, so sorting again does
   -- nothing.
-  simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using
+  simpa [descendingRearrangement, Function.comp_assoc, Equiv.Perm.coe_mul] using!
     (descendingRearrangement_comp_perm x (Tuple.sort x * Fin.revPerm))
 
 -- Proof sketch: unpack the factorization witness, transport the `ne_bot` and nonempty effective

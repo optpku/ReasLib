@@ -251,7 +251,7 @@ lemma convexLinearizationDefect_nonneg
   have hφ_convex :
       ConvexOn ℝ (line ⁻¹' effective_domain f) φ := by
     -- Restrict the convex real-valued model of `f` to the segment from `y` to `xPoint`.
-    simpa [φ, line] using hconv.comp_affineMap line
+    simpa only [φ, Function.comp_def] using! hconv.comp_affineMap line
   have hφ_zero :
       (0 : ℝ) ∈ line ⁻¹' effective_domain f := by
     simpa [line] using interior_subset y.2
@@ -276,7 +276,7 @@ lemma convexLinearizationDefect_nonneg
         simpa [line] using
           (show HasDerivAt (AffineMap.lineMap (y : E) xPoint) (xPoint - (y : E)) (0 : ℝ) from
             AffineMap.hasDerivAt_lineMap)
-      simpa [φ, line] using HasFDerivAt.comp_hasDerivAt 0 hbase hline
+      exact HasFDerivAt.comp_hasDerivAt 0 hbase hline
     have hgrad :
         fderiv ℝ (fun z ↦ (f z).toReal) (y : E) (xPoint - (y : E)) =
           inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (xPoint - (y : E)) := by
@@ -285,7 +285,8 @@ lemma convexLinearizationDefect_nonneg
             fderiv ℝ (fun z ↦ (f z).toReal) (y : E) (xPoint - (y : E)) =
               inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (xPoint - (y : E)) from
           HasGradientAt.fderiv_apply hyDiff.hasGradientAt)
-    simpa [hgrad] using hcomp
+    rw [hgrad] at hcomp
+    exact hcomp
   have hsupport :
       inner ℝ (∇ (fun z ↦ (f z).toReal) (y : E)) (xPoint - (y : E)) ≤
         (f xPoint).toReal - (f (y : E)).toReal := by
@@ -376,7 +377,7 @@ lemma proximalGradientOneStepGapDivLeDistSqDrop
             ((L n : ℝ) / 2) * ‖xStar - x n‖ ^ (2 : ℕ) : ℝ)) : EReal) +
           ℓ[f, xStar, xn] := by
     -- Specialize Theorem 10.16 at the optimizer `xStar` and the current iterate `x^n`.
-    simpa [xn, proximal_gradient_trajectory_succ_eq_operator htraj n] using
+    simpa [xn, proximal_gradient_trajectory_succ_eq_operator htraj n] using!
       (fundamental_prox_grad_inequality
         (f := f)
         (g := g)

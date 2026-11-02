@@ -39,7 +39,7 @@ space. -/
     ((WithLp.linearEquiv (1 : ENNReal) ℝ (ι → ℝ)).symm.toLinearMap).comp
       ((WithLp.linearEquiv (2 : ENNReal) ℝ (ι → ℝ)).toLinearMap)
   have hconv : ConvexOn ℝ Set.univ (fun y : E ↦ ‖l1Map y‖) := by
-    simpa using convexOn_univ_norm.comp_linearMap l1Map
+    simpa using! convexOn_univ_norm.comp_linearMap l1Map
   simpa [EuclideanSpace.l1Norm, l1Map] using hconv
 
 /-- On the nonnegative branch relevant for Example 6.38, the chapter owner

@@ -123,8 +123,8 @@ lemma exists_affine_minorant_of_proper_closed_convex
     rw [hy_val]
     simpa [l, c, EReal.coe_add] using hcoe
 
-  /-- Helper for Theorem 6.55: the Moreau penalized objective is uniformly bounded below once `f`
-  has a global affine minorant. -/
+/-- Helper for Theorem 6.55: the Moreau penalized objective is uniformly bounded below once `f`
+has a global affine minorant. -/
 lemma moreau_penalized_objective_bounded_below
     (f : E → EReal) (μ : PosReal) (x : E) (l : E →L[ℝ] ℝ) (c : ℝ)
     (hminor : ∀ y, ((l y + c : ℝ) : EReal) ≤ f y) :
@@ -162,8 +162,8 @@ lemma moreau_penalized_objective_bounded_below
     simpa [p, add_comm] using add_le_add_right (hminor y) p
   simpa [r, s, p, EReal.coe_add, add_assoc, add_left_comm, add_comm] using hcoe.trans hminor_add
 
-  /-- Helper for Theorem 6.55: properness gives an explicit finite upper bound on the Moreau
-  envelope. -/
+/-- Helper for Theorem 6.55: properness gives an explicit finite upper bound on the Moreau
+envelope. -/
 lemma moreau_envelope_ne_top_of_proper
     (f : E → EReal) (μ : PosReal) (hf_proper : IsProperExtendedRealFunction f) (x : E) :
     M[μ, f] x ≠ ⊤ := by
@@ -187,8 +187,8 @@ lemma moreau_envelope_ne_top_of_proper
   rw [htop] at hupper
   exact EReal.coe_ne_top r (top_le_iff.mp hupper)
 
-  /-- Helper for Theorem 6.55: the affine minorant and the quadratic penalty give a finite lower
-  bound on the Moreau envelope. -/
+/-- Helper for Theorem 6.55: the affine minorant and the quadratic penalty give a finite lower
+bound on the Moreau envelope. -/
 lemma moreau_envelope_ne_bot_of_proper_closed_convex
     (f : E → EReal) (μ : PosReal) (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) (x : E) :
@@ -239,7 +239,7 @@ theorem moreau_envelope_is_convex_of_convex
     positivity
   have hkernel : ConvexOn ℝ Set.univ (fun x : E ↦ (1 / (2 * (μ : ℝ))) * ‖x‖ ^ (2 : ℕ)) := by
     simpa using hnorm_sq.smul hcoeff
-  convert infimal_convolution_is_convex f
+  convert! infimal_convolution_is_convex f
       (fun x : E ↦ (1 / (2 * (μ : ℝ))) * ‖x‖ ^ (2 : ℕ)) hf_convex hkernel using 1
 
 -- Proof sketch: unfold Definition 6.7 as `M[μ, f] = f □ ω(μ)`. The kernel `ω(μ)` is a

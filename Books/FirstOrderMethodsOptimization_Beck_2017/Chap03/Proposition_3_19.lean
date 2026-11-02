@@ -39,7 +39,7 @@ private theorem l1Norm_convexOn : ConvexOn ℝ Set.univ (fun y : Em ↦ ‖y‖�
       ((WithLp.linearEquiv (2 : ENNReal) ℝ (Fin m → ℝ)).toLinearMap)
   have hconv : ConvexOn ℝ Set.univ (fun y : Em ↦ ‖l1Map y‖) := by
     -- The norm of any linear image is convex.
-    simpa using convexOn_univ_norm.comp_linearMap l1Map
+    simpa using! convexOn_univ_norm.comp_linearMap l1Map
   -- Unfolding `l1Map` recovers the Euclidean `ℓ₁` norm.
   simpa [EuclideanSpace.l1Norm, l1Map] using hconv
 
@@ -73,7 +73,7 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferential
         A.toEuclideanLin.dualMap ''
           ∂ (fun y : Em ↦ (((‖y‖₁ : ℝ)) : EReal))(A.toEuclideanLin x + b) := by
     -- Apply the owner affine chain rule once to the residual map `y ↦ A y + b`.
-    simpa [φ, g, EuclideanSpace.l1Norm_eq_sum_abs, Function.toEReal] using
+    simpa [φ, g, EuclideanSpace.l1Norm_eq_sum_abs, Function.toEReal] using!
       (subdifferential_precompose_affineMap_eq
         g.toEReal φ x
         (Function.toEReal_isConvexFunction l1Norm_convexOn)

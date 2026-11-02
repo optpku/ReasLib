@@ -115,7 +115,7 @@ theorem hasDerivativeInSeveralVariablesAt_coordinateSquare_at_one_two
             (EuclideanSpace.equiv (Fin 2) ℝ).symm (fun i : Fin 2 => (x i) ^ (2 : ℕ)))
           ((EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearMap.comp (ContinuousLinearMap.pi φ'))
           (x₀ : EuclideanSpace ℝ (Fin 2)) := by
-        simpa [Function.comp] using hsymm.comp (x₀ : EuclideanSpace ℝ (Fin 2)) hφ
+        simpa [Function.comp] using! hsymm.comp (x₀ : EuclideanSpace ℝ (Fin 2)) hφ
       have hCoeff0 : (2 : ℝ) * (x₀ : EuclideanSpace ℝ (Fin 2)) 0 = 2 := by nlinarith [hx₀₀]
       have hCoeff1 : (2 : ℝ) * (x₀ : EuclideanSpace ℝ (Fin 2)) 1 = 4 := by nlinarith [hx₀₁]
       have hLext :
@@ -125,7 +125,7 @@ theorem hasDerivativeInSeveralVariablesAt_coordinateSquare_at_one_two
         fin_cases i
         · simp [φ', hL₀, hCoeff0]
         · simp [φ', hL₁, hCoeff1]
-      simpa [hLext] using hDerivM
+      simpa [hLext] using! hDerivM
     exact hFDeriv.hasFDerivWithinAt
 
 /- Lemma 6.5 (Uniqueness of derivatives): if `x₀` is an interior point of

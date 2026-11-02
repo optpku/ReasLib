@@ -39,7 +39,7 @@ theorem source0_euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdiff
         A.toEuclideanLin.dualMap ''
           ∂ (fun y : Em ↦ (((‖y‖₁ : ℝ)) : EReal))(A.toEuclideanLin x + b) := by
     -- Apply the owner affine chain rule once to the residual map `y ↦ A y + b`.
-    simpa [φ, g, EuclideanSpace.l1Norm_eq_sum_abs, Function.toEReal] using
+    simpa [φ, g, EuclideanSpace.l1Norm_eq_sum_abs, Function.toEReal] using!
       (subdifferential_precompose_affineMap_eq
         g.toEReal φ x
         (Function.toEReal_isConvexFunction (target_private% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_19.0.l1Norm_convexOn"))

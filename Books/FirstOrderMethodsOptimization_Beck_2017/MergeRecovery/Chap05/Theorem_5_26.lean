@@ -51,7 +51,7 @@ private lemma existsUniqueIsMaxOn_affineMinus_of_proper_closed_strongConvexOn
     simp [linearPart]
   have hlinear_closed : LowerSemicontinuous linearPart := by
     -- Continuity of the linear functional gives lower semicontinuity after the `toEReal` lift.
-    simpa [linearPart] using
+    simpa [linearPart] using!
       Function.toEReal_lowerSemicontinuous_of_continuous (-y).continuous
   have hlinear_convex : is_convex_function linearPart := by
     -- A linear functional remains convex after negation and the `toEReal` coercion.
@@ -66,7 +66,7 @@ private lemma existsUniqueIsMaxOn_affineMinus_of_proper_closed_strongConvexOn
       exact EReal.continuousAt_add
         (.inl (EReal.coe_ne_top (-y x)))
         (.inl (hlinear_ne_bot x))
-    simpa [φ, Pi.add_apply] using hsum_closed
+    simpa [φ, Pi.add_apply] using! hsum_closed
   have hφ_strong : is_strongly_convex_function φ σ := by
     -- Adding a convex finite affine term preserves the strong-convexity modulus.
     have hsum_strong :
@@ -295,7 +295,7 @@ theorem source0_conjugate_function_finite_of_proper_closed_strongConvexOn
     simp [linearPart]
   have hlinear_closed : LowerSemicontinuous linearPart := by
     -- The affine perturbation term is continuous after the canonical `toEReal` lift.
-    simpa [linearPart] using
+    simpa [linearPart] using!
       Function.toEReal_lowerSemicontinuous_of_continuous (-y).continuous
   have hlinear_convex : is_convex_function linearPart := by
     -- A linear functional remains convex after negation and the `toEReal` lift.
@@ -310,7 +310,7 @@ theorem source0_conjugate_function_finite_of_proper_closed_strongConvexOn
       exact EReal.continuousAt_add
         (.inl (EReal.coe_ne_top (-y x)))
         (.inl (hlinear_ne_bot x))
-    simpa [φ, Pi.add_apply] using hsum_closed
+    simpa [φ, Pi.add_apply] using! hsum_closed
   have hφ_strong : is_strongly_convex_function φ σ := by
     -- Adding a convex finite affine term preserves the strong-convexity modulus.
     have hsum_strong :

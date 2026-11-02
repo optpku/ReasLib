@@ -41,7 +41,7 @@ private theorem one_le_ofReal_of_two_le (hp : 2 ≤ p) : 1 ≤ ENNReal.ofReal p 
 
 /-- Helper for Proposition 5.5: package `one_le_ofReal_of_two_le` as the `Fact` instance used by
 the canonical `WithLp` owner. -/
-private instance factOneLeOfRealOfTwoLe (hp : 2 ≤ p) : Fact (1 ≤ ENNReal.ofReal p) :=
+private def factOneLeOfRealOfTwoLe (hp : 2 ≤ p) : Fact (1 ≤ ENNReal.ofReal p) :=
   ⟨one_le_ofReal_of_two_le hp⟩
 
 /-- Helper for Proposition 5.5: the canonical `p = 2` exponent satisfies the `WithLp`
@@ -56,7 +56,7 @@ private theorem hasGradientAt_halfSquaredNorm {F : Type*}
     HasGradientAt (fun y : F ↦ ‖y‖ ^ (2 : ℕ) / 2) x x := by
   -- Differentiate `‖y‖²` and absorb the factor `1 / 2` into the derivative.
   rw [hasGradientAt_iff_hasFDerivAt]
-  convert (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (1 / 2 : ℝ) using 1
+  convert! (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (1 / 2 : ℝ) using 1
   · ext y
     simp [div_eq_mul_inv, mul_comm]
   · ext y
@@ -112,7 +112,7 @@ private theorem halfSquaredLpNorm_two_isLSmooth :
           (fun y : WithLp (ENNReal.ofReal (2 : ℝ)) (Fin n → ℝ) ↦ ‖y‖ ^ (2 : ℕ) / 2)
           Set.univ 1 :=
       halfSquaredNorm_withLpExponentEqTwo_isLSmooth (n := n) (q := ENNReal.ofReal (2 : ℝ)) htwo
-    simpa [halfSquaredLpNorm] using hsmooth
+    simpa [halfSquaredLpNorm] using! hsmooth
 
 /-- Helper for Proposition 5.5: the canonical coordinate duality vector for the half-squared
 `ℓ_p` norm, with the singular `x = 0` branch built into the definition. -/
@@ -535,11 +535,11 @@ private theorem hasDerivAt_sign_mul_absRpow [Fact (1 ≤ ENNReal.ofReal p)]
         filter_upwards [Iio_mem_nhds ht_neg] with u hu
         simp [Real.sign_of_neg hu, abs_of_neg (show u < 0 from hu)]
       have hneg_id : HasDerivAt (fun u : ℝ ↦ -u) (-1) t := by
-        simpa using (hasDerivAt_id t).neg
+        simpa using! (hasDerivAt_id t).neg
       have hpow :
           HasDerivAt (fun u : ℝ ↦ (-u) ^ (p - 1))
             (((p - 1) * (-t) ^ ((p - 1) - 1)) * (-1)) t := by
-        simpa [Function.comp] using
+        simpa [Function.comp] using!
           (Real.hasDerivAt_rpow_const (x := -t) (p := p - 1)
             (Or.inl (neg_ne_zero.mpr ht))).comp t hneg_id
       have hpow' :
@@ -550,7 +550,7 @@ private theorem hasDerivAt_sign_mul_absRpow [Fact (1 ≤ ENNReal.ofReal p)]
       have hmodel' :
           HasDerivAt (fun u : ℝ ↦ -((-u) ^ (p - 1)))
             (-(((p - 1) * (-t) ^ (p - 2)) * (-1))) t := by
-        simpa using hpow'.neg
+        simpa using! hpow'.neg
       have hmodel :
           HasDerivAt (fun u : ℝ ↦ -((-u) ^ (p - 1)))
             ((p - 1) * |t| ^ (p - 2)) t := by
@@ -970,7 +970,7 @@ private theorem halfSquaredLpNorm_hasFDerivAt_nonzero [Fact (1 ≤ ENNReal.ofRea
           ((ContinuousLinearMap.toSpanSingleton ℝ
               (p * |x.ofLp i| ^ (p - 2) * x.ofLp i)).comp
             (PiLp.proj (ENNReal.ofReal p) (fun _ : Fin n ↦ ℝ) i : E →L[ℝ] ℝ)) x := by
-      simpa [Function.comp] using hcoord_i_raw
+      simpa [Function.comp] using! hcoord_i_raw
     have hproj_eq :
         ((ContinuousLinearMap.toSpanSingleton ℝ
             (p * |x.ofLp i| ^ (p - 2) * x.ofLp i)).comp
@@ -990,7 +990,7 @@ private theorem halfSquaredLpNorm_hasFDerivAt_nonzero [Fact (1 ≤ ENNReal.ofRea
       HasFDerivAt (fun z : E ↦ (1 / 2 : ℝ) * (sumAbsP z) ^ (2 / p))
         (((1 / 2 : ℝ) * ((2 / p) * (sumAbsP x) ^ (2 / p - 1))) • derivSum) x := by
     -- Scale the chain-rule result by the constant factor `1 / 2`.
-    simpa [smul_smul, mul_comm, mul_left_comm, mul_assoc, smul_eq_mul] using
+    simpa [smul_smul, mul_comm, mul_left_comm, mul_assoc, smul_eq_mul] using!
       hpow.const_smul (1 / 2 : ℝ)
   have hfun :
       halfSquaredLpNorm n p = fun z : E ↦ (1 / 2 : ℝ) * (sumAbsP z) ^ (2 / p) := by
@@ -1067,7 +1067,7 @@ private theorem halfSquaredLpNorm_hasFDerivAt [Fact (1 ≤ ENNReal.ofReal p)]
         ext z
         simp [lpPairingDual_apply]
       rw [hpairing_zero]
-      simpa [halfSquaredLpNorm] using (halfSquaredNorm_hasFDerivAt_zero (F := E))
+      simpa [halfSquaredLpNorm] using! (halfSquaredNorm_hasFDerivAt_zero (F := E))
     · -- The nonzero branch is isolated so the remaining blocker is exactly the
       -- coordinate-chain-rule computation, not a mixed singular/non-singular proof.
       exact halfSquaredLpNorm_hasFDerivAt_nonzero (n := n) (hp_gt := hp_gt) x hx
@@ -1146,7 +1146,7 @@ private theorem halfSquaredLpNormDualVector_pairing_hasDerivAt_line_nonzero
       HasDerivAt (fun u : ℝ ↦ z u i) (d i) t := by
     -- Evaluate the affine-segment derivative on a single coordinate before applying the scalar
     -- one-variable derivative formulas.
-    simpa [z, d] using
+    simpa [z, d] using!
       HasFDerivAt.comp_hasDerivAt t
         (PiLp.hasFDerivAt_apply (ENNReal.ofReal p) (z t) i)
         hline
@@ -1161,7 +1161,7 @@ private theorem halfSquaredLpNormDualVector_pairing_hasDerivAt_line_nonzero
           (∑ i : Fin n, (p * |zt i| ^ (p - 2) * zt i) * d i) t := by
       refine HasDerivAt.fun_sum (u := Finset.univ) ?_
       intro i hi
-      simpa [zt, mul_assoc, mul_left_comm, mul_comm] using
+      simpa [zt, mul_assoc, mul_left_comm, mul_comm] using!
         ((hasDerivAt_abs_rpow (zt i) hp_one).comp t (hcoord_apply i))
     convert hsum_raw using 1
     rw [Finset.mul_sum]
@@ -1401,7 +1401,7 @@ private theorem halfSquaredLpNormDualVector_pairing_hasDerivAt_line_nonzero
         (p - 1) * A + (2 - p) * B * C =
           halfSquaredLpNormDualVectorPairingLineDerivExpr (p := p) x y s t := by
       simp [A, B, C, halfSquaredLpNormDualVectorPairingLineDerivExpr, z, zt, ξ, d]
-    convert hcoef.mul hnum using 1
+    convert! hcoef.mul hnum using 1
     rw [hcoef_val, hpairing_sum, hquadratic_sum]
     calc
       halfSquaredLpNormDualVectorPairingLineDerivExpr (p := p) x y s t

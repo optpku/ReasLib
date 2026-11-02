@@ -33,11 +33,12 @@ theorem is_l_smooth_on_fderiv_descent {L : NNReal} {D : Set E} {f : E → ℝ}
       ∀ ⦃t : ℝ⦄, t ∈ Set.Icc (0 : ℝ) 1 →
         HasDerivAt φ (fderiv ℝ f (AffineMap.lineMap x y t) (y - x)) t := by
     intro t ht
-    simpa [φ] using
+    convert!
       HasFDerivAt.comp_hasDerivAt t
         ((hdiff _ (hline_mem ht)).hasFDerivAt)
         (show HasDerivAt (AffineMap.lineMap x y) (y - x) t from
-          AffineMap.hasDerivAt_lineMap)
+          AffineMap.hasDerivAt_lineMap) using 1 <;>
+      simp [φ, Function.comp_def]
   have hφ_cont : ContinuousOn φ (Set.Icc (0 : ℝ) 1) := by
     intro t ht
     exact (hφ_deriv ht).continuousAt.continuousWithinAt
@@ -51,8 +52,8 @@ theorem is_l_smooth_on_fderiv_descent {L : NNReal} {D : Set E} {f : E → ℝ}
           ((L : ℝ) * t * s) t := by
       simpa [pow_two, two_mul, mul_assoc, mul_left_comm, mul_comm] using
         (((hasDerivAt_pow 2 t).const_mul ((L : ℝ) / 2)).mul_const s)
-    convert ((hasDerivAt_const t (f x)).add hlin).add hquad using 1
-    · simp [a0, s, add_comm]
+    convert! ((hasDerivAt_const t (f x)).add hlin).add hquad using 1 <;>
+      simp [B]
   have hB_cont : ContinuousOn B (Set.Icc (0 : ℝ) 1) := by
     intro t ht
     exact (hB_deriv t).continuousAt.continuousWithinAt
@@ -140,8 +141,9 @@ theorem is_l_smooth_on_descent_lemma {L : NNReal} {D : Set E} {f : E → ℝ}
     f y ≤
       f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ) := by
   have hx_diff : DifferentiableAt ℝ f x := hf.1 x hx
-  simpa [HasGradientAt.fderiv_apply hx_diff.hasGradientAt, norm_sub_rev] using
-    (is_l_smooth_on_fderiv_descent hD hf hx hy)
+  have h := is_l_smooth_on_fderiv_descent hD hf hx hy
+  rw [HasGradientAt.fderiv_apply hx_diff.hasGradientAt, norm_sub_rev] at h
+  exact h
 
 /-- Global companion to Lemma 5.7: on `Set.univ`, `L`-smoothness gives the quadratic upper model
 with the ambient gradient field. -/

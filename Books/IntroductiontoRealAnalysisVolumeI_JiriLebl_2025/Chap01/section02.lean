@@ -184,16 +184,16 @@ theorem sup_inf_arithmetic {A : Set ℝ} (hA : A.Nonempty) :
     exact le_antisymm h_le h_ge
   · intro x hx hAub
     have h := Real.sSup_smul_of_nonneg hx.le A
-    simpa [smul_eq_mul] using h
+    simpa [smul_eq_mul] using! h
   · intro x hx hAlb
     have h := Real.sInf_smul_of_nonneg hx.le A
-    simpa [smul_eq_mul] using h
+    simpa [smul_eq_mul] using! h
   · intro x hx hAlb
     have h := Real.sSup_smul_of_nonpos hx.le A
-    simpa [smul_eq_mul] using h
+    simpa [smul_eq_mul] using! h
   · intro x hx hAub
     have h := Real.sInf_smul_of_nonpos hx.le A
-    simpa [smul_eq_mul] using h
+    simpa [smul_eq_mul] using! h
 
 /-- Proposition 1.2.7: If nonempty sets `A, B ⊆ ℝ` satisfy `x ≤ y` whenever
 `x ∈ A` and `y ∈ B`, then `A` is bounded above, `B` is bounded below, and

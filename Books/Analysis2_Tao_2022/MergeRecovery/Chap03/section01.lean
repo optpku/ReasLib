@@ -59,7 +59,7 @@ all `x0`. -/
 lemma helperForExample_3_1_1_continuousAt_quadraticMinusFour :
     ContinuousAt (fun x : Real => x^2 - 4) 1 := by
   have hcont : Continuous (fun x : Real => x^2 - 4) := by
-    simpa [pow_two] using
+    simpa [pow_two] using!
       (continuous_id.mul continuous_id).sub
         (continuous_const : Continuous fun _ : Real => (4 : Real))
   exact hcont.continuousAt

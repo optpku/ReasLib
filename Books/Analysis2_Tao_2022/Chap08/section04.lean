@@ -2,6 +2,7 @@ module
 
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
@@ -21,7 +22,7 @@ noncomputable def riemannIntegralOn (I : Set ℝ) (f : ℝ → ℝ) : ℝ :=
 lemma helperForProposition_8_13_integrableOn_of_riemann
     {I : Set ℝ} {f : ℝ → ℝ} (hriemann : TaoRiemannIntegrableOn I f) :
     MeasureTheory.IntegrableOn f I MeasureTheory.volume := by
-  simpa [TaoRiemannIntegrableOn] using hriemann
+  simpa [TaoRiemannIntegrableOn] using! hriemann
 
 /-- Helper for Proposition 8.13: a Riemann-integrable function is a.e.-measurable on `I`. -/
 lemma helperForProposition_8_13_aemeasurable_of_riemann

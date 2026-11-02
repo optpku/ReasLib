@@ -31,9 +31,9 @@ lemma lineMapDerivAtZero_eq_innerGradient
     AffineMap.hasDerivAt_lineMap (a := y) (b := x) (x := (0 : ℝ))
   have hderiv : HasDerivAt (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))
       (fderiv ℝ ω y (x - y)) 0 := by
-    simpa using HasFDerivAt.comp_hasDerivAt (0 : ℝ) hbase hline
+    convert! HasFDerivAt.comp_hasDerivAt (0 : ℝ) hbase hline using 1 <;> simp
   -- Rewrite the Fréchet derivative value through the gradient pairing.
-  simpa [inner_gradient_left (f := ω) (x := y) (y := x - y) hy_diff] using hderiv
+  simpa [inner_gradient_left (f := ω) (x := y) (y := x - y)] using hderiv
 
 /-- Helper for Text 9.1: a strictly convex function stays strictly convex when restricted to the
 affine segment joining two distinct points of its domain. -/
@@ -100,7 +100,7 @@ theorem bregmanDistance_nonneg_of_convexOn
   let φ : ℝ → ℝ := fun t ↦ ω (AffineMap.lineMap y x t)
   have hφ_convex_pre :
       ConvexOn ℝ ((AffineMap.lineMap y x) ⁻¹' D) φ := by
-    simpa [φ] using (hω.comp_affineMap (AffineMap.lineMap y x))
+    convert! (hω.comp_affineMap (AffineMap.lineMap y x)) using 1 <;> simp [φ]
   have hφ_convex : ConvexOn ℝ (Set.Icc (0 : ℝ) 1) φ := by
     refine hφ_convex_pre.subset ?_ (convex_Icc 0 1)
     intro t ht

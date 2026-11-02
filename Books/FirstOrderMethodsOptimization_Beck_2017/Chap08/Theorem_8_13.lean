@@ -453,7 +453,7 @@ theorem projected_subgradient_method_objective_tendsto_of_polyak_stepsize
     -- Nonnegativity lets us recover `gap n` from the square-root of `gap n^2`.
     have hsqrt_tendsto :
         Filter.Tendsto (fun n ↦ Real.sqrt (gap n ^ (2 : ℕ))) Filter.atTop (nhds 0) := by
-      simpa using Real.continuous_sqrt.continuousAt.tendsto.comp hsq_tendsto_zero
+      simpa using! Real.continuous_sqrt.continuousAt.tendsto.comp hsq_tendsto_zero
     have hEq : (fun n ↦ gap n) = fun n ↦ Real.sqrt (gap n ^ (2 : ℕ)) := by
       funext n
       exact hgap_eq_sqrt n

@@ -107,7 +107,7 @@ theorem sum_of_k_largest_constraint_set_closed (k : ℕ) :
   have hcoord : ∀ i : ι, Continuous fun y : E ↦ y i := by
     intro i
     -- Coordinate evaluation is continuous after transporting through `ofLp`.
-    simpa using
+    simpa using!
       (continuous_apply i).comp
         (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : ι ↦ ℝ))
   have hsumClosed : IsClosed ({y : E | (∑ i, y i) = k} : Set E) := by
@@ -280,7 +280,7 @@ private theorem ranked_coordinate_perm_injective (x : E) :
   have hget :
       ((ranked_coordinate_pairs x).map Prod.snd).get (ranked_coordinate_pairs_snd_pos x i) =
         ((ranked_coordinate_pairs x).map Prod.snd).get (ranked_coordinate_pairs_snd_pos x j) := by
-    simpa [ranked_coordinate_perm, ranked_coordinate_pairs_pos, List.get_eq_getElem] using hij
+    simpa [ranked_coordinate_perm, ranked_coordinate_pairs_pos, List.get_eq_getElem] using! hij
   have hij' : ranked_coordinate_pairs_snd_pos x i = ranked_coordinate_pairs_snd_pos x j :=
     hnodup.get_inj_iff.mp hget
   have hval : (i : ℕ) = j := by

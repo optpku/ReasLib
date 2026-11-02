@@ -135,7 +135,7 @@ theorem support_function_lp_unit_ball_eq_conjugate_lp_norm
   have hT_bdd : BddAbove T := by
     exact hS_compact.bddAbove_image
       (by
-        simpa [dotProduct_comm] using
+        simpa [dotProduct_comm] using!
           (((dotProductBilin ℝ ℝ y).toContinuousLinearMap.continuous).continuousOn :
             ContinuousOn (fun x : Fin n → ℝ ↦ ((dotProductBilin ℝ ℝ y) x : ℝ)) S))
   have himage :

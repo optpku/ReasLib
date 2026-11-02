@@ -178,7 +178,7 @@ lemma example_3_5_3 :
       have hx' := add_le_add_right hx (1 : ℝ)
       simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hx'
     have h_inv := tendsto_inv_atTop_zero.comp h_abs_add_one
-    simpa [one_div] using h_inv
+    simpa [one_div] using! h_inv
   · have h_abs : Tendsto (fun x : ℝ => |x|) atBot atTop := tendsto_abs_atBot_atTop
     have h_abs_add_one : Tendsto (fun x : ℝ => |x| + 1) atBot atTop := by
       refine Filter.tendsto_atTop.2 ?_
@@ -189,7 +189,7 @@ lemma example_3_5_3 :
       have hx' := add_le_add_right hx (1 : ℝ)
       simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hx'
     have h_inv := tendsto_inv_atTop_zero.comp h_abs_add_one
-    simpa [one_div] using h_inv
+    simpa [one_div] using! h_inv
 
 /- The affine sequence `n ↦ 2n + c` diverges to `∞`. -/
 lemma tendsto_linear_shift_atTop (c : ℝ) :
@@ -236,7 +236,7 @@ lemma sin_pi_two_n_add_half (n : ℕ) :
     have harg_eq :
         Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2) =
           Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2 := by
-      simpa [hpi] using
+      simpa [hpi] using!
         (mul_add Real.pi ((2 : ℝ) * (n : ℝ)) (1 / 2))
     exact congrArg Real.sin harg_eq
   calc
@@ -283,7 +283,7 @@ lemma sin_pi_two_n_add_three_halves (n : ℕ) :
     have hmul :
         Real.pi * (((2 : ℝ) * (n : ℝ) + 1) + 1 / 2) =
           Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2 := by
-      simpa [hpi] using
+      simpa [hpi] using!
         (mul_add Real.pi ((2 : ℝ) * (n : ℝ) + 1) (1 / 2))
     have harg_eq :
         Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2) =

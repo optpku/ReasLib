@@ -80,11 +80,11 @@ lemma fderiv_mem_subdifferentialAt_of_convexOn_univ
   · let φ : ℝ → ℝ := fun t ↦ f (AffineMap.lineMap x y t)
     have hφ_convex : ConvexOn ℝ Set.univ φ := by
       -- Restrict convexity of `f` to the line through `x` and `y`.
-      simpa [φ] using (hf_convex.comp_affineMap (AffineMap.lineMap x y))
+      simpa [φ] using! (hf_convex.comp_affineMap (AffineMap.lineMap x y))
     have hφ_deriv :
         HasDerivAt φ (fderiv ℝ f x (y - x)) 0 := by
       -- The derivative along the line is the Fréchet derivative applied to the displacement.
-      simpa [φ, AffineMap.lineMap_apply_zero] using
+      simpa [φ, AffineMap.lineMap_apply_zero] using!
         hdiff.hasFDerivAt.comp_hasDerivAt_of_eq
           0
           AffineMap.hasDerivAt_lineMap

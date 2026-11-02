@@ -28,7 +28,7 @@ theorem proposition_7_8
       (nhds ((MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)) (⋃ j, A j))) := by
   let _ := h_measurable
   have h_mono : Monotone A := monotone_nat_of_le_succ h_step
-  simpa [Function.comp] using
+  simpa [Function.comp] using!
     (MeasureTheory.tendsto_measure_iUnion_atTop
       (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))) h_mono)
 
@@ -63,7 +63,7 @@ theorem proposition_7_9
               (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
                 (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))) (A i) ≠ ⊤ :=
     ⟨0, ne_of_lt h_finite⟩
-  simpa [Function.comp] using
+  simpa [Function.comp] using!
     (MeasureTheory.tendsto_measure_iInter_atTop
       (μ := (MeasureTheory.volume.completion :
         MeasureTheory.Measure

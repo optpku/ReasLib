@@ -444,7 +444,7 @@ instance instIsStronglyConvexFunction [Fact (1 < p)] [Fact (p ≤ 2)] :
       ext x
       simp [Function.toEReal, effective_domain]
     rw [hdom]
-    simpa [Function.toEReal] using HalfSquaredLpNorm.isStronglyConvex (n := n) (p := p)
+    simpa [Function.toEReal] using! HalfSquaredLpNorm.isStronglyConvex (n := n) (p := p)
 
 end HalfSquaredLpNorm
 

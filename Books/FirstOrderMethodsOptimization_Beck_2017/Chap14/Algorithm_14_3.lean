@@ -91,7 +91,7 @@ variable {g : (i : Fin p) → Ei i → EReal}
 variable {xk xNext : (i : Fin p) → Ei i}
 
 /-- An Algorithm 14.3 composite step carries the standing composite-model assumptions. -/
-instance instIsAlternatingMinimizationCompositeModel
+theorem instIsAlternatingMinimizationCompositeModel
     (h : IsAlternatingMinimizationCompositeStep f g xk xNext) :
     IsAlternatingMinimizationCompositeModel f g :=
   h.toIsAlternatingMinimizationCompositeModel

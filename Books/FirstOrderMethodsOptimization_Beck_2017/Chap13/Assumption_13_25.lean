@@ -232,7 +232,7 @@ theorem optimal_value_eq_of_mem_constrained_problem_solutions
   have hglb :
       IsGLB (Set.range (composite_model_objective f (extendedIndicator C)))
         (composite_model_objective f (extendedIndicator C) xStar) := by
-    simpa using hxStar_min.isGLB (by simp : xStar ∈ (Set.univ : Set E))
+    simpa using! hxStar_min.isGLB (by simp : xStar ∈ (Set.univ : Set E))
   rw [generalized_conditional_gradient_optimal_value_eq_sInf]
   calc
     sInf (Set.range (composite_model_objective f (extendedIndicator C))) =
@@ -252,7 +252,7 @@ theorem optimal_value_isGLB
   have hxStar_data : xStar ∈ C ∧ IsMinOn f C xStar := by
     simpa using hxStar
   have hglb : IsGLB (f '' C) (f xStar) := by
-    simpa [Set.mem_image] using hxStar_data.2.isGLB hxStar_data.1
+    simpa [Set.mem_image] using! hxStar_data.2.isGLB hxStar_data.1
   rw [h.optimal_value_eq_of_mem_constrained_problem_solutions hxStar]
   exact hglb
 

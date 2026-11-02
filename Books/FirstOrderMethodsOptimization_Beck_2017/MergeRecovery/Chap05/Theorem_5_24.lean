@@ -179,14 +179,14 @@ lemma source0_existsEuclideanSubgradient_of_memSubdifferential
     have hw_dual : (((InnerProductSpace.toDualMap ℝ E w : StrongDual ℝ E) : Module.Dual ℝ E)) = g := by
       ext u
       have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
-      simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hu
+      simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using! hu
     simpa [hw_dual] using hg
   · -- The chosen Riesz vector reproduces the same pairing as the owner functional at each test
     -- vector.
     intro u
     have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
     simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply,
-      InnerProductSpace.toDualMap_apply_apply] using hu.symm
+      InnerProductSpace.toDualMap_apply_apply] using! hu.symm
 
 /- Helper for Theorem 5.24: on an interval where `φ` is finite and convex, every scalar
 Euclidean subgradient at an interior point is bounded above by the canonical right derivative. -/
@@ -305,7 +305,7 @@ lemma source0_euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_b
     have hyx_realE :
         (((f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) : ℝ) : EReal) ≤
           (((f x).toReal : ℝ) : EReal) := by
-      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hyx
+      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using! hyx
     have hyx_real' :
         (f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
       exact_mod_cast hyx_realE
@@ -504,7 +504,7 @@ lemma source0_euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
   have hy_dom : y ∈ effective_domain f := intrinsicInterior_subset hy
   have hφ_closed : LowerSemicontinuous φ := by
     -- Restrict the closed function `f` to the affine segment from `x` to `y`.
-    simpa [φ, Function.comp] using
+    simpa [φ, Function.comp] using!
       hf_closed.comp (AffineMap.lineMap_continuous (p := x) (q := y))
   have hφ_convex : is_convex_function φ := by
     -- Convexity is preserved by affine precomposition.
@@ -593,7 +593,7 @@ lemma source0_euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
     let φ : ℝ → EReal := fun α ↦ f (yα α)
     have hz_dom : z ∈ effective_domain f := intrinsicInterior_subset hz
     have hφ_closed : LowerSemicontinuous φ := by
-      simpa [φ, yα, Function.comp] using
+      simpa [φ, yα, Function.comp] using!
         hf_closed.comp (AffineMap.lineMap_continuous (p := y) (q := z))
     have hφ_convex : is_convex_function φ := by
       simpa [φ, yα] using
@@ -793,7 +793,7 @@ lemma source0_isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
     let φ : ℝ → EReal := fun α ↦ f (AffineMap.lineMap p q α)
     have hφ_closed : LowerSemicontinuous φ := by
       -- Restrict the closed function `f` to a fixed affine segment.
-      simpa [φ, Function.comp] using
+      simpa [φ, Function.comp] using!
         hf_closed.comp (AffineMap.lineMap_continuous (p := p) (q := q))
     have hφ_convex : is_convex_function φ := by
       -- Convexity is preserved by affine precomposition.
@@ -810,7 +810,7 @@ lemma source0_isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
         ContinuousOn (fun α : ℝ ↦ (σ / 2) * ‖AffineMap.lineMap p q α‖ ^ (2 : ℕ))
           (Set.Icc (0 : ℝ) 1) := by
       exact (continuous_const.mul ((AffineMap.lineMap_continuous (p := p) (q := q)).norm.pow 2)).continuousOn
-    simpa [ψ, φ] using htoReal_cont.sub hquad_cont
+    simpa [ψ, φ] using! htoReal_cont.sub hquad_cont
   refine ⟨effective_domain_convex_of_is_convex_function hf_convex, ?_⟩
   intro x hx y hy a b ha hb hab
   by_cases ha0 : a = 0
@@ -866,7 +866,7 @@ lemma source0_isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
     have hxα_cont : ContinuousOn (fun α : ℝ ↦ ψ (xα α)) (Set.Icc (0 : ℝ) 1) := by
       simpa [xα] using hψ_line_cont hx hz_dom
     have hconst : ContinuousOn (fun _ : ℝ ↦ b * ψ y) (Set.Icc (0 : ℝ) 1) := continuousOn_const
-    simpa [R] using (hxα_cont.const_smul (1 - b)).add hconst
+    simpa [R] using! (hxα_cont.const_smul (1 - b)).add hconst
   have hinterior_jensen : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
     intro α hα
     have hshift :=

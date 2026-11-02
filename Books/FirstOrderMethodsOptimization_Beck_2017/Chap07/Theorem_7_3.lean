@@ -39,7 +39,7 @@ local instance theorem7_3_frobeniusInnerProductSpace : InnerProductSpace ℝ M�
 theorem Matrix.IsSymm.theorem7_3_isHermitian_of_real {X : Mₙ} (hX : X.IsSymm) :
     X.IsHermitian := by
   -- Over `ℝ`, conjugate transpose is transpose, so symmetry is exactly Hermitian symmetry.
-  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using hX
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hX
 
 /-- The ordered eigenvalue map on real symmetric `n × n` matrices. -/
 noncomputable def symmetricMatrixEigenvalues (X : Mₙ) (hX : X.IsSymm) : Fin n → ℝ :=
@@ -387,14 +387,14 @@ lemma symmetric_spectral_function_closed_convex_on_subtype
           ↑(InnerProductSpace.toDualMap ℝ 𝕊 Y)) =
         fconj ∘ symmetricEigenvalues := by
     -- The first spectral conjugate formula identifies the matrix conjugate with the vector one.
-    simpa [fconj, Function.comp] using spectral_conjugate_formula f hf_perm
+    simpa [fconj, Function.comp] using! spectral_conjugate_formula f hf_perm
   have hmatrix_conj_conj :
       (fun Y : 𝕊 ↦ conjugate_function (fconj ∘ symmetricEigenvalues)
           ↑(InnerProductSpace.toDualMap ℝ 𝕊 Y)) =
         (fun x : Fin n → ℝ ↦ conjugate_function fconj (dotProductEquiv ℝ (Fin n) x)) ∘
           symmetricEigenvalues := by
     -- Apply the same spectral formula once more to the conjugate profile.
-    simpa [Function.comp] using spectral_conjugate_formula fconj hfconj_symm
+    simpa [Function.comp] using! spectral_conjugate_formula fconj hfconj_symm
   have hproper : IsProperExtendedRealFunction f := hf_perm.toIsProperExtendedRealFunction
   have hself : biconjugate_function f = f :=
     biconjugate_function_eq_self_of_proper_closed_convex f hproper hf_closed hf_convex
@@ -411,7 +411,7 @@ lemma symmetric_spectral_function_closed_convex_on_subtype
       _ = biconjugate_function f ∘ symmetricEigenvalues := by
             rw [dotProduct_conjugate_profile_biconjugate_eq f]
       _ = fun Y : 𝕊 ↦ f (symmetricEigenvalues Y) := by
-            simpa [Function.comp] using congrArg (fun g : (Fin n → ℝ) → EReal ↦ g ∘ symmetricEigenvalues) hself
+            simpa [Function.comp] using! congrArg (fun g : (Fin n → ℝ) → EReal ↦ g ∘ symmetricEigenvalues) hself
   let G : 𝕊 → EReal :=
     fun Y ↦ conjugate_function (fun Z : 𝕊 ↦ f (symmetricEigenvalues Z))
       ↑(InnerProductSpace.toDualMap ℝ 𝕊 Y)
@@ -470,7 +470,7 @@ lemma theorem7_3_euclidean_pullback_proper_closed_convex
       refine ⟨WithLp.toLp (p := (2 : ENNReal)) x, ?_⟩
       simpa using hx
   · -- Closedness is preserved by continuous precomposition along `ofLp`.
-    simpa using hf_closed.comp
+    simpa using! hf_closed.comp
       (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : Fin n ↦ ℝ))
   · -- Convexity is preserved by the affine pullback `y ↦ y.ofLp`.
     simpa using
@@ -553,7 +553,7 @@ by
         proximal_objective (symmetricSpectralLift f) X (Matrix.diagonal x0) < ⊤ := by
       -- A diagonal competitor coming from the effective domain keeps the ambient objective finite.
       rw [proximal_objective_apply, symmetricSpectralLift_diagonal_eq f hf_perm]
-      simpa using EReal.add_lt_top (mem_effective_domain.mp hx0).ne (EReal.coe_ne_top _)
+      simpa using! EReal.add_lt_top (mem_effective_domain.mp hx0).ne (EReal.coe_ne_top _)
     have hZ_obj : proximal_objective (symmetricSpectralLift f) X Z ≤
         proximal_objective (symmetricSpectralLift f) X (Matrix.diagonal x0) := hZ (Matrix.diagonal x0)
     have hZ_finite : proximal_objective (symmetricSpectralLift f) X Z < ⊤ :=
@@ -799,7 +799,7 @@ lemma diagonal_mem_prox_euclidean_of_mem_prox_symmetricSpectralLift
   have hcmp := hdiag (Matrix.diagonal y.ofLp)
   -- Restrict the ambient minimization inequality to diagonal competitors and rewrite both sides.
   simpa [proximal_objective_apply, symmetricSpectralLift_diagonal_eq f hf_perm,
-    Matrix.frobenius_norm_diagonal] using hcmp
+    Matrix.frobenius_norm_diagonal] using! hcmp
 
 /-- Helper for Theorem 7.3: the sign pattern that flips only the `i`-th coordinate. -/
 def coordinate_sign_pattern (i : Fin n) : Fin n → ℝ :=

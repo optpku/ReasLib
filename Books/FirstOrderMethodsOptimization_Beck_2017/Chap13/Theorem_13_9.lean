@@ -77,9 +77,9 @@ lemma generalized_conditional_gradient_optimal_value_eq_of_mem_optimal_set
   -- Rewrite optimizer membership as global minimality and identify `F_opt` with the resulting
   -- attained infimum.
   have hxmin : IsMinOn F Set.univ xStar := by
-    simpa using hxStar
+    simpa using! hxStar
   have hglb : IsGLB (Set.range F) (F xStar) := by
-    simpa using hxmin.isGLB (by simp : xStar ∈ (Set.univ : Set E))
+    simpa using! hxmin.isGLB (by simp : xStar ∈ (Set.univ : Set E))
   rw [generalized_conditional_gradient_optimal_value_eq_sInf]
   exact hglb.csInf_eq ⟨F xStar, ⟨xStar, rfl⟩⟩
 
@@ -94,7 +94,7 @@ lemma generalized_conditional_gradient_optimal_point_mem_effective_domain
   obtain ⟨y, hy⟩ := hproblem.toIsProperExtendedRealFunction.effective_domain_nonempty
   have hxStar_min :
       IsMinOn F Set.univ xStar := by
-    simpa using hxStar
+    simpa using! hxStar
   have hle : F xStar ≤ F y := by
     exact (isMinOn_univ_iff.mp hxStar_min) y
   have hFy_ne_top : F y ≠ ⊤ := by
@@ -304,7 +304,7 @@ lemma objective_difference_tendsto_zero_of_antitone_bddBelow
         Filter.Tendsto (fun k : ℕ ↦ k + 1) Filter.atTop Filter.atTop :=
       (show StrictMono (fun k : ℕ ↦ k + 1) from
         fun m n hmn ↦ Nat.add_lt_add_right hmn 1).tendsto_atTop
-    simpa [ℓ] using hlim.comp hsucc
+    simpa [ℓ] using! hlim.comp hsucc
   -- Subtract the shifted copy of the convergent monotone sequence.
   simpa [ℓ] using hlim.sub hshift
 

@@ -93,7 +93,8 @@ theorem IsGeneralizedConditionalGradientProblem.f_proper
 -- field supplies the remaining properness clause.
 /-- A generalized conditional-gradient problem canonically makes the smooth term `f` a proper
 extended-real-valued function. -/
-instance {f g : E → EReal} {Lf : NNReal}
+theorem instIsProperExtendedRealFunctionOfIsGeneralizedConditionalGradientProblem
+    {f g : E → EReal} {Lf : NNReal}
     (h : IsGeneralizedConditionalGradientProblem f g Lf) :
     IsProperExtendedRealFunction f :=
   h.f_proper

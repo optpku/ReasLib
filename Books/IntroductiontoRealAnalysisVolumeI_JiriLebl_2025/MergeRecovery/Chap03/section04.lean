@@ -50,7 +50,7 @@ lemma uniformContinuous_sq_on_Icc :
   refine ⟨ε / 2, half_pos hε, ?_⟩
   intro x y hxy
   have hxy' : |(x : ℝ) - (y : ℝ)| < ε / 2 := by
-    have : dist (x : ℝ) (y : ℝ) < ε / 2 := by simpa using hxy
+    have : dist (x : ℝ) (y : ℝ) < ε / 2 := by simpa using! hxy
     simpa [Real.dist_eq] using this
   have hbound :=
     abs_sq_sub_sq_le_two_abs_sub (x := x) (y := y)
@@ -702,7 +702,7 @@ lemma uniformContinuous_sqrt_Ici_zero :
   have hxy' :
       |(x : ℝ) - (y : ℝ)| < (ε / 2) ^ 2 := by
     have : dist (x : ℝ) (y : ℝ) < (ε / 2) ^ 2 := by
-      simpa [Real.dist_eq] using hxy
+      simpa [Real.dist_eq] using! hxy
     simpa [Real.dist_eq] using this
   have hx0 : 0 ≤ (x : ℝ) := x.property
   have hy0 : 0 ≤ (y : ℝ) := y.property
@@ -729,7 +729,7 @@ lemma uniformContinuous_sqrt_Ici_zero :
           (Real.sqrt (y : ℝ)) =
         |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| := by
     simp [Real.dist_eq]
-  simpa [hdist] using hstrict
+  simpa [hdist] using! hstrict
 
 end Section04
 end Chap03

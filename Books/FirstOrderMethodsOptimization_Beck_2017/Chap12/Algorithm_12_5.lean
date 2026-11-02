@@ -495,7 +495,7 @@ theorem polyhedral_projection_dpg_primal_iterates_mem_argmax
         (denoising_data_fidelity d) A.toEuclideanLin
         (polyhedral_projection_dpg_dual_iterates A b d L y0 k) := by
   -- Rewrite `x^k` to the explicit primal point and reuse the pointwise argmax proof.
-  simpa [polyhedral_projection_dpg_primal_iterates_eq] using
+  simpa [polyhedral_projection_dpg_primal_iterates_eq] using!
     polyhedral_projection_primal_point_mem_argmax
       (A := A) (d := d)
       (polyhedral_projection_dpg_dual_iterates A b d L y0 k)
@@ -512,7 +512,7 @@ theorem polyhedral_projection_dpg_dual_iterates_mem_y_step
         (polyhedral_projection_dpg_dual_iterates A b d L y0 k) L := by
   -- Rewrite the successor iterate to the explicit dual-update owner and reuse the step-(b) proof.
   rw [polyhedral_projection_dpg_dual_iterates_succ]
-  simpa [polyhedral_projection_dpg_primal_iterates_eq] using
+  simpa [polyhedral_projection_dpg_primal_iterates_eq] using!
     polyhedral_projection_dual_update_mem_y_step
       (A := A) (b := b) (L := L)
       (polyhedral_projection_dpg_primal_iterates A b d L y0 k)

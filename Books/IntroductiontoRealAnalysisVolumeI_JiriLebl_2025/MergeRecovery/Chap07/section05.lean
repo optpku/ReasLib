@@ -51,9 +51,9 @@ theorem continuousAt_complex_iff_real_im {X : Type u} [PseudoMetricSpace X]
   · intro h
     constructor
     · -- compose with the continuous real part
-      simpa using (Complex.continuous_re.continuousAt.comp (x := c) h)
+      simpa using! (Complex.continuous_re.continuousAt.comp (x := c) h)
     · -- compose with the continuous imaginary part
-      simpa using (Complex.continuous_im.continuousAt.comp (x := c) h)
+      simpa using! (Complex.continuous_im.continuousAt.comp (x := c) h)
   · rintro ⟨hre, him⟩
     -- combine the real and imaginary parts into a product
     have hprod :

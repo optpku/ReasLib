@@ -217,7 +217,7 @@ theorem metricConvergesTo_euclidean_iff_coordinates {n : ℕ}
         ∀ k : Fin n,
           Filter.Tendsto (fun m => x m k) Filter.atTop (nhds (l k)) :=
       fun k => by
-        simpa [hHomeo] using hcoordfun k
+        simpa [hHomeo] using! hcoordfun k
     exact
       (metricConvergesTo_iff_tendsto (X := ℝ) (fun m => x m k) (l k)).2 (hcoord k)
   · intro h
@@ -230,10 +230,10 @@ theorem metricConvergesTo_euclidean_iff_coordinates {n : ℕ}
         Filter.Tendsto (fun m => hHomeo (x m)) Filter.atTop (nhds (hHomeo l)) :=
       (tendsto_pi_nhds).2 (by
         intro k
-        simpa [hHomeo] using hcoord k)
+        simpa [hHomeo] using! hcoord k)
     have hx : Filter.Tendsto x Filter.atTop (nhds l) := by
       have := (hHomeo.symm.continuous.continuousAt.tendsto.comp hxfun)
-      simpa [hHomeo] using this
+      simpa [hHomeo] using! this
     exact
       (metricConvergesTo_iff_tendsto (X := EuclideanSpace ℝ (Fin n)) x l).2 hx
 

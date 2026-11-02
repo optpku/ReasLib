@@ -238,7 +238,7 @@ theorem generalized_conditional_gradient_fundamental_inequality
         (g y).toReal ≤ (((1 - t : ℝ) : EReal) * g x + (t : EReal) * g p).toReal :=
       EReal.toReal_le_toReal hconv_raw' (hg_ne_bot y) hconv_rhs_ne_top
     rw [hconv_rhs_val] at hconv_toReal
-    simpa using hconv_toReal
+    simpa using! hconv_toReal
   have hinner_flip :
       inner ℝ (∇ f x) (x - p) = -inner ℝ (∇ f x) (p - x) := by
     -- The source gap uses `x - p`, while the descent estimate uses `p - x`.

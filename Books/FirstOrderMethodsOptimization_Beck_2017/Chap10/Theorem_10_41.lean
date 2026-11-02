@@ -247,7 +247,7 @@ lemma proxStepDistSqLeRestartDist
       · have hsingleton :
             proximal_gradient_step f.toEReal g (x n) Lf = {x (n + 1)} := by
           rw [show x (n + 1) = T[Lf; f, g] (x n) by simp [x]]
-          simpa [prox_gradient_operator_apply] using
+          simpa [prox_gradient_operator_apply] using!
             (prox_grad_operator_eq_singleton f.toEReal g Lf
               (interior_effective_domain_point_of_real f (x n)))
         rw [hsingleton]
@@ -340,7 +340,7 @@ lemma restartedObjectiveGapLowerQuadraticReal
       simpa [Function.toEReal] using hstrong
   have hFStrong : is_strongly_convex_function F (σ : ℝ) := by
     -- Add the convex regularizer `g` to obtain strong convexity of the composite objective.
-    simpa [F, composite_model_objective_apply, Function.toEReal] using
+    simpa [F, composite_model_objective_apply, Function.toEReal] using!
       (is_strongly_convex_function_add_of_is_convex_function
         hfStrong hproblem.g_convex hproblem.g_proper.ne_bot)
   have hxStarMin : IsMinOn F Set.univ xStar := by
@@ -628,7 +628,7 @@ lemma restartedZeroGapRealLeInitialRadius
       · have hsingleton :
             proximal_gradient_step f.toEReal g (x n) Lf = {x (n + 1)} := by
           rw [show x (n + 1) = T[Lf; f, g] (x n) by simp [x]]
-          simpa [prox_gradient_operator_apply] using
+          simpa [prox_gradient_operator_apply] using!
             (prox_grad_operator_eq_singleton f.toEReal g Lf
               (interior_effective_domain_point_of_real f (x n)))
         rw [hsingleton]

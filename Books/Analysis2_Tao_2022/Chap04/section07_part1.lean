@@ -232,7 +232,7 @@ theorem tangent_differentiableOn_deriv_strictMono_limits_and_bijective :
   · simpa [htan_fun] using Real.strictMonoOn_tan
   · simpa [htan_fun] using Real.tendsto_tan_pi_div_two
   · simpa [htan_fun] using Real.tendsto_tan_neg_pi_div_two
-  · simpa [htan_subtype] using Real.tanOrderIso.bijective
+  · simpa [htan_subtype] using! Real.tanOrderIso.bijective
 
 /-- Proposition 4.7.9: Let `tan⁻¹ : ℝ → (-π/2, π/2)` be the inverse of
 `tan : (-π/2, π/2) → ℝ`. Then `Real.arctan` is differentiable on `ℝ` and
