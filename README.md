@@ -8,7 +8,7 @@ Two related tools support this direction:
 
 | Tool | Role |
 |---|---|
-| [Quokka](https://quokka-test.reaslab.io) | Automatically formalizes mathematical textbooks and research papers into Lean projects. |
+| [Quokka](https://quokka.reaslab.io) | Automatically formalizes mathematical textbooks and research papers into Lean projects. |
 | [LIFT](https://github.com/wl-ma/LIFT) | Develops reusable Lean interfaces from formalized mathematics, coupling library integration with recovery of source specifications. |
 
 ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](https://github.com/optpku/ReasBook).

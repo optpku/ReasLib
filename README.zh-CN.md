@@ -8,7 +8,7 @@
 
 | 工具 | 作用 |
 |---|---|
-| [Quokka](https://quokka-test.reaslab.io) | 将数学教材和研究论文自动形式化为 Lean 项目。 |
+| [Quokka](https://quokka.reaslab.io) | 将数学教材和研究论文自动形式化为 Lean 项目。 |
 | [LIFT](https://github.com/wl-ma/LIFT) | 从形式化内容中构建可复用的 Lean 接口，将库整合与来源规格的恢复结合起来。 |
 
 ReasLib 保存持续扩充的共同库；教材形式化输入包括 [ReasBook](https://github.com/optpku/ReasBook)。
