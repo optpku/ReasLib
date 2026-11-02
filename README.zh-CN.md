@@ -8,12 +8,12 @@
 
 | 工具 | 作用 |
 |---|---|
-| [M2F](https://github.com/imathwy/M2F) | 将数学文献形式化为 Lean 内容。 |
+| [Quokka](https://quokka-test.reaslab.io) | 将数学教材和研究论文自动形式化为 Lean 项目。 |
 | [LIFT](https://github.com/wl-ma/LIFT) | 从形式化内容中构建可复用的 Lean 接口，将库整合与来源规格的恢复结合起来。 |
 
-ReasLib 保存持续扩充的共同库；教材形式化输入包括 [ReasBook](https://github.com/optpku/ReasBook)，独立教材补全项目保存在 [ReasLibSources](https://github.com/wl-ma/ReasLibSources)。
+ReasLib 保存持续扩充的共同库；教材形式化输入包括 [ReasBook](https://github.com/optpku/ReasBook)。
 
-[教材目录](#教材目录) · [公共模块](#公共模块) · [实验结果](#实验结果) · [来源与版本](#来源与版本) · [参与贡献](#参与贡献) · [许可证](#许可证)
+[教材目录](#教材目录) · [公共模块](#公共模块) · [来源与版本](#来源与版本) · [参与贡献](#参与贡献) · [贡献者](#贡献者) · [许可证](#许可证)
 
 | 当前库状态 | 记录 |
 |---|---|
@@ -59,10 +59,6 @@ import ReasLib
 
 [次微分指南](docs/subdifferential.md)介绍部分接口。`stacks_project/` 将库声明对应到 Stacks Project 条目并包含来源侧检查，与 `ReasLib/` 中的可复用模块分工不同。
 
-## 实验结果
-
-历史实验报告、原始日志和验收记录独立保存，不属于本定理库源码。应按当前版本及其验证范围理解库内容。
-
 ## 来源与版本
 
 | 对象 | 固定版本或来源 |
@@ -77,9 +73,18 @@ import ReasLib
 
 ## 参与贡献
 
-1. 增加或修改结果前，确认数学来源并检查已有声明。
-2. 保留来源署名，记录相关来源版本。
-3. 使用固定工具链验证变更模块及受影响的使用方后提交。
+贡献流程见 [ReasLib 贡献 Skill](CONTRIBUTING/SKILL.md)。
+
+## 贡献者
+
+感谢仓库源码作者声明和来源形式化记录中列出的贡献者：Anqing Shen、Bohan Fang、
+Changyu Zou、Chenyi Li、Fanghui Liu、Haodao Li、Hongjia Chen、Jason D. Lee、
+Jiedong Jiang、Junda Ying、Michael Stoll、Min Cui、Naganori Yamaguchi、Pengfei Hao、
+Penghao Yu、Qiming Dai、Qizheng Yin、Shengyang Xu、Shu Miao、Suwan Wu、Wanli Ma、
+Wanyi He、Xinyi Guo、Yi Yuan、Yifan Bai、Yuanhe Zhang、Yunxi Duan、Yuqing Gao、
+Yuxuan Wu、Zaiwen Wen、Zhiyan Wang、Zhipeng Cao、Zichen Wang 和 Ziyu Wang。
+他们的贡献涵盖 ReasLib 及其上游形式化；个人署名和各来源的具体贡献见 Lean 文件及
+[ATTRIBUTION.md](ATTRIBUTION.md)。
 
 ## 许可证
 

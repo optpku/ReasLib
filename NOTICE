@@ -10,7 +10,7 @@ Integration and compatibility changes are recorded in this repository's Git
 history. Textbook authorship is separate from formalization and integration
 authorship.
 
-Related tools: https://github.com/imathwy/M2F and https://github.com/wl-ma/LIFT
+Related tools: https://quokka-test.reaslab.io and https://github.com/wl-ma/LIFT
 Dependency packages retain their own licenses. This notice does not grant
 rights to the original textbooks.
 

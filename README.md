@@ -8,12 +8,12 @@ Two related tools support this direction:
 
 | Tool | Role |
 |---|---|
-| [M2F](https://github.com/imathwy/M2F) | Formalizes mathematical literature in Lean. |
+| [Quokka](https://quokka-test.reaslab.io) | Automatically formalizes mathematical textbooks and research papers into Lean projects. |
 | [LIFT](https://github.com/wl-ma/LIFT) | Develops reusable Lean interfaces from formalized mathematics, coupling library integration with recovery of source specifications. |
 
-ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](https://github.com/optpku/ReasBook); independent textbook completion projects are maintained in [ReasLibSources](https://github.com/wl-ma/ReasLibSources).
+ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](https://github.com/optpku/ReasBook).
 
-[Books](#books) · [Library modules](#library-modules) · [Experiments](#experiments) · [Provenance](#provenance) · [Contributing](#contributing) · [License](#license)
+[Books](#books) · [Library modules](#library-modules) · [Provenance](#provenance) · [Contributing](#contributing) · [Contributors](#contributors) · [License](#license)
 
 | Current snapshot | Status |
 |---|---|
@@ -59,10 +59,6 @@ import ReasLib
 
 The [subdifferential guide](docs/subdifferential.md) describes selected interfaces. Files in `stacks_project/` connect library declarations to Stacks Project entries and include source-facing checks; they are distinct from the reusable modules in `ReasLib/`.
 
-## Experiments
-
-Historical experiment reports, raw logs, and acceptance records are maintained separately from this library. The source tree and its current toolchain should be evaluated on their own version and scope.
-
 ## Provenance
 
 | Component | Pinned record |
@@ -77,9 +73,19 @@ Imported formalizations retain their source attribution and applicable notices. 
 
 ## Contributing
 
-1. Identify the mathematical source and existing declarations before adding or changing a result.
-2. Preserve source attribution and record the relevant source revision.
-3. Validate changed modules and affected consumers with the pinned toolchain before submitting changes.
+See the [ReasLib contributing skill](CONTRIBUTING/SKILL.md) for the contribution workflow.
+
+## Contributors
+
+We thank the following people named in the repository's code-author headers and
+source formalization records: Anqing Shen, Bohan Fang, Changyu Zou, Chenyi Li,
+Fanghui Liu, Haodao Li, Hongjia Chen, Jason D. Lee, Jiedong Jiang, Junda Ying,
+Michael Stoll, Min Cui, Naganori Yamaguchi, Pengfei Hao, Penghao Yu, Qiming Dai,
+Qizheng Yin, Shengyang Xu, Shu Miao, Suwan Wu, Wanli Ma, Wanyi He, Xinyi Guo,
+Yi Yuan, Yifan Bai, Yuanhe Zhang, Yunxi Duan, Yuqing Gao, Yuxuan Wu, Zaiwen Wen,
+Zhiyan Wang, Zhipeng Cao, Zichen Wang and Ziyu Wang. Their contributions span
+ReasLib and the upstream formalizations; individual credits and source-specific
+roles are recorded in the Lean files and [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## License
 

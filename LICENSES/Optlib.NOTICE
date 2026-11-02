@@ -9,6 +9,3 @@ including copyright (c) 2023 Chenyi Li and attribution to Chenyi Li,
 Ziyu Wang and Zaiwen Wen for the original gradient calculation rules.
 Integration and proof adaptation use the pinned Mathlib API; Optlib is not
 an additional build dependency. The revision above identifies the source.
-
-Complete original source contracts and detailed acceptance records are retained
-in the local development archive. They are separate from the published library.
