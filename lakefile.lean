@@ -22,20 +22,10 @@ lean_lib ReasLibExperiment where
 lean_lib Analysis2_Tao_2022 where
   srcDir := "Books"
 
--- Backend-generated targets for preserved branch source modules.
-lean_lib OnlineBranchMerge_a1f2ae76fece where
-  srcDir := "."
-  globs := #[.one `BranchFrozenDefinitions, .one `BranchFrozenDefinitions.source0_group_13aec0ac35d4, .one `BranchFrozenDefinitions.source0_group_a2641257e4d8, .one `BranchFrozenDefinitions.source0_group_f62374bdc1fb, .one `BranchMergeRecovery, .one `MergeContentCheck]
-
 require check_recall_tag from git
   "https://github.com/imathwy/check_recall_tag.git" @ "32f364c5c74fda7630e14d3593ff2e7a5319adee"
-
-@[default_target]
-lean_lib ReasLibStacks where
 
 @[default_target]
 lean_lib stacks_project where
   roots := #[`stacks_project]
   globs := #[.submodules `stacks_project]
-
-lean_lib stacks where

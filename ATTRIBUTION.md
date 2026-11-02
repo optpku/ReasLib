@@ -19,6 +19,21 @@ contributions. All original author notices and third-party terms remain in place
 Contributors should identify their statement, proof, and library work in their
 Pull Requests so that the relevant file credits can be maintained.
 
+## Source formalization contributors
+
+The source records for the integrated textbook formalizations list:
+
+- **Analysis II**: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma,
+  Yi Yuan, Zichen Wang, Ziyu Wang and Zaiwen Wen.
+- **First-Order Methods in Optimization**: Shu Miao, Zhiyan Wang, Suwan Wu,
+  Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma and Zichen Wang.
+- **Introduction to Real Analysis, Volume I**: Zichen Wang and Zaiwen Wen.
+
+The Stacks formalization source lists Zichen Wang, Bohan Fang, Qizheng Yin and
+Zaiwen Wen as main contributors; Chenyi Li, Wanli Ma and Ziyu Wang for
+formalization; and Jiedong Jiang and Haodao Li for mathematics. Original source
+file notices continue to identify individual contributions.
+
 ## Mathematical source
 
 The mathematical source is the [Stacks Project](https://stacks.math.columbia.edu/),

@@ -20,7 +20,7 @@ ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](ht
 | Toolchain | Lean **4.32.0**, pinned mathlib revision |
 | Textbook source trees | **3 books** in `Books/` |
 | Shared library | **26,103 Lean modules** in `ReasLib/` |
-| Stacks source correspondence | **20,813 files** in `stacks_project/` |
+| Stacks source correspondence | **20,812 files** in `stacks_project/` |
 | Library entry | `import ReasLib` |
 
 The Stacks integration includes **unfinished proofs**. A module containing `sorry` can compile without establishing the affected statements; inspect the source before relying on a result. File counts describe repository modules, not counts of completed theorems or complete coverage of the original texts.
@@ -57,7 +57,7 @@ import ReasLib
 -- or: import ReasLib.Optimization
 ```
 
-[ReasLibStacks.lean](ReasLibStacks.lean) remains available as a compatibility entry point. The [subdifferential guide](docs/subdifferential.md) describes selected interfaces. Files in `stacks_project/` connect library declarations to Stacks Project entries and include source-facing checks; they are distinct from the reusable modules in `ReasLib/`.
+The [subdifferential guide](docs/subdifferential.md) describes selected interfaces. Files in `stacks_project/` connect library declarations to Stacks Project entries and include source-facing checks; they are distinct from the reusable modules in `ReasLib/`.
 
 ## Experiments
 
@@ -68,7 +68,7 @@ Historical experiment reports, raw logs, and acceptance records are maintained s
 | Component | Pinned record |
 |---|---|
 | Textbook formalizations | [ReasBook](https://github.com/optpku/ReasBook), source revision [`f9674e6`](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0) |
-| Optimization integration | [Optlib](https://github.com/optsuite/optlib/tree/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3); see [integration notes](OPTLIB_MERGE.md) |
+| Optimization integration | [Optlib](https://github.com/optsuite/optlib/tree/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3); see the [attribution notice](LICENSES/Optlib.NOTICE) |
 | Stacks formalization | [optpku/stacks](https://github.com/optpku/stacks), source revision `15c3fe52db3ef9e5cbc00832ca517adb70910992` |
 | Lean | [lean-toolchain](lean-toolchain): `leanprover/lean4:v4.32.0` |
 | mathlib | `81a5d257c8e410db227a6665ed08f64fea08e997`, pinned in [lakefile.lean](lakefile.lean) |

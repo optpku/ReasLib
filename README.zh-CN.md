@@ -20,7 +20,7 @@ ReasLib 保存持续扩充的共同库；教材形式化输入包括 [ReasBook](
 | 统一版本 | Lean **4.32.0**；固定 mathlib 提交 |
 | 教材源码 | `Books/` 中的 **3 本教材** |
 | 公共内容 | `ReasLib/` 中 **26,103 个 Lean 模块** |
-| Stacks 来源对应 | `stacks_project/` 中 **20,813 个文件** |
+| Stacks 来源对应 | `stacks_project/` 中 **20,812 个文件** |
 | 定理库入口 | `import ReasLib` |
 
 Stacks 整合内容包含**尚未完成的证明**。含 `sorry` 的模块即使编译通过，也不代表相关陈述已经得到证明；使用具体结果前请查看源码。文件数量是仓库模块数量，不代表已完成的定理数量或对原文的完整覆盖。
@@ -57,7 +57,7 @@ import ReasLib
 -- 或：import ReasLib.Optimization
 ```
 
-[ReasLibStacks.lean](ReasLibStacks.lean) 继续保留为兼容入口；[次微分指南](docs/subdifferential.md)介绍部分接口。`stacks_project/` 将库声明对应到 Stacks Project 条目并包含来源侧检查，与 `ReasLib/` 中的可复用模块分工不同。
+[次微分指南](docs/subdifferential.md)介绍部分接口。`stacks_project/` 将库声明对应到 Stacks Project 条目并包含来源侧检查，与 `ReasLib/` 中的可复用模块分工不同。
 
 ## 实验结果
 
@@ -68,7 +68,7 @@ import ReasLib
 | 对象 | 固定版本或来源 |
 |---|---|
 | 教材形式化 | [ReasBook](https://github.com/optpku/ReasBook)，来源提交 [`f9674e6`](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0) |
-| 优化库整合 | [Optlib](https://github.com/optsuite/optlib/tree/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3)，见[整合说明](OPTLIB_MERGE.md) |
+| 优化库整合 | [Optlib](https://github.com/optsuite/optlib/tree/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3)，见[来源署名](LICENSES/Optlib.NOTICE) |
 | Stacks 形式化 | [optpku/stacks](https://github.com/optpku/stacks)，来源提交 `15c3fe52db3ef9e5cbc00832ca517adb70910992` |
 | Lean | [lean-toolchain](lean-toolchain)：`leanprover/lean4:v4.32.0` |
 | mathlib | `81a5d257c8e410db227a6665ed08f64fea08e997`，固定于 [lakefile.lean](lakefile.lean) |
