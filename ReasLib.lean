@@ -94,3 +94,16 @@ public import ReasLib.Geometry.Convex.Matrix
 
 public import ReasLib.Analysis.Calculus.Subdifferential
 public import ReasLib.Analysis.Convex.Subdifferential.All
+
+-- Public subject umbrellas from the Stacks integration.
+public import ReasLib.Algebra
+public import ReasLib.AlgebraicGeometry
+public import ReasLib.AlgebraicTopology
+public import ReasLib.CategoryTheory
+public import ReasLib.FieldTheory
+public import ReasLib.Geometry
+public import ReasLib.LinearAlgebra
+public import ReasLib.NumberTheory
+public import ReasLib.Order
+public import ReasLib.RingTheory
+public import ReasLib.Topology
