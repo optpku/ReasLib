@@ -20,7 +20,7 @@ open scoped Pointwise
 private lemma halfNormSubSq_hasFDerivAt {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x u:E) :
     HasFDerivAt (fun v=>‖v-x‖^2/2) (toDualMap ℝ E (u-x)) u := by
-  convert ((((hasFDerivAt_id u).sub_const x).norm_sq).const_mul (1/2:ℝ)) using 1
+  convert! ((((hasFDerivAt_id u).sub_const x).norm_sq).const_mul (1/2:ℝ)) using 1
   · ext v; dsimp; ring
   · ext v
     simp [toDualMap_apply_apply]

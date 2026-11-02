@@ -30,7 +30,7 @@ theorem isClosed_weighted_l1_sublevel
       ((PiLp.continuous_apply (2 : ENNReal) (fun _ ↦ ℝ) i).norm.const_mul
         (ω i : ℝ))
   -- Closedness follows from taking a closed sublevel set of a continuous map.
-  simpa [f] using (isClosed_Iic.preimage hf)
+  simpa [f] using! (isClosed_Iic.preimage hf)
 
 /-- A sublevel set of a finite nonnegatively weighted absolute-value sum is convex. -/
 theorem convex_weighted_l1_sublevel

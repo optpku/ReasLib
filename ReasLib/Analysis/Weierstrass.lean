@@ -47,7 +47,7 @@ lemma continuous_term (n : ℕ) :
       Continuous
         (fun x : ℝ => Real.cos ((((32 : ℝ) ^ (n + 1)) * Real.pi) * x)) :=
     Real.continuous_cos.comp hlin
-  simpa [mul_assoc] using (continuous_const.mul hcos)
+  simpa [mul_assoc] using! (continuous_const.mul hcos)
 
 /-- The inverse powers of four equal the corresponding powers of one quarter. -/
 private lemma coeff_eq (n : ℕ) :
@@ -88,7 +88,7 @@ lemma norm_term_le (n : ℕ) (x : ℝ) :
 /-- The Weierstrass cosine series defines a continuous real function. -/
 theorem continuous : Continuous function :=
   by
-    simpa [function] using
+    simpa [function] using!
       (continuous_tsum
         (fun n : ℕ => continuous_term n)
         summable_majorant
@@ -187,7 +187,7 @@ private lemma tendsto_scale_bound :
     exact tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (by norm_num)
   have hpow1 :
       Filter.Tendsto (fun N : ℕ => (1 / 32 : ℝ) ^ (N + 1)) Filter.atTop (nhds (0 : ℝ)) := by
-    simpa using hpow0.comp (Filter.tendsto_add_atTop_nat 1)
+    simpa using! hpow0.comp (Filter.tendsto_add_atTop_nat 1)
   have hmul :
       Filter.Tendsto (fun N : ℕ => (3 / 2 : ℝ) * ((1 / 32 : ℝ) ^ (N + 1)))
         Filter.atTop (nhds ((3 / 2 : ℝ) * 0)) :=

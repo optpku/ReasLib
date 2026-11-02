@@ -24,7 +24,7 @@ theorem deriv_strict_bound_on_interval_implies_strict_contraction
       (f := fun x => ‖derivWithin f (Set.Icc a b) x‖)
       hcontDeriv.norm (a := (1 : ℝ)) (by
         intro x hx
-        simpa [Real.norm_eq_abs] using hderiv_lt_one x hx)
+        simpa [Real.norm_eq_abs] using! hderiv_lt_one x hx)
   have hc_pos : 0 < max c0 ((1 : ℝ) / 2) :=
     lt_of_lt_of_le (by norm_num : (0 : ℝ) < (1 : ℝ) / 2)
       (le_max_right c0 ((1 : ℝ) / 2))

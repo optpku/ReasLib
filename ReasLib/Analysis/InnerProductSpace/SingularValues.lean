@@ -22,7 +22,7 @@ theorem LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero
       -- Compare `‖T‖²` with the top Gram eigenvalue.
       calc
         ‖T.toContinuousLinearMap‖ ^ 2 = ‖(LinearMap.adjoint T ∘ₗ T).toContinuousLinearMap‖ := by
-          simpa [pow_two] using
+          simpa [pow_two] using!
             (ContinuousLinearMap.norm_adjoint_comp_self T.toContinuousLinearMap).symm
         _ = (LinearMap.isPositive_adjoint_comp_self T).isSymmetric.eigenvalues hn ⟨0, hk⟩ := hgram
     have hsq : ‖T.toContinuousLinearMap‖ ^ 2 = T.singularValues 0 ^ 2 := by

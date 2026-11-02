@@ -66,8 +66,8 @@ theorem mem_innerProductLimitingSubdifferentialAt_add_iff {grad : E → E}
     have hgu := (hg x).continuousAt.tendsto.comp ha
     have hval : Tendsto (fun n => (f+g) (a n)) atTop (𝓝 ((f+g) x)) := hfa.add hgu
     have hv : Tendsto (fun n => b n+grad (a n)) atTop (𝓝 z) := by
-      simpa only [sub_add_cancel] using hb.add (hgrad.tendsto.comp ha)
+      simpa only [sub_add_cancel] using! hb.add (hgrad.tendsto.comp ha)
     refine ⟨a,ha,hval,fun n => b n+grad (a n),hv,?_⟩
     intro n
     apply (vector_frechet_add_iff (hg (a n))).mpr
-    simpa only [add_sub_cancel_right] using hmem n
+    simpa only [add_sub_cancel_right] using! hmem n

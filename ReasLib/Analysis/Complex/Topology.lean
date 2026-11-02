@@ -31,4 +31,4 @@ theorem Complex.tendsto_iff_re_im {ι : Type*} {F : Filter ι} {z : ι → ℂ} 
     have hz :=
       (Complex.equivRealProdCLM.symm.continuous.tendsto
         (Complex.equivRealProdCLM p)).comp hprod
-    simpa using hz
+    simpa using! hz

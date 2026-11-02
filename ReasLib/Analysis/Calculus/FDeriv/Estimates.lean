@@ -26,9 +26,9 @@ theorem hasFDerivAt_iff_forall_norm_sub_le
   · intro h ε hε
     obtain ⟨δ, hδ, hbound⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (h hε)
     refine ⟨δ, hδ, fun y hy ↦ ?_⟩
-    simpa only [norm_sub_rev x y] using hbound (by simpa [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] using hy)
+    simpa only [norm_sub_rev x y] using! hbound (by simpa [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] using! hy)
   · intro h ε hε
     obtain ⟨δ, hδ, hbound⟩ := h ε hε
     apply Metric.nhds_basis_closedBall.mem_iff.mpr
     refine ⟨δ, hδ, fun y hy ↦ ?_⟩
-    simpa only [norm_sub_rev x y] using hbound y (by simpa [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] using hy)
+    simpa only [norm_sub_rev x y] using! hbound y (by simpa [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] using! hy)

@@ -60,7 +60,7 @@ private lemma polynomialFunctionsOnIcc_exists_mem_ball
   rcases exists_polynomial_near_continuousMap a b f.toContinuousMap ε hε with ⟨p, hp⟩
   refine ⟨BoundedContinuousFunction.mkOfCompact (p.toContinuousMapOn (Set.Icc a b)), ?_, ?_⟩
   · exact polynomial_mkOfCompact_mem_polynomialFunctionsOnIcc a b h p
-  · simpa [← BoundedContinuousFunction.dist_toContinuousMap, dist_eq_norm] using hp
+  · simpa [← BoundedContinuousFunction.dist_toContinuousMap, dist_eq_norm] using! hp
 
 /-- Polynomial bounded continuous functions are dense on every ordered real closed interval. -/
 theorem polynomialFunctionsOnIcc_dense

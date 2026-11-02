@@ -134,7 +134,7 @@ theorem mem_strongLimitingSubdifferential_add_real_iff
       simpa only [Function.comp_def,EReal.coe_add] using hh
     obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)
     have hqd : Tendsto (fun n => q n+D (u n)) atTop (𝓝 p) := by
-      simpa only [sub_add_cancel] using hq.add (hD.tendsto.comp hu)
+      simpa only [sub_add_cancel] using! hq.add (hD.tendsto.comp hu)
     refine ⟨r+g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),
       hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)+D (u (n+N)),
       hqd.comp (tendsto_add_atTop_nat N),?_⟩
@@ -167,7 +167,7 @@ theorem mem_weakStarLimitingSubdifferential_add_real_iff
     obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)
     have hqd : Tendsto (fun n => StrongDual.toWeakDual (q n-D (u n))) atTop
         (𝓝 (StrongDual.toWeakDual (p-D x))) := by
-      simpa only [map_sub] using hq.sub (hD.tendsto.comp hu)
+      simpa only [map_sub] using! hq.sub (hD.tendsto.comp hu)
     refine ⟨r-g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),
       hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)-D (u (n+N)),
       hqd.comp (tendsto_add_atTop_nat N),?_⟩
@@ -183,7 +183,7 @@ theorem mem_weakStarLimitingSubdifferential_add_real_iff
     obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)
     have hqd : Tendsto (fun n => StrongDual.toWeakDual (q n+D (u n))) atTop
         (𝓝 (StrongDual.toWeakDual p)) := by
-      simpa only [map_add,map_sub,sub_add_cancel] using hq.add (hD.tendsto.comp hu)
+      simpa only [map_add,map_sub,sub_add_cancel] using! hq.add (hD.tendsto.comp hu)
     refine ⟨r+g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),
       hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)+D (u (n+N)),
       hqd.comp (tendsto_add_atTop_nat N),?_⟩

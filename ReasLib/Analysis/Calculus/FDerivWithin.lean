@@ -47,6 +47,6 @@ theorem LinearMap.differentiableWithinAt_comp_and_fderivWithin
   refine ⟨?_, ?_⟩
   · exact (LinearMap.toContinuousLinearMap T).differentiableAt.comp_differentiableWithinAt
       x0 hf
-  · simpa only [ContinuousLinearMap.fderiv] using
+  · simpa only [ContinuousLinearMap.fderiv] using!
       (fderiv_comp_fderivWithin x0
         (LinearMap.toContinuousLinearMap T).differentiableAt hf hUnique)

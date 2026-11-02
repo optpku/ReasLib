@@ -120,14 +120,14 @@ include admm in private lemma ADMM_iter_process₁ : ∀ n : ℕ+ ,
     simp only [sourceLagrangian_eq] at h
     dsimp only [augmentedLagrangian]
     have heq : ∀ w, A₁ w - (b - A₂ (x₂ k)) = A₁ w + A₂ (x₂ k) - b := by intro w; abel
-    simpa only [heq, toDualMap_apply_apply] using
+    simpa only [heq, toDualMap_apply_apply] using!
       (show f₁ (x₁ n) + inner ℝ (y k) (A₁ (x₁ n) + A₂ (x₂ k) - b) +
         ρ / 2 * ‖A₁ (x₁ n) + A₂ (x₂ k) - b‖ ^ 2 ≤
         f₁ z + inner ℝ (y k) (A₁ z + A₂ (x₂ k) - b) + ρ / 2 * ‖A₁ z + A₂ (x₂ k) - b‖ ^ 2 by linarith)
   have hd := (isMinOn_augmentedLagrangian_iff_subgradient admm.cf₁ A₁
     (b - A₂ (x₂ k)) (toDualMap ℝ F (y k)) admm.hrho.le (x₁ n)).mp hmin
   rw [SubderivAt_eq, mem_innerProductSubdifferentialAt_iff]
-  convert hd using 1
+  convert! hd using 1
   ext z
   simp [k, toDualMap_apply_apply, ContinuousLinearMap.adjoint_inner_left]
   ring
@@ -146,14 +146,14 @@ include admm in private lemma ADMM_iter_process₂ : ∀ n : ℕ+ ,
     simp only [sourceLagrangian_eq] at h
     dsimp only [augmentedLagrangian]
     have heq : ∀ w, A₂ w - (b - A₁ (x₁ n)) = A₁ (x₁ n) + A₂ w - b := by intro w; abel
-    simpa only [heq, toDualMap_apply_apply] using
+    simpa only [heq, toDualMap_apply_apply] using!
       (show f₂ (x₂ n) + inner ℝ (y k) (A₁ (x₁ n) + A₂ (x₂ n) - b) +
         ρ / 2 * ‖A₁ (x₁ n) + A₂ (x₂ n) - b‖ ^ 2 ≤
         f₂ z + inner ℝ (y k) (A₁ (x₁ n) + A₂ z - b) + ρ / 2 * ‖A₁ (x₁ n) + A₂ z - b‖ ^ 2 by linarith)
   have hd := (isMinOn_augmentedLagrangian_iff_subgradient admm.cf₂ A₂
     (b - A₁ (x₁ n)) (toDualMap ℝ F (y k)) admm.hrho.le (x₂ n)).mp hmin
   rw [SubderivAt_eq, mem_innerProductSubdifferentialAt_iff]
-  convert hd using 1
+  convert! hd using 1
   ext z
   simp [k, toDualMap_apply_apply, ContinuousLinearMap.adjoint_inner_left]
   ring
@@ -200,10 +200,10 @@ include admm in private lemma Φ_isdescending_eq1 : ∀ n , A₁ (x₁ (n + 1)) 
    rw [smul_smul, mul_assoc]
    nth_rw 2 [← mul_assoc]
    have htau1 : τ⁻¹ * τ = 1:= by
-      refine inv_mul_cancel₀ ?h
+      refine inv_mul_cancel₀ ?_
       linarith[admm.htau.1];
    have hrho1 : ρ⁻¹ * ρ = 1:= by
-      refine inv_mul_cancel₀ ?h
+      refine inv_mul_cancel₀ ?_
       linarith[admm.hrho];
    rw [htau1 , one_mul, hrho1, one_smul]
 

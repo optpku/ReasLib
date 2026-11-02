@@ -72,7 +72,7 @@ lemma compositeDirectionalLowerBound_of_isLocalMin
     simpa [Set.mem_Ioi] using
       (eventually_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), t ∈ Set.Ioi (0 : ℝ))
   have hlt1 : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), t < 1 := by
-    simpa [Set.mem_Iio] using
+    simpa [Set.mem_Iio] using!
       (show Set.Iio (1 : ℝ) ∈ 𝓝[>] (0 : ℝ) from
         nhdsWithin_le_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
   have hquotTendsto :

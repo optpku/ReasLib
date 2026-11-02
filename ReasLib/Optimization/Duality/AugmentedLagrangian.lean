@@ -43,7 +43,7 @@ theorem isMinOn_augmentedLagrangian_iff_subgradient
   have hd : HasFDerivAt q d x := by
     have ha := A.hasFDerivAt (x := x) |>.sub_const b
     have h := (ell.hasFDerivAt.comp x ha).add (ha.norm_sq.const_mul (rho / 2))
-    convert h using 1
+    convert! h using 1
     ext z
     simp [d, toDualMap_apply_apply]
     ring

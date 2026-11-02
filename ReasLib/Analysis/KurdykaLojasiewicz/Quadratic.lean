@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private theorem half_norm_sq_hasFDerivAt (x : E) :
     HasFDerivAt (fun y : E => ‖y‖^2/2) (toDualMap ℝ E x) x := by
   have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_smul (1/2:ℝ)
-  convert h using 1
+  convert! h using 1
   · funext y
     change ‖y‖^2/2 = (1/2:ℝ)*‖y‖^2
     ring

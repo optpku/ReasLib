@@ -98,6 +98,6 @@ theorem partial_infimum_is_convex_function
 theorem partial_iInf_is_convex_function
     {f : E × V → EReal} (hf : is_convex_function f) :
     is_convex_function (fun x ↦ ⨅ y : V, f (x, y)) := by
-  simpa using partial_infimum_is_convex_function hf
+  simpa using! partial_infimum_is_convex_function hf
 
 end

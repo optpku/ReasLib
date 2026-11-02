@@ -81,7 +81,7 @@ theorem isClosed_scalar_abs_le_ennreal
     (a : ENNReal) :
     IsClosed {t : ℝ | ENNReal.ofReal |t| ≤ a} := by
   -- The scalar box is the preimage of the closed lower interval `(-∞, a]`.
-  simpa using
+  simpa using!
     (isClosed_Iic.preimage
       (ENNReal.continuous_ofReal.comp
         (continuous_norm : Continuous fun t : ℝ => ‖t‖)))
@@ -95,7 +95,7 @@ theorem convex_scalar_abs_le_ennreal
     simpa [ha] using (convex_univ : Convex ℝ (Set.univ : Set ℝ))
   · -- For finite `a`, the scalar box is the interval `[-a, a]`.
     lift a to NNReal using ha with a
-    simpa [abs_le] using
+    simpa [abs_le] using!
       (convex_Icc (-(a : ℝ)) (a : ℝ) :
         Convex ℝ (Set.Icc (-(a : ℝ)) (a : ℝ)))
 

@@ -158,7 +158,7 @@ theorem exists_unique_exp_function : ∃! E : ℝ → ℝ, ExpAxioms E := by
     have hne' : E z ≠ 0 := hne z
     have hlog' : HasDerivAt Real.log (1 / E z) (E z) := by
       simpa [one_div] using (Real.hasDerivAt_log hne')
-    simpa [one_div, hne'] using hlog'.comp z (hderiv z)
+    simpa [one_div, hne'] using! hlog'.comp z (hderiv z)
   have hInt : ∫ t in (0 : ℝ)..x, (1 : ℝ) = Real.log (E x) - Real.log (E 0) := by
     have hderiv' : ∀ t ∈ Set.uIcc (0 : ℝ) x, HasDerivAt (fun s => Real.log (E s)) 1 t := by
       intro t ht

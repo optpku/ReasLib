@@ -47,7 +47,7 @@ lemma continuous_periodic_expTwoPiI :
   constructor
   · have hPhase : Continuous (fun x : ℝ => (2 * Real.pi * Complex.I) * (x : ℂ)) :=
       continuous_const.mul Complex.continuous_ofReal
-    simpa [mul_assoc] using Complex.continuous_exp.comp hPhase
+    simpa [mul_assoc] using! Complex.continuous_exp.comp hPhase
   · intro x
     calc
       Complex.exp (2 * Real.pi * Complex.I * (x + 1 : ℝ))
@@ -472,8 +472,8 @@ lemma continuous_periodic_smul
     (c : ℂ) (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :
     Continuous (c • f.1) ∧ Function.Periodic (c • f.1) 1 := by
   constructor
-  · simpa [Pi.smul_apply] using (continuous_const.mul f.2.1)
-  · simpa [Pi.smul_apply] using f.2.2.smul c
+  · simpa [Pi.smul_apply] using! (continuous_const.mul f.2.1)
+  · simpa [Pi.smul_apply] using! f.2.2.smul c
 
 /-- The pointwise sum in `C(ℝ/ℤ; ℂ)` modeled as continuous, `1`-periodic functions
 `ℝ → ℂ`. -/

@@ -54,7 +54,7 @@ lemma scalarProx_nonneg {a t : ℝ} (ht : t ∈ prox[g] a) : 0 ≤ t := by
     rw [proximal_objective_apply, hdom t (lt_of_not_ge ht_nonneg),
       EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
   have hs_lt_top : proximal_objective g a s < ⊤ := by
-    simpa [proximal_objective_apply] using
+    simpa [proximal_objective_apply] using!
       EReal.add_lt_top (mem_effective_domain.mp hs).ne (EReal.coe_ne_top _)
   have hts : proximal_objective g a t ≤ proximal_objective g a s := ht s
   rw [ht_top] at hts
@@ -201,7 +201,7 @@ theorem prox_norm_composition_eq_piecewise
           rw [mem_proximal_mapping_iff, isMinOn_univ_iff] at hr_mem
           exact hr_mem s
         have hs_lt_top : proximal_objective g ‖x‖ s < ⊤ := by
-          simpa [proximal_objective_apply] using
+          simpa [proximal_objective_apply] using!
             EReal.add_lt_top (mem_effective_domain.mp hs).ne (EReal.coe_ne_top _)
         exact lt_of_le_of_lt hrs hs_lt_top
       have hgr_top : g r ≠ ⊤ := by

@@ -63,11 +63,11 @@ public theorem continuous_in_each_variable_separateContinuityExample :
       exact continuous_const
     · have hcont : Continuous (fun y : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
         have hnum : Continuous (fun y : ℝ => x * y) := by
-          simpa using (continuous_const.mul continuous_id)
+          simpa using! (continuous_const.mul continuous_id)
         have hpow : Continuous (fun y : ℝ => y ^ 2) := by
           simpa using (continuous_pow 2)
         have hden : Continuous (fun y : ℝ => x ^ 2 + y ^ 2) := by
-          simpa using (continuous_const.add hpow)
+          simpa using! (continuous_const.add hpow)
         have hdenom : ∀ y : ℝ, x ^ 2 + y ^ 2 ≠ 0 :=
           by
             intro y
@@ -87,11 +87,11 @@ public theorem continuous_in_each_variable_separateContinuityExample :
       exact continuous_const
     · have hcont : Continuous (fun x : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
         have hnum : Continuous (fun x : ℝ => x * y) := by
-          simpa using (continuous_id.mul continuous_const)
+          simpa using! (continuous_id.mul continuous_const)
         have hpow : Continuous (fun x : ℝ => x ^ 2) := by
           simpa using (continuous_pow 2)
         have hden : Continuous (fun x : ℝ => x ^ 2 + y ^ 2) := by
-          simpa using (hpow.add continuous_const)
+          simpa using! (hpow.add continuous_const)
         have hdenom : ∀ x : ℝ, x ^ 2 + y ^ 2 ≠ 0 :=
           by
             intro x

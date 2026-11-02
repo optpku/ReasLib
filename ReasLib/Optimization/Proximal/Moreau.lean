@@ -36,7 +36,7 @@ private lemma positive_mul_sSup_range {ι : Sort*} (α : ℝ) (hα : 0 < α)
     simpa using EReal.coe_mul_bot_of_pos hα
   have hCont :
       ContinuousAt (fun x : EReal ↦ (α : EReal) * x) (sSup (Set.range φ)) := by
-    simpa using
+    simpa using!
       (EReal.Tendsto.const_mul (a := (α : EReal)) (b := sSup (Set.range φ))
         continuousAt_id.tendsto
         (Or.inl (EReal.coe_ne_bot α)) (Or.inl (EReal.coe_ne_top α)))
@@ -95,7 +95,7 @@ private theorem conjugate_function_primal_pos_real_mul
     conjugate_function_primal (((α : EReal) • f)) =
       fun y ↦ (α : EReal) * (conjugate_function_primal f) ((1 / α) • y) := by
   funext y
-  simpa [conjugate_function_primal_apply, Pi.smul_apply, smul_eq_mul] using
+  simpa [conjugate_function_primal_apply, Pi.smul_apply, smul_eq_mul] using!
     congrFun (conjugate_function_pos_real_mul f α hα) (toDualMap ℝ E y)
 
 private theorem proximal_mapping_smul_precompose_inv_smul

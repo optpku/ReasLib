@@ -32,7 +32,7 @@ theorem HasGradientWithinAt.mul (hf : HasGradientWithinAt f f' s x)
       ((starRingEnd 𝕜) (f x) • g' + (starRingEnd 𝕜) (g x) • f') s x := by
   rw [hasGradientWithinAt_iff_hasFDerivWithinAt]
   simpa only [map_add, map_smulₛₗ, RingHomCompTriple.comp_apply, RingHom.id_apply]
-    using hf.hasFDerivWithinAt.mul hg.hasFDerivWithinAt
+    using! hf.hasFDerivWithinAt.mul hg.hasFDerivWithinAt
 
 /-- The product rule for gradients at a point, with conjugated coefficients. -/
 theorem HasGradientAt.mul (hf : HasGradientAt f f' x) (hg : HasGradientAt g g' x) :
@@ -40,7 +40,7 @@ theorem HasGradientAt.mul (hf : HasGradientAt f f' x) (hg : HasGradientAt g g' x
       ((starRingEnd 𝕜) (f x) • g' + (starRingEnd 𝕜) (g x) • f') x := by
   rw [hasGradientAt_iff_hasFDerivAt]
   simpa only [map_add, map_smulₛₗ, RingHomCompTriple.comp_apply, RingHom.id_apply]
-    using hf.hasFDerivAt.mul hg.hasFDerivAt
+    using! hf.hasFDerivAt.mul hg.hasFDerivAt
 
 /-- The gradient of a product over either scalar field. -/
 theorem gradient_fun_mul (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :

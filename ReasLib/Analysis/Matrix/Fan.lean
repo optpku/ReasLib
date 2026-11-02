@@ -88,9 +88,9 @@ private lemma fan_equality_implies_positive_weight_perm_monovary_ordered
   have hij' :
       ((yOrd ∘ σ₀) ∘ (σ₀.symm.permCongr π)) (σ₀.symm i) <
         ((yOrd ∘ σ₀) ∘ (σ₀.symm.permCongr π)) (σ₀.symm j) := by
-    simpa [Function.comp_assoc] using hij
+    simpa [Function.comp_assoc] using! hij
   have hle := hraw' hij'
-  simpa [Function.comp_assoc] using hle
+  simpa [Function.comp_assoc] using! hle
 
 /-- The ordered orthostochastic identity upgrades a zero entry of the
 transported Birkhoff matrix into an actual zero entry of the ordered relative orthogonal matrix. -/
@@ -814,11 +814,11 @@ theorem fan_inequality_trace_le_dotProduct_eigenvalues (X Y : symmetricMatrices 
   have hdiagX : (X : Matrix (Fin n) (Fin n) ℝ) = (U : Matrix (Fin n) (Fin n) ℝ) * diagonal hX.eigenvalues * (U : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
     -- Use the Hermitian spectral theorem in real coordinates.
     simpa [hX, U, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using hX.spectral_theorem
+      Function.comp_apply, mul_assoc] using! hX.spectral_theorem
   have hdiagY : (Y : Matrix (Fin n) (Fin n) ℝ) = (W : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * (W : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
     -- The same diagonalization applies to `Y`.
     simpa [hY, W, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using hY.spectral_theorem
+      Function.comp_apply, mul_assoc] using! hY.spectral_theorem
   have htrace : trace ((X : Matrix (Fin n) (Fin n) ℝ) * (Y : Matrix (Fin n) (Fin n) ℝ)) =
       trace (diagonal hX.eigenvalues * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
     -- Cycle the trace so that the orthogonal factors combine into `Q = Uᵀ W`.
@@ -872,11 +872,11 @@ theorem fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization (X Y : sym
     have hdiagX : (X : Matrix (Fin n) (Fin n) ℝ) = (U : Matrix (Fin n) (Fin n) ℝ) * diagonal hX.eigenvalues * (U : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
       -- Use the Hermitian spectral theorem in real coordinates.
       simpa [hX, U, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-        Function.comp_apply, mul_assoc] using hX.spectral_theorem
+        Function.comp_apply, mul_assoc] using! hX.spectral_theorem
     have hdiagY : (Y : Matrix (Fin n) (Fin n) ℝ) = (W : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * (W : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
       -- The same diagonalization applies to `Y`.
       simpa [hY, W, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-        Function.comp_apply, mul_assoc] using hY.spectral_theorem
+        Function.comp_apply, mul_assoc] using! hY.spectral_theorem
     have htrace : trace ((X : Matrix (Fin n) (Fin n) ℝ) * (Y : Matrix (Fin n) (Fin n) ℝ)) =
         trace (diagonal hX.eigenvalues * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
       -- Cycle the trace so the relative orthogonal matrix `Q = Uᵀ W` appears explicitly.
@@ -897,7 +897,7 @@ theorem fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization (X Y : sym
       simp [hQ, mul_assoc]
     have hP_ds : P ∈ doublyStochastic ℝ (Fin n) := by
       -- The squared orthogonal entries form the doubly stochastic matrix from the proof.
-      simpa [P] using orthogonal_entrywise_sq_mem_doubly_stochastic Q
+      simpa [P] using! orthogonal_entrywise_sq_mem_doubly_stochastic Q
     obtain ⟨w, hw_nonneg, hw_sum, hwP⟩ := exists_eq_sum_perm_of_mem_doublyStochastic hP_ds
     have hEqP : dotProduct hX.eigenvalues (P *ᵥ hY.eigenvalues) =
         dotProduct hX.eigenvalues hY.eigenvalues := by
@@ -978,7 +978,7 @@ theorem fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization (X Y : sym
         ((∑ π, wOrd π • π.permMatrix ℝ : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) = fun i j => (QOrd i j)^2 := by
       -- Route correction: the transported zero-pattern statements now land on the actual ordered
       -- relative orthogonal matrix rather than only on an abstract conjugated Birkhoff sum.
-      simpa [QOrd, Matrix.reindex_apply] using
+      simpa [QOrd, Matrix.reindex_apply] using!
         ordered_birkhoff_matrix_eq_orthostochastic_conjugate Q w σ₀ hwP
     -- Route correction: the last step is now isolated as an ordered common-diagonalization
     -- problem. The Birkhoff transport is finished; what remains is the projector/block argument.

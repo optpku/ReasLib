@@ -49,10 +49,9 @@ theorem is_l_smooth_on.upper_bound
     linarith
   let B := fun t : ℝ ↦ g 0 + t * g' 0 + t ^ 2 * (K / 2)
   have hB (t : ℝ) : HasDerivAt B (g' 0 + K * t) t := by
-    convert (((hasDerivAt_id t).mul_const (g' 0)).const_add (g 0)).add
+    convert! (((hasDerivAt_id t).mul_const (g' 0)).const_add (g 0)).add
       (((hasDerivAt_id t).pow 2).mul_const (K / 2)) using 1
-    dsimp [B]
-    ring
+    simp only [id_eq] <;> ring
   have he : g 1 ≤ B 1 := image_le_of_deriv_right_le_deriv_boundary
     (HasDerivAt.continuousOn hd)
     (fun t ht ↦ (hd t ⟨ht.1, ht.2.le⟩).hasDerivWithinAt)

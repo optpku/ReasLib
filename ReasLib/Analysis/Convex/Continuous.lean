@@ -30,7 +30,7 @@ private lemma continuousWithinAt_toReal_of_leftEndpoint
       · intro hy
         exact Set.mem_singleton_iff.mpr (hsingle y hy)
       · intro hy
-        simpa [Set.mem_singleton_iff.mp hy] using ha
+        simpa [Set.mem_singleton_iff.mp hy] using! ha
     -- On a singleton effective domain, continuity is immediate.
     simpa [s, g, hs_eq] using
       (continuousWithinAt_singleton :
@@ -60,7 +60,7 @@ private lemma continuousWithinAt_toReal_of_leftEndpoint
         ∀ᶠ x in 𝓝[s] a, φ x < y :=
       (upperSemicontinuousWithinAt_iff.mp hφ_upper) y hφa
     have hltc : ∀ᶠ x in 𝓝[s] a, x ∈ s ∧ x < c := by
-      simpa [s] using (inter_mem_nhdsWithin s (Iio_mem_nhds hac))
+      simpa [s] using! (inter_mem_nhdsWithin s (Iio_mem_nhds hac))
     filter_upwards [hltc, hφ_event] with x hx hφx
     have hx_left : a ≤ x := hleft x hx.1
     have hxIcc : x ∈ Set.Icc a c := ⟨hx_left, hx.2.le⟩
@@ -104,7 +104,7 @@ private lemma continuousWithinAt_toReal_of_rightEndpoint
       · intro hy
         exact Set.mem_singleton_iff.mpr (hsingle y hy)
       · intro hy
-        simpa [Set.mem_singleton_iff.mp hy] using ha
+        simpa [Set.mem_singleton_iff.mp hy] using! ha
     -- On a singleton effective domain, continuity is immediate.
     simpa [s, g, hs_eq] using
       (continuousWithinAt_singleton :
@@ -134,7 +134,7 @@ private lemma continuousWithinAt_toReal_of_rightEndpoint
         ∀ᶠ x in 𝓝[s] a, φ x < y :=
       (upperSemicontinuousWithinAt_iff.mp hφ_upper) y hφa
     have hgtc : ∀ᶠ x in 𝓝[s] a, x ∈ s ∧ c < x := by
-      simpa [s] using (inter_mem_nhdsWithin s (Ioi_mem_nhds hca))
+      simpa [s] using! (inter_mem_nhdsWithin s (Ioi_mem_nhds hca))
     filter_upwards [hgtc, hφ_event] with x hx hφx
     have hx_right : x ≤ a := hright x hx.1
     have hxIcc : x ∈ Set.Icc c a := ⟨hx.2.le, hx_right⟩

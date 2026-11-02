@@ -109,11 +109,11 @@ lemma eq_of_same_norm_of_isSymmetricFunction {f : EuclideanSpace ℝ ι → ERea
     f x = (f ∘ toLp 2) (A • (Pi.single i0 ‖x‖ : ι → ℝ)) := by
       simpa [Function.comp_apply] using congrArg f hA.symm
     _ = (f ∘ toLp 2) (Pi.single i0 ‖x‖ : ι → ℝ) := by
-      simpa using hsym.map_smul A (by simp) _
+      simpa using! hsym.map_smul A (by simp) _
     _ = (f ∘ toLp 2) (Pi.single i0 ‖y‖ : ι → ℝ) := by
       simp [hxy]
     _ = (f ∘ toLp 2) (B • (Pi.single i0 ‖y‖ : ι → ℝ)) := by
-      simpa using (hsym.map_smul B (by simp) _).symm
+      simpa using! (hsym.map_smul B (by simp) _).symm
     _ = f y := by
       simpa [Function.comp_apply] using congrArg f hB
 

@@ -99,7 +99,7 @@ theorem exists_feasible_curve_of_linearIndependent
     · have h := congrFun htLift (Sum.inr ⟨j,hj⟩)
       have heq : g j (γ t) = t * inner ℝ (dg j) v := by
         simpa only [C,A,Pi.smul_apply,ContinuousLinearMap.pi_apply,
-          toDualMap_apply_apply,gradients,Sum.elim_inr] using h
+          toDualMap_apply_apply,gradients,Sum.elim_inr] using! h
       rw [heq]
       exact mul_nonneg (le_of_lt htpos) (hvg j hj)
     · exact (htInactive j hj).le

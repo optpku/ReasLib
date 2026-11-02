@@ -232,8 +232,8 @@ lemma harmonic_power_series_behavior (x : ℝ) :
               (fun n : ℕ =>
                 ∑ i ∈ Finset.Iic n, (1 : ℝ) / (i + 1))
               Filter.atTop (𝓝 l) := by
-          simpa [Function.comp] using hIic
-        simpa [hIic_range] using hIic'
+          simpa [Function.comp] using! hIic
+        simpa [hIic_range] using! hIic'
       have hdiv :
           Filter.Tendsto
             (fun n : ℕ => ∑ i ∈ Finset.range (n + 1), (1 : ℝ) / (i + 1))
@@ -337,8 +337,8 @@ lemma harmonic_power_series_behavior (x : ℝ) :
             Filter.Tendsto
               (fun n : ℕ => ∑ i ∈ Finset.Iic n, f i)
               Filter.atTop (𝓝 l) := by
-          simpa [Function.comp] using hIic
-        simpa [hIic_range] using hIic'
+          simpa [Function.comp] using! hIic
+        simpa [hIic_range] using! hIic'
       have hpartial_succ :
           Filter.Tendsto
             (fun n : ℕ => ∑ i ∈ Finset.range (n + 2), f i)

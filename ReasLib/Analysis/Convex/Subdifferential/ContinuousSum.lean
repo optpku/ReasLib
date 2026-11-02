@@ -32,7 +32,7 @@ theorem subdifferentialAt_add_eq_of_continuousAt {E : Type*}
   constructor
   · intro hg
     have hg' : (g : Module.Dual ℝ E) ∈ subdifferential (F₁+F₂) x := by
-      simpa only [F₁,F₂,Pi.add_apply,EReal.coe_add] using hg
+      simpa only [F₁,F₂,Pi.add_apply,EReal.coe_add] using! hg
     rw [heq,Set.mem_add] at hg'
     obtain ⟨p,hp,q,hq,hpq⟩ := hg'
     have hp' : ∀ y, f₁ x+p (y-x)≤f₁ y :=
@@ -52,4 +52,4 @@ theorem subdifferentialAt_add_eq_of_continuousAt {E : Type*}
   · rintro ⟨p,hp,q,hq,rfl⟩
     have h := sum_subdifferential_subset_subdifferential_add F₁ F₂ x
       (Set.mem_add.mpr ⟨(p:Module.Dual ℝ E),hp,(q:Module.Dual ℝ E),hq,rfl⟩)
-    simpa only [F₁,F₂,Pi.add_apply,EReal.coe_add] using h
+    simpa only [F₁,F₂,Pi.add_apply,EReal.coe_add] using! h

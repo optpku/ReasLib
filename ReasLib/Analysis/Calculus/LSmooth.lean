@@ -84,7 +84,7 @@ theorem is_l_smooth_on_iff_lipschitzOnWith_gradient {f : E → ℝ} {D : Set E} 
     have hx' := hdiff x hx
     have hy' := hdiff y hy
     have hxy : ‖InnerProductSpace.toDual ℝ E (∇ f x - ∇ f y)‖ ≤ (L : ℝ) * ‖x - y‖ := by
-      simpa [hx'.hasGradientAt.hasFDerivAt.fderiv, hy'.hasGradientAt.hasFDerivAt.fderiv, map_sub]
+      simpa only [hx'.hasGradientAt.hasFDerivAt.fderiv, hy'.hasGradientAt.hasFDerivAt.fderiv, map_sub]
         using hderiv hx hy
     rwa [(InnerProductSpace.toDual ℝ E).norm_map] at hxy
   · rintro ⟨hdiff, hgrad⟩
@@ -96,7 +96,7 @@ theorem is_l_smooth_on_iff_lipschitzOnWith_gradient {f : E → ℝ} {D : Set E} 
     have hxy : ‖InnerProductSpace.toDual ℝ E (∇ f x - ∇ f y)‖ ≤ (L : ℝ) * ‖x - y‖ := by
       rw [(InnerProductSpace.toDual ℝ E).norm_map]
       exact hgrad hx hy
-    simpa [hx'.hasGradientAt.hasFDerivAt.fderiv, hy'.hasGradientAt.hasFDerivAt.fderiv, map_sub]
+    simpa only [hx'.hasGradientAt.hasFDerivAt.fderiv, hy'.hasGradientAt.hasFDerivAt.fderiv, map_sub]
       using hxy
 
 /-- In a real Hilbert space, `is_l_smooth_on` is equivalently differentiability on `D` together

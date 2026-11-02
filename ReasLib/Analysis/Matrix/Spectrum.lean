@@ -38,7 +38,7 @@ theorem symmetric_matrix_exists_orthogonal_diagonalization
   let hH : X.IsHermitian := hX.isHermitian_of_real
   refine ⟨hH.eigenvectorUnitary, ?_⟩
   simpa [hH, Unitary.conjStarAlgAut_apply, Matrix.conjTranspose_eq_transpose_of_trivial,
-    Function.comp_apply, mul_assoc] using hH.spectral_theorem
+    Function.comp_apply, mul_assoc] using! hH.spectral_theorem
 
 section
 
@@ -196,7 +196,7 @@ lemma hermitian_eigenvalues_monovary {A B : Matrix (Fin n) (Fin n) ℝ}
   have hAB : Monovary hA.eigenvalues₀ hB.eigenvalues₀ :=
     hA.eigenvalues₀_antitone.monovary hB.eigenvalues₀_antitone
   -- Reindexing both lists by the same equivalence preserves monovariance.
-  simpa [Matrix.IsHermitian.eigenvalues, e] using hAB.comp_right e
+  simpa [Matrix.IsHermitian.eigenvalues, e] using! hAB.comp_right e
 
 /-- The Hermitian eigenvalue coordinates differ from the decreasing ordered spectrum by a single
 permutation independent of the matrix. -/
@@ -427,7 +427,7 @@ lemma common_eigenbasis_orthogonal_diagonalization
       have hAij := congrArg (fun v => v i) (hA j)
       simp [Matrix.toLpLin_apply, Matrix.mul_apply, Matrix.diagonal, S,
         Module.Basis.toMatrix_apply] at hAij ⊢
-      simpa [mul_comm, mul_left_comm, mul_assoc] using hAij
+      simpa [mul_comm, mul_left_comm, mul_assoc] using! hAij
     have hSleft : (S : Matrix (Fin n) (Fin n) ℝ) * ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) = 1 :=
       (Matrix.mem_orthogonalGroup_iff (A := (S : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 S.2
     -- Multiply by `Sᵀ` on the right to turn the eigenvector relation into a diagonalization.
@@ -442,7 +442,7 @@ lemma common_eigenbasis_orthogonal_diagonalization
       have hBij := congrArg (fun v => v i) (hB j)
       simp [Matrix.toLpLin_apply, Matrix.mul_apply, Matrix.diagonal, S,
         Module.Basis.toMatrix_apply] at hBij ⊢
-      simpa [mul_comm, mul_left_comm, mul_assoc] using hBij
+      simpa [mul_comm, mul_left_comm, mul_assoc] using! hBij
     have hSleft : (S : Matrix (Fin n) (Fin n) ℝ) * ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) = 1 :=
       (Matrix.mem_orthogonalGroup_iff (A := (S : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 S.2
     -- Reuse the same orthogonal basis matrix for the second diagonalization.

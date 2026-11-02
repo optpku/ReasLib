@@ -202,7 +202,7 @@ theorem geometric_bounds_of_sqrt_kl_descent
       exact hh
     have hroot : 2*Real.sqrt (e (n+1)) ≤ A*β*d n := by
       have hh : 1 ≤ (A*β*d n)/(2*Real.sqrt (e (n+1))) := by
-        convert hrelative using 1 <;> ring
+        convert! hrelative using 1 <;> ring
       have hh' := (le_div_iff₀ (by positivity : 0 < 2*Real.sqrt (e (n+1)))).mp hh
       simpa only [one_mul] using hh'
     have hsq : 4*e (n+1) ≤ K*d n^2 := by
@@ -232,7 +232,7 @@ theorem geometric_bounds_of_sqrt_kl_descent
     exact (le_div_iff₀ hμ).mpr (by nlinarith only [hb])
   have hnonneg : 0 ≤ Real.sqrt (e 0/μ)*(Real.sqrt r)^n := by positivity
   apply (sq_le_sq₀ (hd n) hnonneg).mp
-  convert hsq using 1
+  convert! hsq using 1
   rw [mul_pow,Real.sq_sqrt (div_nonneg (he 0) hμ.le),←pow_mul,
     Nat.mul_comm n 2,pow_mul,Real.sq_sqrt hr0]
 
@@ -292,9 +292,9 @@ theorem tendsto_geometric_of_sqrt_kl_descent_tail {X : Type*}
       have hk := hKL (n+N) (by omega) (by
         simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hn)
       simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hk)
-  exact ⟨hr0,hr1,fun n => by simpa only [Nat.zero_add,Nat.add_comm] using henergy n,
+  exact ⟨hr0,hr1,fun n => by simpa only [Nat.zero_add,Nat.add_comm] using! henergy n,
     p,(tendsto_add_atTop_iff_nat N).mp hp,
-    fun n => by simpa only [Nat.zero_add,Nat.add_comm] using hdist n⟩
+    fun n => by simpa only [Nat.zero_add,Nat.add_comm] using! hdist n⟩
 
 /- Local square-root KL estimates at all cluster points give a geometric tail
 for a compact trajectory, at a common finite objective level. Compactness

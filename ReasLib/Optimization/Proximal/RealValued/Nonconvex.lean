@@ -6,7 +6,7 @@ Authors: Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen
 module
 public import ReasLib.Optimization.Proximal.RealValued.Basic
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct
-public import Mathlib.Topology.Semicontinuous
+public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Abel
@@ -23,7 +23,7 @@ theorem sub_mem_innerProductFrechetSubdifferentialAt_of_mem_prox {E : Type*}
   have hm := ((mem_prox_toEReal_iff f y x).mp h).isLocalMin (by simp)
   have hd : HasFDerivAt (fun z : E => ‖z-y‖^2/2) (toDualMap ℝ E (x-y)) x := by
     have hs := (((hasFDerivAt_id x).sub_const y).norm_sq).const_smul (1/2 : ℝ)
-    convert hs using 1
+    convert! hs using 1
     · funext z
       simp only [Pi.smul_apply, smul_eq_mul, id_eq]
       ring

@@ -37,7 +37,7 @@ lemma tendsto_one_div_abs_add_one :
       have hx' := add_le_add_right hx (1 : ℝ)
       simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hx'
     have h_inv := tendsto_inv_atTop_zero.comp h_abs_add_one
-    simpa [one_div] using h_inv
+    simpa [one_div] using! h_inv
   · have h_abs : Tendsto (fun x : ℝ => |x|) atBot atTop := tendsto_abs_atBot_atTop
     have h_abs_add_one : Tendsto (fun x : ℝ => |x| + 1) atBot atTop := by
       refine Filter.tendsto_atTop.2 ?_
@@ -48,7 +48,7 @@ lemma tendsto_one_div_abs_add_one :
       have hx' := add_le_add_right hx (1 : ℝ)
       simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hx'
     have h_inv := tendsto_inv_atTop_zero.comp h_abs_add_one
-    simpa [one_div] using h_inv
+    simpa [one_div] using! h_inv
 
 /-- For a real number at least one, `(1 + x²) / (1 + x)` is at least `x / 2`. -/
 private lemma one_add_sq_div_one_add_lower_bound {x : ℝ} (hx : 1 ≤ x) :

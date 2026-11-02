@@ -96,7 +96,7 @@ private lemma rightDeriv_intervalIntegrableOnLeftHalf
       -- On interior points, convexity identifies the one-sided derivative with the right derivative.
       simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
     -- Differentiate the affine shift `x ↦ K * x` and subtract the derivative of `g`.
-    simpa [h] using (hasDerivAt_const_mul K).hasDerivWithinAt.sub hg
+    simpa [h] using! (hasDerivAt_const_mul K).hasDerivWithinAt.sub hg
   have hshift_nonneg : ∀ x ∈ Set.Ioo a m, 0 ≤ K - h x := by
     intro x hx
     have hx_int : x ∈ interior (effective_domain f) :=
@@ -174,7 +174,7 @@ private lemma rightDeriv_intervalIntegrableOnRightHalf
       -- On interior points, convexity identifies the one-sided derivative with the right derivative.
       simpa [h] using hconv.hasDerivWithinAt_rightDeriv_of_mem_interior hx_int
     -- Differentiate the affine shift `x ↦ K * x` and subtract it from the derivative of `g`.
-    simpa [h] using hg.sub (hasDerivAt_const_mul K).hasDerivWithinAt
+    simpa [h] using! hg.sub (hasDerivAt_const_mul K).hasDerivWithinAt
   have hshift_nonneg : ∀ x ∈ Set.Ioo m b, 0 ≤ h x - K := by
     intro x hx
     have hx_int : x ∈ interior (effective_domain f) :=
@@ -606,7 +606,7 @@ private lemma lineRestriction_endpointLowerBound_of_rightDerivLowerBound
           HasDerivAt F (A + t * (2 * (B / 2))) t := by
         -- Differentiate the affine-quadratic antiderivative explicitly.
         dsimp [F]
-        simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using
+        simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using!
           ((hasDerivAt_id t).const_mul A).add
             (((hasDerivAt_id t).pow 2).const_mul (B / 2))
       have hderiv_eq : A + t * (2 * (B / 2)) = A + B * t := by
@@ -695,14 +695,14 @@ private lemma existsEuclideanSubgradient_of_memSubdifferential
     have hw_dual : (((InnerProductSpace.toDualMap ℝ E w : StrongDual ℝ E) : Module.Dual ℝ E)) = g := by
       ext u
       have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
-      simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hu
+      simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using! hu
     simpa [hw_dual] using hg
   · -- The chosen Riesz vector reproduces the same pairing as the owner functional at each test
     -- vector.
     intro u
     have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
     simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply,
-      InnerProductSpace.toDualMap_apply_apply] using hu.symm
+      InnerProductSpace.toDualMap_apply_apply] using! hu.symm
 
 
 private lemma leRightDeriv_of_memEuclideanSubdifferentialOnIoo
@@ -818,7 +818,7 @@ private lemma euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_b
     have hyx_realE :
         (((f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) : ℝ) : EReal) ≤
           (((f x).toReal : ℝ) : EReal) := by
-      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hyx
+      simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using! hyx
     have hyx_real' :
         (f y).toReal + (inner ℝ gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
       exact_mod_cast hyx_realE
@@ -1038,7 +1038,7 @@ private lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
   have hy_dom : y ∈ effective_domain f := intrinsicInterior_subset hy
   have hφ_closed : LowerSemicontinuous φ := by
     -- Restrict the closed function `f` to the affine segment from `x` to `y`.
-    simpa [φ, Function.comp] using
+    simpa [φ, Function.comp] using!
       hf_closed.comp (AffineMap.lineMap_continuous (p := x) (q := y))
   have hφ_convex : is_convex_function φ := by
     -- Convexity is preserved by affine precomposition.
@@ -1120,7 +1120,7 @@ private lemma euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
     let φ : ℝ → EReal := fun α ↦ f (yα α)
     have hz_dom : z ∈ effective_domain f := intrinsicInterior_subset hz
     have hφ_closed : LowerSemicontinuous φ := by
-      simpa [φ, yα, Function.comp] using
+      simpa [φ, yα, Function.comp] using!
         hf_closed.comp (AffineMap.lineMap_continuous (p := y) (q := z))
     have hφ_convex : is_convex_function φ := by
       simpa [φ, yα] using
@@ -1315,7 +1315,7 @@ private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
     let φ : ℝ → EReal := fun α ↦ f (AffineMap.lineMap p q α)
     have hφ_closed : LowerSemicontinuous φ := by
       -- Restrict the closed function `f` to a fixed affine segment.
-      simpa [φ, Function.comp] using
+      simpa [φ, Function.comp] using!
         hf_closed.comp (AffineMap.lineMap_continuous (p := p) (q := q))
     have hφ_convex : is_convex_function φ := by
       -- Convexity is preserved by affine precomposition.
@@ -1332,7 +1332,7 @@ private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
         ContinuousOn (fun α : ℝ ↦ (σ / 2) * ‖AffineMap.lineMap p q α‖ ^ (2 : ℕ))
           (Set.Icc (0 : ℝ) 1) := by
       exact (continuous_const.mul ((AffineMap.lineMap_continuous (p := p) (q := q)).norm.pow 2)).continuousOn
-    simpa [ψ, φ] using htoReal_cont.sub hquad_cont
+    simpa [ψ, φ] using! htoReal_cont.sub hquad_cont
   refine ⟨effective_domain_convex_of_is_convex_function hf_convex, ?_⟩
   intro x hx y hy a b ha hb hab
   by_cases ha0 : a = 0
@@ -1388,7 +1388,7 @@ private lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBoun
     have hxα_cont : ContinuousOn (fun α : ℝ ↦ ψ (xα α)) (Set.Icc (0 : ℝ) 1) := by
       simpa [xα] using hψ_line_cont hx hz_dom
     have hconst : ContinuousOn (fun _ : ℝ ↦ b * ψ y) (Set.Icc (0 : ℝ) 1) := continuousOn_const
-    simpa [R] using (hxα_cont.const_smul (1 - b)).add hconst
+    simpa [R] using! (hxα_cont.const_smul (1 - b)).add hconst
   have hinterior_jensen : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
     intro α hα
     have hshift :=

@@ -220,7 +220,7 @@ lemma taylor_with_remainder_neg {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}
     by
       have houter : ContDiffAt ℝ (n + 1) f (-(-x0)) := by
         simpa [neg_neg] using hcontAt
-      simpa [g] using houter.comp (-x0) (by simpa using contDiff_neg.contDiffAt)
+      simpa [g] using! houter.comp (-x0) (by simpa using contDiff_neg.contDiffAt)
   obtain ⟨c, hc, hceq⟩ :=
     taylor_with_remainder_pos (f := g) (x0 := -x0) (x := -x) (n := n)
       hxneg hcont_neg hcontAt_neg

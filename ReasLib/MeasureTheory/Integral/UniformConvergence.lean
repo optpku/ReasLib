@@ -84,7 +84,7 @@ theorem IntervalIntegrable.of_tendstoUniformlyOn_Icc
   have h_dom :
       MeasureTheory.Integrable (fun x => ‖fseq N x‖ + 1)
         (MeasureTheory.volume.restrict (Set.uIoc a b)) := by
-    simpa using h_int_norm.add h_const
+    simpa using! h_int_norm.add h_const
   have h_int_f :
       MeasureTheory.Integrable f (MeasureTheory.volume.restrict (Set.uIoc a b)) :=
     MeasureTheory.Integrable.mono' h_dom h_aesm hbound_ae

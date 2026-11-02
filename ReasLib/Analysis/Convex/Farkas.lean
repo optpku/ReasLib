@@ -73,10 +73,10 @@ theorem mem_dual_negativeTransposeImage_iff
       simpa [PointedCone.mem_positive] using hy
     have hAy : 0 ≤ dotProduct y (-(A *ᵥ x)) := by
       refine dotProduct_nonneg_of_nonneg hy' ?_
-      simpa using fun i ↦ neg_nonneg.mpr (hx i)
+      simpa using! fun i ↦ neg_nonneg.mpr (hx i)
     -- Rewrite the dual pairing through the transpose matrix identity.
     simpa [dotProductBilin, Matrix.mulVecLin_apply, Matrix.dotProduct_mulVec,
-      Matrix.mulVec_transpose, dotProduct_neg] using hAy
+      Matrix.mulVec_transpose, dotProduct_neg] using! hAy
 
 /-- The negative of a vector belongs to the negative transpose image cone exactly
 when the vector has a nonnegative transpose preimage. -/
@@ -106,7 +106,7 @@ private theorem negativeTransposeImage_isClosed
     (A : Matrix (Fin m) (Fin n) ℝ) :
     IsClosed ((((PointedCone.positive ℝ (Fin m → ℝ)).map (-Aᵀ).mulVecLin :
       PointedCone ℝ (Fin n → ℝ)) : Set (Fin n → ℝ))) := by
-  simpa only [PointedCone.coe_map, PointedCone.positive] using
+  simpa only [PointedCone.coe_map, PointedCone.positive] using!
     NonnegativeOrthant.isClosed_image (-Aᵀ).mulVecLin
 
 end Matrix
@@ -156,11 +156,11 @@ theorem farkas_lemma_second_formulation
   · rintro ⟨y, hy_nonneg, hy_eq⟩ x hx
     have hy_nonneg' : (0 : Fin m → ℝ) ≤ y := hy_nonneg
     have hneg_mulVec_nonneg : (0 : Fin m → ℝ) ≤ -(A *ᵥ x) := by
-      simpa using fun i ↦ neg_nonneg.mpr (hx i)
+      simpa using! fun i ↦ neg_nonneg.mpr (hx i)
     have hpair_nonneg : 0 ≤ dotProduct y (-(A *ᵥ x)) := by
       exact dotProduct_nonneg_of_nonneg hy_nonneg' hneg_mulVec_nonneg
     have hpair_nonpos : dotProduct y (A *ᵥ x) ≤ 0 := by
-      simpa [dotProduct_neg] using hpair_nonneg
+      simpa [dotProduct_neg] using! hpair_nonneg
     -- Rewrite the objective through the transpose certificate and close by coordinatewise
     -- nonnegativity.
     calc

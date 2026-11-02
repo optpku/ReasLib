@@ -29,7 +29,7 @@ lemma hasFDerivAt_sqrtOneAddSqNorm (x : E) :
   have hsq : HasFDerivAt (fun y : E ↦ ‖y‖ ^ (2 : ℕ)) (2 • innerSL ℝ x) x :=
     hasStrictFDerivAt_norm_sq x |>.hasFDerivAt
   have hbase : HasFDerivAt (fun y : E ↦ 1 + ‖y‖ ^ (2 : ℕ)) (2 • innerSL ℝ x) x := by
-    convert (hasFDerivAt_const (1 : ℝ) x).add hsq using 1
+    convert! (hasFDerivAt_const (1 : ℝ) x).add hsq using 1
     ext y
     simp
   have hpos : (1 + ‖x‖ ^ (2 : ℕ) : ℝ) ≠ 0 := by
@@ -37,7 +37,7 @@ lemma hasFDerivAt_sqrtOneAddSqNorm (x : E) :
   have hsqrt : Real.sqrt (1 + ‖x‖ ^ (2 : ℕ)) ≠ 0 := by
     positivity
   -- Then apply the scalar square-root chain rule and simplify the coefficient.
-  convert hbase.sqrt hpos using 1
+  convert! hbase.sqrt hpos using 1
   ext y
   field_simp [hsqrt]
   simp [OpenPartialHomeomorph.univUnitBall_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply]
@@ -75,12 +75,12 @@ lemma hasDerivAt_invSqrtOneAddSqNormAlongLine (x d : E) (t : ℝ) :
         ((innerSL ℝ (OpenPartialHomeomorph.univUnitBall (x + t • d))) d)
         t := by
     -- Compose the Fréchet derivative of `√(1 + ‖·‖²)` with the affine line.
-    simpa [Function.comp] using
+    simpa [Function.comp] using!
       (hasFDerivAt_sqrtOneAddSqNorm (x := x + t • d)).comp_hasDerivAt t hline
   have hsqrt_ne : Real.sqrt (1 + ‖x + t • d‖ ^ (2 : ℕ)) ≠ 0 := by
     positivity
   -- Normalize the inverse derivative before reusing it in the vector-valued product rule.
-  simpa [radialLineInvCoeff_eq] using hsqrt.inv hsqrt_ne
+  simpa [radialLineInvCoeff_eq] using! hsqrt.inv hsqrt_ne
 
 /-- Along an affine line, the derivative of the canonical unit-ball map is the tangential
 term minus the radial correction term. -/
@@ -101,7 +101,7 @@ lemma OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine (x d : E) (t : ℝ)
         t :=
     hasDerivAt_invSqrtOneAddSqNormAlongLine (x := x) (d := d) (t := t)
   -- Apply the product rule after normalizing the inverse derivative.
-  convert hinv.smul hline using 1
+  convert! hinv.smul hline using 1
   rw [sub_eq_add_neg, neg_smul, inv_pow]
 
 /-- The derivative of the canonical unit-ball map along an affine line has norm at most

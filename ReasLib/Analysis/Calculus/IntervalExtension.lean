@@ -73,8 +73,8 @@ private lemma IntervalExtension.continuous_derivPartialSum_restrict
       have hterm : Continuous (fun y : Set.Icc a b => deriv (f (N + 1)) y) := by
         have hcont : ContinuousOn (fun x => deriv (f (N + 1)) x) (Set.Icc a b) := h_diff_cont N
         rw [continuousOn_iff_continuous_restrict] at hcont
-        simpa using hcont
-      simpa [Finset.sum_range_succ] using ih.add hterm
+        simpa using! hcont
+      simpa [Finset.sum_range_succ] using! ih.add hterm
 
 /-- The derivative of the extended partial sum is the interval extension of the derivative partial sum at every real point. -/
 lemma hasDerivAt_derivPartialSumExtension

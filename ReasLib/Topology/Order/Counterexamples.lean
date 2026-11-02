@@ -144,7 +144,7 @@ lemma exists_strictMonoOn_Icc_discontinuous_at_one_sub_inv_nat :
         have hpos : 0 < 1 - ck := by linarith
         exact ne_of_gt hpos
       have hcont := (continuousAt_const.sub continuousAt_id).inv₀ hneq
-      simpa [one_div, ck, c] using hcont
+      simpa [one_div, ck, c] using! hcont
     have hpowpos : 0 < (1 / 2 : ℝ) ^ k.succ := by positivity
     set ε : ℝ := (1 / 2 : ℝ) ^ k.succ / 2
     have hεpos : 0 < ε := by
@@ -393,7 +393,7 @@ lemma jump_function_discontinuous_range_continuous_inverse :
           have hx0 : ¬ x < 0 := not_lt.mpr (le_of_lt hx)
           simp [h, hx0]
         have hlin : ContinuousAt (fun x : ℝ => x - 1) y := by
-          simpa [sub_eq_add_neg] using
+          simpa [sub_eq_add_neg] using!
             (continuousAt_id.add (continuousAt_const : ContinuousAt (fun _ : ℝ => (-1 : ℝ)) y))
         have hlim : Tendsto h (nhds y) (nhds (y - 1)) :=
           (tendsto_congr' heq).2 hlin.tendsto
@@ -406,10 +406,10 @@ lemma jump_function_discontinuous_range_continuous_inverse :
         intro y
         rcases y.property with hyneg | hyge
         · have hycont : ContinuousAt h (y : ℝ) := h_cont_neg hyneg
-          simpa [h] using hycont.comp continuous_subtype_val.continuousAt
+          simpa [h] using! hycont.comp continuous_subtype_val.continuousAt
         · have hypos : 0 < (y : ℝ) := by linarith
           have hycont : ContinuousAt h (y : ℝ) := h_cont_pos hypos
-          simpa [h] using hycont.comp continuous_subtype_val.continuousAt
+          simpa [h] using! hycont.comp continuous_subtype_val.continuousAt
       simpa [h] using hcont
 
 end Real

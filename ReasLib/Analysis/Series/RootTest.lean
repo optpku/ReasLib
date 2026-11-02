@@ -54,8 +54,8 @@ lemma root_test_abs_converges {x : ℕ → ℝ} {L : ℝ}
       have hn_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
       simpa only [Real.rpow_natCast] using
         (Real.rpow_inv_le_iff_of_pos (abs_nonneg _) hr_nonneg hn_pos).mp
-          (by simpa only [one_div] using hroot_le')
-    simpa [Real.norm_eq_abs] using habs
+          (by simpa only [one_div] using! hroot_le')
+    simpa [Real.norm_eq_abs] using! habs
   have hgeom : Summable (fun n : ℕ => r ^ n) :=
     summable_geometric_of_lt_one hr0 hr1
   have hgeom_tail : Summable (fun n : ℕ => r ^ (n + N + 1)) :=
@@ -112,7 +112,7 @@ lemma root_test_diverges {x : ℕ → ℝ} {L : ℝ}
       have hn_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
       simpa only [Real.rpow_natCast] using
         (Real.lt_rpow_inv_iff_of_pos hr0 (abs_nonneg _) hn_pos).mp
-          (by simpa only [one_div] using hroot')
+          (by simpa only [one_div] using! hroot')
     have hpow1 : 1 ≤ r ^ (n + 1) := one_le_pow₀ (le_of_lt hr1)
     exact le_trans hpow1 (le_of_lt hpow)
   have hcontr : ∃ᶠ n : ℕ in Filter.atTop, False := by

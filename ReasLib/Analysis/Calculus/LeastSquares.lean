@@ -20,7 +20,7 @@ theorem ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq (A : E →L[ℝ]
     HasGradientAt (fun u : E => c * ‖A u-b‖ ^ 2) ((2*c) • A.adjoint (A x-b)) x := by
   rw [hasGradientAt_iff_hasFDerivAt]
   have hA : HasFDerivAt (fun u : E => A u-b) A x := A.hasFDerivAt.sub_const b
-  convert hA.norm_sq.const_mul c using 1
+  convert! hA.norm_sq.const_mul c using 1
   ext u
   simp [InnerProductSpace.toDual_apply_apply,
     ContinuousLinearMap.adjoint_inner_left, mul_comm, mul_assoc]

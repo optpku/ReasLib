@@ -122,27 +122,27 @@ theorem f_proper
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
 /-- The smooth term of a composite smooth minimization problem is proper. -/
-instance instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem
+theorem instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     IsProperExtendedRealFunction f :=
   h.f_proper
 
 /-- The nonsmooth term of a composite smooth minimization problem is proper. -/
-instance instIsProperExtendedRealFunctionRight
+theorem instIsProperExtendedRealFunctionRight
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     IsProperExtendedRealFunction g :=
   h.g_proper
 
 /-- The nonsmooth term of a composite smooth minimization problem yields a `Fact` witness for
 lower semicontinuity. -/
-instance instFactLowerSemicontinuousRightOfIsCompositeSmoothMinimizationProblem
+theorem instFactLowerSemicontinuousRightOfIsCompositeSmoothMinimizationProblem
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (LowerSemicontinuous g) :=
   ⟨h.g_closed⟩
 
 /-- The nonsmooth term of a composite smooth minimization problem yields a `Fact` witness for
 convexity. -/
-instance instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem
+theorem instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     Fact (is_convex_function g) :=
   ⟨h.g_convex⟩

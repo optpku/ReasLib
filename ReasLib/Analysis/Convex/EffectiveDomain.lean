@@ -305,9 +305,9 @@ public theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
   rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous, SeqContinuous]
   constructor
   · intro hg x xstar hx
-    simpa using hg ((tendsto_subtype_rng).2 hx)
+    simpa using! hg ((tendsto_subtype_rng).2 hx)
   · intro hg x xstar hx
-    simpa using hg x xstar ((tendsto_subtype_rng).1 hx)
+    simpa using! hg x xstar ((tendsto_subtype_rng).1 hx)
 
 end
 

@@ -54,7 +54,7 @@ lemma geometricSeries_pointwise :
     tendsto_pow_atTop_nhds_zero_of_abs_lt_one hxabs
   have hpow :
       Filter.Tendsto (fun n : ℕ => (x : ℝ) ^ (n + 1)) Filter.atTop (nhds (0 : ℝ)) := by
-    simpa using hpow0.comp (Filter.tendsto_add_atTop_nat 1)
+    simpa using! hpow0.comp (Filter.tendsto_add_atTop_nat 1)
   have hnum :
       Filter.Tendsto (fun n : ℕ => (x : ℝ) - (x : ℝ) ^ (n + 1)) Filter.atTop
         (nhds (x : ℝ)) := by
@@ -279,7 +279,7 @@ theorem geometricSeries_uniform_on_Icc {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     Continuous (geometricSeriesSumOnIcc r) := by
   have hcont : ∀ n, Continuous (geometricSeriesTermOnIcc r n) := by
     intro n
-    simpa [geometricSeriesTermOnIcc] using (continuous_subtype_val.pow n)
+    simpa [geometricSeriesTermOnIcc] using! (continuous_subtype_val.pow n)
   have hbounded : ∀ n, IsBoundedRealFunction (geometricSeriesTermOnIcc r n) := by
     intro n
     refine ⟨r ^ n, ?_, ?_⟩

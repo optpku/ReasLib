@@ -398,7 +398,7 @@ theorem integrable_and_integral_eq_of_upperLowerIntegrals_eq
           _ ≤ ENNReal.ofReal (1 / (n + 1 : ℝ)) := hRawInterBound n
       have hInvTendsto :
           Filter.Tendsto (fun n : ℕ => ENNReal.ofReal (1 / (n + 1 : ℝ))) Filter.atTop (nhds 0) := by
-        simpa using
+        simpa using!
           (ENNReal.continuous_ofReal.tendsto 0).comp
             (tendsto_one_div_add_atTop_nhds_zero_nat :
               Filter.Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) Filter.atTop (nhds 0))

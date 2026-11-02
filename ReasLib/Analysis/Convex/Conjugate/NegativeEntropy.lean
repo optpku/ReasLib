@@ -248,7 +248,7 @@ theorem negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex (α : ℝ) :
   have htranslated :
       ConvexOn ℝ (Set.preimage (WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) (stdSimplex ℝ (Fin n)))
         (fun x : WithLp 1 (Fin n → ℝ) ↦ (negative_entropy_on_stdSimplex n (WithLp.ofLp x)).toReal - α) := by
-    simpa [sub_eq_add_neg] using hbaseConvex.add_const (-α)
+    simpa [sub_eq_add_neg] using! hbaseConvex.add_const (-α)
   refine htranslated.congr ?_
   intro x hx
   symm
@@ -513,7 +513,7 @@ private lemma segmentCoordMulLog_hasDerivWithinAt2
           (((hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)).mul_const (x i))
       have hright : HasDerivAt (fun u : ℝ ↦ u * y i) (y i) t := by
         simpa [mul_comm] using ((hasDerivAt_id t).mul_const (y i))
-      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hleft.add hright
+      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using! hleft.add hright
     exact hsegmentAt.hasDerivWithinAt
   constructor
   · -- Compose `u ↦ u log u` with the affine segment coordinate.
@@ -521,7 +521,7 @@ private lemma segmentCoordMulLog_hasDerivWithinAt2
         HasDerivAt (fun u : ℝ ↦ u * Real.log u)
           (Real.log ((1 - t) * x i + t * y i) + 1)
           ((1 - t) * x i + t * y i) := Real.hasDerivAt_mul_log hne
-    simpa using hMulLog.comp_hasDerivWithinAt t hsegment
+    simpa using! hMulLog.comp_hasDerivWithinAt t hsegment
   · -- Differentiate the logarithmic gradient factor and keep the constant direction outside.
     have hLog :
         HasDerivAt (fun u : ℝ ↦ Real.log u + 1)
@@ -533,7 +533,7 @@ private lemma segmentCoordMulLog_hasDerivWithinAt2
           (fun u : ℝ ↦ Real.log ((1 - u) * x i + u * y i))
           ((((1 - t) * x i + t * y i)⁻¹) * (y i - x i))
           (interior (Set.Icc (0 : ℝ) 1)) t := by
-      simpa using (Real.hasDerivAt_log hne).comp_hasDerivWithinAt t hsegment
+      simpa using! (Real.hasDerivAt_log hne).comp_hasDerivWithinAt t hsegment
     have hcomp :
         HasDerivWithinAt
           (fun u : ℝ ↦ Real.log ((1 - u) * x i + u * y i) + 1)
@@ -583,7 +583,7 @@ private lemma entropySliceConvexOn_activeSupport
       have hquadCont : Continuous fun t : ℝ ↦ (t * (1 - t) / 2) * Lsq := by
         continuity
       exact hquadCont.continuousOn
-    simpa [s, Lsq] using hsum.add hquad
+    simpa [s, Lsq] using! hsum.add hquad
   · intro t ht
     -- Sum the coordinate derivatives and add the explicit quadratic correction derivative.
     have hsum :
@@ -636,7 +636,7 @@ private lemma entropySliceConvexOn_activeSupport
             HasDerivAt (fun u : ℝ ↦ u * (1 - u) / 2) ((1 - 2 * t) / 2) t := by
           have hmul : HasDerivAt (fun u : ℝ ↦ u * (1 - u)) (1 - 2 * t) t := by
             have hsub : HasDerivAt (fun u : ℝ ↦ u - u ^ (2 : ℕ)) (1 - 2 * t) t := by
-              simpa [pow_two, mul_comm, mul_left_comm, mul_assoc] using
+              simpa [pow_two, mul_comm, mul_left_comm, mul_assoc] using!
                 (hasDerivAt_id t).sub ((hasDerivAt_id t).pow 2)
             convert hsub using 1
             funext u
@@ -644,7 +644,7 @@ private lemma entropySliceConvexOn_activeSupport
           simpa using hmul.div_const (2 : ℝ)
         simpa using hbase.mul_const Lsq
       simpa using hquadAt.hasDerivWithinAt
-    simpa [s, Lsq] using hsum.add hquad
+    simpa [s, Lsq] using! hsum.add hquad
   · intro t ht
     -- Differentiate the first-derivative formula once more and record the constant second
     -- derivative of the quadratic correction.
@@ -689,12 +689,12 @@ private lemma entropySliceConvexOn_activeSupport
           HasDerivAt (fun u : ℝ ↦ ((1 - 2 * u) / 2) * Lsq) (-Lsq) t := by
         have hbase : HasDerivAt (fun u : ℝ ↦ (1 - 2 * u) / 2) (-1) t := by
           have hnum : HasDerivAt (fun u : ℝ ↦ 1 - 2 * u) (-2) t := by
-            simpa [two_mul, mul_comm, mul_left_comm, mul_assoc] using
+            simpa [two_mul, mul_comm, mul_left_comm, mul_assoc] using!
               (hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_id t).const_mul (2 : ℝ))
           simpa using hnum.div_const (2 : ℝ)
         simpa using hbase.mul_const Lsq
       simpa using hquadAt.hasDerivWithinAt
-    simpa [s, Lsq, sub_eq_add_neg] using hsum.add hquad
+    simpa [s, Lsq, sub_eq_add_neg] using! hsum.add hquad
   · intro t ht
     have ht' : t ∈ Set.Ioo (0 : ℝ) 1 := by
       simpa [interior_Icc] using ht

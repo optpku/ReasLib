@@ -98,11 +98,11 @@ lemma strict_y_cut_indicator_dotProduct_eq
   let e : Fin n → ℝ := fun i => if i ≤ m then (1 : ℝ) else 0
   -- First show that the unpermuted prefix indicator is itself a rearrangement equality case.
   have hxe : Monovary x e := by
-    simpa [e, Function.comp_apply] using
+    simpa [e, Function.comp_apply] using!
       (strict_y_cut_indicator_monovary (σ := Equiv.refl (Fin n)) hy hxy m hm hgap)
   -- Then transport the same strict-cut argument through the permutation `σ`.
   have hxeσ : Monovary x (e ∘ σ) := by
-    simpa [e, Function.comp_apply] using
+    simpa [e, Function.comp_apply] using!
       (strict_y_cut_indicator_monovary (σ := σ) hy hmono m hm hgap)
   -- Equality in the rearrangement inequality for the binary indicator gives the desired sum.
   have hEq :
@@ -245,8 +245,8 @@ lemma antitone_distinct_values_have_strict_cut_between
         simpa using le_of_not_gt hnot_gt
   let r : Fin n := ⟨rNat, hrNat_lt_n⟩
   refine ⟨r, hrNat_succ_lt_n, ?_, ?_, ?_⟩
-  · simpa [r] using hirNat
-  · simpa [r] using hrNat_lt_j
+  · simpa [r] using! hirNat
+  · simpa [r] using! hrNat_lt_j
   · have hPr_val' : x r > x j := by
         simpa [r] using hPr_val
     simpa [r] using lt_of_le_of_lt hnext_le hPr_val'
@@ -290,7 +290,7 @@ lemma sort_toDual_eq_of_antitone_multiset_eq
         ((List.ofFn (f ∘ Tuple.sort (OrderDual.toDual ∘ f)) : List α) : Multiset α) =
           (List.ofFn f : List α) := by
       exact Multiset.coe_eq_coe.mpr hperm
-    simpa [Fin.univ_val_map] using hLists
+    simpa [Fin.univ_val_map] using! hLists
   -- The decreasingly sorted tuple and the target antitone tuple are two antitone representatives
   -- of the same multiset, hence they agree pointwise.
   exact antitone_eq_of_multiset_eq hsorted hg (hsortedMultiset.trans hfg)
@@ -305,7 +305,7 @@ lemma multiset_map_comp_perm
       ((List.ofFn (f ∘ σ) : List α) : Multiset α) = (List.ofFn f : List α) := by
     exact Multiset.coe_eq_coe.mpr hperm
   -- Reading the tuple as a multiset forgets only the order, so permutation leaves it unchanged.
-  simpa [Fin.univ_val_map] using hLists
+  simpa [Fin.univ_val_map] using! hLists
 
 /-- The `0/1` indicator of a prefix in `Fin n` is antitone in the
 ambient order. -/

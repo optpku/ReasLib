@@ -80,7 +80,7 @@ theorem PiLp.sSup_piDualPairing_weightedUnitBall_eq_dualNorm
     constructor
     · rintro ⟨u, hu, rfl⟩
       refine ⟨WithLp.toLp (2 : ENNReal) (fun i ↦ Real.sqrt (ω i : ℝ) • u i), ?_, ?_⟩
-      · exact mem_closedBall_zero_iff.mpr <| by simpa only [hnorm] using hu
+      · exact mem_closedBall_zero_iff.mpr <| by simpa only [hnorm] using! hu
       · exact congrArg abs (hpair u)
     · rintro ⟨x, hx, rfl⟩
       let u : ∀ i, E i := fun i ↦ (Real.sqrt (ω i : ℝ))⁻¹ • x i

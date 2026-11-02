@@ -70,7 +70,7 @@ theorem is_l_smooth_on.projected_gradient_descent
     rw [hind,prox_extendedIndicator_eq_projection_mapping C ⟨x,hx⟩]
     exact hy
   obtain ⟨s,hs,he⟩ := hf.proximal_gradient_descent_ereal ht
-    (by simpa using extendedIndicator_of_mem hx)
+    (by simpa using! extendedIndicator_of_mem hx)
     (by simp [extendedIndicator_of_mem hyC]) hp
   have hs0 : s = 0 := by simpa [extendedIndicator_of_mem hyC] using hs.symm
   simpa [hs0] using he

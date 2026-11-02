@@ -211,7 +211,7 @@ private lemma limUnder_sections_eq_of_continuousAt
     have hpair : ContinuousAt (fun y : ℝ => (x0, y)) y0 :=
       ContinuousAt.prodMk continuousAt_const continuousAt_id
     have hy : ContinuousAt (fun y : ℝ => f (x0, y)) y0 := by
-      simpa [Function.comp] using
+      simpa [Function.comp] using!
         (ContinuousAt.comp (g:=f) (f:=fun y : ℝ => (x0, y)) hf hpair)
     have hlim :
         limUnder (nhds y0) (fun y => f (x0, y)) = f (x0, y0) :=
@@ -221,7 +221,7 @@ private lemma limUnder_sections_eq_of_continuousAt
     have hpair : ContinuousAt (fun x : ℝ => (x, y0)) x0 :=
       ContinuousAt.prodMk continuousAt_id continuousAt_const
     have hx : ContinuousAt (fun x : ℝ => f (x, y0)) x0 := by
-      simpa [Function.comp] using
+      simpa [Function.comp] using!
         (ContinuousAt.comp (g:=f) (f:=fun x : ℝ => (x, y0)) hf hpair)
     have hlim :
         limUnder (nhds x0) (fun x => f (x, y0)) = f (x0, y0) :=
@@ -252,7 +252,7 @@ public theorem iterated_limsup_liminf_eq_of_continuousAt
   have hswap : ContinuousAt (fun p : ℝ × ℝ => (p.2, p.1)) (y0, x0) :=
     continuous_swap.continuousAt
   have hg : ContinuousAt g (y0, x0) := by
-    simpa [g, Function.comp] using
+    simpa [g, Function.comp] using!
       (ContinuousAt.comp (g:=f) (f:=fun p : ℝ × ℝ => (p.2, p.1)) hf hswap)
   have hlimsup_y :
       Filter.Tendsto (fun y => Filter.limsup (fun x => f (x, y)) (nhds x0)) (nhds y0)

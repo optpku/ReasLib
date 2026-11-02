@@ -35,7 +35,7 @@ theorem exists_half_squared_diameter_bound_of_isCompact
   have hdiff_cont : Continuous (fun p : E × E ↦ p.1 - p.2) :=
     continuous_fst.sub continuous_snd
   have hφ_cont : Continuous φ := by
-    simpa [φ] using continuous_const.mul ((continuous_norm.comp hdiff_cont).pow 2)
+    simpa [φ] using! continuous_const.mul ((continuous_norm.comp hdiff_cont).pow 2)
   have hφ_on : ContinuousOn φ (C ×ˢ C) := hφ_cont.continuousOn
   obtain ⟨Θ, hΘ⟩ :=
     bddAbove_def.mp (IsCompact.bddAbove_image (hC_compact.prod hC_compact) hφ_on)

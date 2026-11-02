@@ -31,7 +31,7 @@ theorem HasGradientAtFilter.add (hf : HasGradientAtFilter f f' x L)
     (hg : HasGradientAtFilter g g' x L) :
     HasGradientAtFilter (fun y ↦ f y + g y) (f' + g') x L := by
   unfold HasGradientAtFilter at *
-  simpa only [map_add] using hf.add hg
+  simpa only [map_add] using! hf.add hg
 
 /-- Gradients within a set add. -/
 theorem HasGradientWithinAt.add (hf : HasGradientWithinAt f f' s x)
@@ -115,7 +115,7 @@ theorem gradient_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
 theorem HasGradientAtFilter.neg (h : HasGradientAtFilter f f' x L) :
     HasGradientAtFilter (fun y ↦ -f y) (-f') x L := by
   unfold HasGradientAtFilter at *
-  simpa only [map_neg] using h.neg
+  simpa only [map_neg] using! h.neg
 
 /-- Negating a function negates its gradient within a set. -/
 theorem HasGradientWithinAt.neg (h : HasGradientWithinAt f f' s x) :

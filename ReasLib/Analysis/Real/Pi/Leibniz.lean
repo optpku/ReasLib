@@ -24,7 +24,7 @@ lemma hasSum_alternating_inv_odd_pi_div_four_conditional :
     HasSum (fun n : ℕ => (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ))) (Real.pi / 4)
       (SummationFilter.conditional ℕ) := by
   rw [HasSum, SummationFilter.conditional_filter_eq_map_range, Filter.tendsto_map'_iff]
-  simpa using Real.tendsto_sum_pi_div_four
+  simpa using! Real.tendsto_sum_pi_div_four
 
 /-- The positive odd-reciprocal series is not summable. -/
 lemma not_summable_inv_odd :

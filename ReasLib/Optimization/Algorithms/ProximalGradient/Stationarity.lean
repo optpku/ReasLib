@@ -83,7 +83,7 @@ theorem is_l_smooth_on.proximal_gradient_critical_of_tendsto_pair_ereal
     (tendsto_add_atTop_iff_nat N).mpr hy,?_,fun n => toDualMap ℝ E (v n),?_,fun n => (hres n).1⟩
   · have h := (tendsto_add_atTop_iff_nat N).mpr htotal
     simpa only [Function.comp_def,hr,←EReal.coe_add] using h
-  · simpa only [map_zero] using ((toDualMap ℝ E).continuous.tendsto (0:E)).comp hv
+  · simpa only [map_zero] using! ((toDualMap ℝ E).continuous.tendsto (0:E)).comp hv
 
 /- A convergent forward-backward orbit has a limiting-critical EReal objective
 limit when steps are bounded away from zero. No upper-step, convexity or KL

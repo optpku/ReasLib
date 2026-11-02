@@ -62,7 +62,7 @@ theorem LinearMap.IsPositive.norm_eq_eigenvalues_zero
       Module.End.HasEigenvalue S
         (⨆ x : {x : E // x ≠ 0}, S.toContinuousLinearMap.rayleighQuotient x) := by
     -- The maximal Rayleigh quotient is itself an eigenvalue of the symmetric operator.
-    simpa [ContinuousLinearMap.rayleighQuotient] using
+    simpa [ContinuousLinearMap.rayleighQuotient] using!
       (@LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional
         ℝ _ E _ _ _ S hnontrivial hS.isSymmetric)
   obtain ⟨j, hj⟩ := hS.isSymmetric.exists_eigenvalues_eq hn hM_eig

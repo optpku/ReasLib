@@ -61,7 +61,7 @@ theorem is_l_smooth_on.averaged_proximal_gradient_step_potential (hf : is_l_smoo
     linarith [hk']
   have hscaled := mul_le_mul_of_nonneg_left hklinear (sq_nonneg θ)
   have hh' : a*θ*(h w-h z) ≤ θ^2*inner ℝ (v-w) (w-z)-a*θ*inner ℝ (gradient f y) (w-z) := by
-    convert hscaled using 1 <;> field_simp [hθ.ne']
+    convert! hscaled using 1 <;> field_simp [hθ.ne']
   have hm := mul_le_mul_of_nonneg_left hf' ha
   have hhh := mul_le_mul_of_nonneg_left hjh ha
   have hn : ‖v-z‖^2=‖w-v‖^2+2*inner ℝ (v-w) (w-z)+‖w-z‖^2 := by
@@ -100,7 +100,7 @@ theorem is_l_smooth_on.averaged_proximal_gradient_rate (hf : is_l_smooth_on f un
   have hc' (n : ℕ) : A (n+1)*B (n+1) ≤ A n := by
     have h := mul_le_mul_of_nonneg_left (hrec n) (show (0 : ℝ) ≤ 2 by norm_num)
     dsimp [A, B]
-    convert h using 1 <;> ring
+    convert! h using 1 <;> ring
   have hgap (n : ℕ) : 0 ≤ g (n+1) := sub_nonneg.mpr (hz (mem_univ _))
   have hb := weighted_potential_le_initial (g:=g) (V:=V) (A:=A) (B:=B)
     (by simp [B, hinit]) hgap hc' hs k
@@ -138,7 +138,7 @@ theorem is_l_smooth_on.averaged_proximal_gradient_standard_rate_and_tendsto
     simp [θ, show n+2-1 = n+1 by omega]
   have hrec (n : ℕ) : (1-θ (n+2))*a/θ (n+2)^2 ≤ a/θ (n+1)^2 := by
     rw [hs2, hs]
-    convert mul_le_mul_of_nonneg_right (accelerationWeight_recurrence n) ha.le using 1 <;> ring
+    convert! mul_le_mul_of_nonneg_right (accelerationWeight_recurrence n) ha.le using 1 <;> ring
   have hr (n : ℕ) : (f (x (n+1))+h (x (n+1)))-(f z+h z) ≤
       accelerationWeight n^2/(2*a)*‖v 0-z‖^2 := by
     simpa only [hs] using hf.averaged_proximal_gradient_rate hc hh
@@ -150,7 +150,7 @@ theorem is_l_smooth_on.averaged_proximal_gradient_standard_rate_and_tendsto
       (by simpa only [hs] using hx) hz n
   constructor
   · intro n
-    convert hr n using 1
+    convert! hr n using 1
     have hd : (n : ℝ)+2 ≠ 0 := by positivity
     try dsimp [accelerationWeight]
     field_simp [ha.ne', hd]

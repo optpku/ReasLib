@@ -26,7 +26,7 @@ public theorem lowerSemicontinuous_proximal_objective
   have hpenalty_closed : LowerSemicontinuous
       (fun u : E ↦ ((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ)) : ℝ) : EReal)) :=
     continuous_real_isClosed (by fun_prop)
-  simpa only [proximal_objective_apply] using
+  simpa only [proximal_objective_apply] using!
     hf_closed.add' hpenalty_closed <| fun u ↦
       EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
 
@@ -82,7 +82,7 @@ public theorem proximal_objective_coercive_of_proper_convex
     intro u hu
     -- Any finite point of `f` stays finite after adding the quadratic penalty.
     rw [mem_effective_domain] at hu ⊢
-    simpa [proximal_objective_apply] using
+    simpa [proximal_objective_apply] using!
       EReal.add_lt_top hu.ne (EReal.coe_ne_top _)
   · rw [EReal.tendsto_nhds_top_iff_real]
     intro b
@@ -180,7 +180,7 @@ public theorem eq_of_mem_proximal_mapping_of_mem_proximal_mapping
     -- Compare the minimizing value at `y` with one finite comparison point in the domain of `f`.
     have hy_obj : proximal_objective f x y ≤ proximal_objective f x u0 := hy u0
     have hu0_obj_top : proximal_objective f x u0 < ⊤ := by
-      simpa [proximal_objective_apply] using
+      simpa [proximal_objective_apply] using!
         EReal.add_lt_top (mem_effective_domain.mp hu0_eff).ne (EReal.coe_ne_top _)
     have hy_top' : proximal_objective f x y < ⊤ := lt_of_le_of_lt hy_obj hu0_obj_top
     have hy_top : f y ≠ ⊤ := by
@@ -194,7 +194,7 @@ public theorem eq_of_mem_proximal_mapping_of_mem_proximal_mapping
     -- The same finiteness argument applies to `z`.
     have hz_obj : proximal_objective f x z ≤ proximal_objective f x u0 := hz u0
     have hu0_obj_top : proximal_objective f x u0 < ⊤ := by
-      simpa [proximal_objective_apply] using
+      simpa [proximal_objective_apply] using!
         EReal.add_lt_top (mem_effective_domain.mp hu0_eff).ne (EReal.coe_ne_top _)
     have hz_top' : proximal_objective f x z < ⊤ := lt_of_le_of_lt hz_obj hu0_obj_top
     have hz_top : f z ≠ ⊤ := by

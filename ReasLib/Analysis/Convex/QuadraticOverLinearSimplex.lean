@@ -91,12 +91,12 @@ theorem sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex
         intro hbot
         have hbot' :
             ∃ j ∈ Finset.univ \ {i}, quadratic_over_linear (x j, lam j) = (⊥ : EReal) := by
-          simpa using
+          simpa using!
             (WithBot.sum_eq_bot_iff
               (s := Finset.univ \ {i}) (f := fun j ↦ quadratic_over_linear (x j, lam j))).1 hbot
         rcases hbot' with ⟨j, hj, hjbot⟩
         exact quadratic_over_linear_ne_bot (x j) (lam j) hjbot
-      rw [Finset.sum_eq_add_sum_diff_singleton
+      rw [Finset.sum_eq_add_sum_sdiff_singleton
         (s := Finset.univ) (i := i) (f := fun j ↦ quadratic_over_linear (x j, lam j)) (by simp)]
       rw [hphi_top]
       simpa using EReal.top_add_of_ne_bot hrest_ne_bot

@@ -174,10 +174,10 @@ theorem implicitFunctionTheorem
         have hEval : ContDiffAt ℝ 1 (fun x : Fin n → ℝ => x j) y' := by
           simpa using
             (contDiffAt_apply (𝕜 := ℝ) (n := (1 : WithTop ℕ∞)) (ι := Fin n) (E := ℝ) j y')
-        simpa [Function.comp, Fin.snoc_castSucc] using
+        simpa [Function.comp, Fin.snoc_castSucc] using!
           (hEval.comp (y', yLast) contDiffAt_fst)
     have hcontAtF : ContDiffAt ℝ 1 F (y', yLast) := by
-      simpa [F] using hcontAtf.comp (y', yLast) hcontAtSnoc
+      simpa [F] using! hcontAtf.comp (y', yLast) hcontAtSnoc
     have hdiffAtF : DifferentiableAt ℝ F (y', yLast) :=
       hcontAtF.differentiableAt hOneNeZero
     have hHasFDerivAtF : HasFDerivAt F (fderiv ℝ F (y', yLast)) (y', yLast) :=
@@ -185,7 +185,7 @@ theorem implicitFunctionTheorem
     let L : ℝ →L[ℝ] ℝ :=
       (fderiv ℝ F (y', yLast)).comp (ContinuousLinearMap.inr ℝ (Fin n → ℝ) ℝ)
     have hDerivLineFromF : HasFDerivAt (fun t : ℝ => F (y', t)) L yLast := by
-      simpa [F, L, Function.comp] using
+      simpa [F, L, Function.comp] using!
         hHasFDerivAtF.comp yLast
           ((hasFDerivAt_const (c := y') (x := yLast)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (x := yLast)))
     let M : ℝ →L[ℝ] (Fin (n + 1) → ℝ) :=
@@ -195,9 +195,9 @@ theorem implicitFunctionTheorem
       refine hasFDerivAt_pi.2 ?_
       intro i
       refine Fin.lastCases ?_ ?_ i
-      · simpa [M, Fin.snoc_last] using (hasFDerivAt_id (𝕜 := ℝ) (x := yLast))
+      · simpa [M, Fin.snoc_last] using! (hasFDerivAt_id (𝕜 := ℝ) (x := yLast))
       · intro j
-        simpa [M, Fin.snoc_castSucc] using (hasFDerivAt_const (c := y' j) (x := yLast))
+        simpa [M, Fin.snoc_castSucc] using! (hasFDerivAt_const (c := y' j) (x := yLast))
     have hdiffAtf : DifferentiableAt ℝ f (Fin.snoc y' yLast) :=
       hcontAtf.differentiableAt hOneNeZero
     have hDerivLineDirect :
@@ -257,7 +257,7 @@ theorem implicitFunctionTheorem
       have hSnocCont :
           Continuous (fun p : (Fin n → ℝ) × ℝ => (Fin.snoc p.1 p.2 : Fin (n + 1) → ℝ)) := by
         exact (Continuous.finSnoc continuous_fst continuous_snd)
-      simpa [s] using hEopen.preimage hSnocCont
+      simpa [s] using! hEopen.preimage hSnocCont
     let e1 : OpenPartialHomeomorph ((Fin n → ℝ) × ℝ) ((Fin n → ℝ) × ℝ) :=
       e0.restrOpen s hsOpen
     have hApplyE0 : ∀ p : (Fin n → ℝ) × ℝ, e0 p = (p.1, f (Fin.snoc p.1 p.2)) := by
@@ -292,11 +292,11 @@ theorem implicitFunctionTheorem
       have hStrictE0 :
           HasStrictFDerivAt e0 (eDeriv : ((Fin n → ℝ) × ℝ) →L[ℝ] ((Fin n → ℝ) × ℝ))
             (y', yLast) := by
-        simpa [e0, eDeriv, F] using hIF.implicitFunctionData.hasStrictFDerivAt
+        simpa [e0, eDeriv, F] using! hIF.implicitFunctionData.hasStrictFDerivAt
       exact hStrictE0.hasFDerivAt
     have hContDiffAtE0 : ContDiffAt ℝ 1 e0 (y', yLast) := by
       have hContDiffAtF : ContDiffAt ℝ 1 F (y', yLast) := by
-        simpa [F] using hIF.contDiffAt
+        simpa [F] using! hIF.contDiffAt
       have hContDiffAtProd : ContDiffAt ℝ 1 (fun p : (Fin n → ℝ) × ℝ => (p.1, F p)) (y', yLast) :=
         contDiffAt_fst.prodMk hContDiffAtF
       have hE0Fun : e0 = fun p : (Fin n → ℝ) × ℝ => (p.1, F p) := by
@@ -343,15 +343,15 @@ theorem implicitFunctionTheorem
     have hUopen : IsOpen U := by
       have hEmbedCont : Continuous (fun x' : Fin n → ℝ => (x', (0 : ℝ))) := by
         exact contDiff_prodMk_left (𝕜 := ℝ) (n := (1 : WithTop ℕ∞)) (f₀ := (0 : ℝ)) |>.continuous
-      simpa [U] using e.open_target.preimage hEmbedCont
+      simpa [U] using! e.open_target.preimage hEmbedCont
     have hyU : y' ∈ U := by
-      simpa [U] using hyTarget
+      simpa [U] using! hyTarget
     have hVopen : IsOpen V := by
       have hInitLastCont : Continuous (fun x : Fin (n + 1) → ℝ => (Fin.init x, x (Fin.last n))) := by
         exact (continuous_id.finInit).prodMk (continuous_apply (Fin.last n))
-      simpa [V] using e.open_source.preimage hInitLastCont
+      simpa [V] using! e.open_source.preimage hInitLastCont
     have hyV : Fin.snoc y' yLast ∈ V := by
-      simpa [V] using hySource
+      simpa [V] using! hySource
     have hVE : V ⊆ E := by
       intro x hxV
       have hxSource : (Fin.init x, x (Fin.last n)) ∈ e.source := by
@@ -440,7 +440,7 @@ theorem implicitFunctionTheorem
         exact And.intro hxV hxZero'
     have hSymmContDiffOn :
         ContDiffOn ℝ 1 e.symm e.target := by
-      simpa [e] using
+      simpa [e] using!
         (OpenPartialHomeomorph.contDiffOn_restrContDiff_target (𝕜 := ℝ) (f := e1)
           (n := (1 : WithTop ℕ∞)) hOneNeTop)
     have hEmbedContDiffOn :
@@ -452,9 +452,9 @@ theorem implicitFunctionTheorem
       simpa [U] using hxU'
     have hContDiffPair :
         ContDiffOn ℝ 1 (fun x' : Fin n → ℝ => e.symm (x', (0 : ℝ))) U := by
-      simpa [Function.comp] using hSymmContDiffOn.comp hEmbedContDiffOn hEmbedMapsTo
+      simpa [Function.comp] using! hSymmContDiffOn.comp hEmbedContDiffOn hEmbedMapsTo
     have hContDiff : ContDiffOn ℝ 1 g U := by
-      simpa [g] using hContDiffPair.snd
+      simpa [g] using! hContDiffPair.snd
     have hConstraintOnU : ∀ x' ∈ U, f (Fin.snoc x' (g x')) = 0 := by
       intro x' hxU'
       have hxGraph : Fin.snoc x' (g x') ∈ {x | x ∈ V ∧ f x = 0} := by
@@ -496,7 +496,7 @@ theorem implicitFunctionTheorem
             E (E ×ˢ Set.univ) := by
         intro z hz
         exact ⟨hz, by simp⟩
-      simpa [P, partialDerivWithin] using hcontApply.comp hpairCont hpairMaps
+      simpa [P, partialDerivWithin] using! hcontApply.comp hpairCont hpairMaps
     let D : (Fin n → ℝ) → ℝ := fun x' => P (H x')
     have hDContinuousWithinAt : ContinuousWithinAt D U y' := by
       have hyHE : H y' ∈ E := hHMapsToE hyU
@@ -758,7 +758,7 @@ theorem regularLevelSetAsLocalGraph
     intro y hy
     simp
   have hfTilde : ContDiffOn ℝ 1 fTilde Set.univ := by
-    simpa [fTilde] using (hf.contDiffOn.comp hΦContDiff.contDiffOn hΦMapsUniv)
+    simpa [fTilde] using! (hf.contDiffOn.comp hΦContDiff.contDiffOn hΦMapsUniv)
   have hΦAty0 : Φ y0 = x₀ := by
     calc
       Φ y0 = Φ (Ψ x₀) := by simp [y0, Ψ]
@@ -775,11 +775,11 @@ theorem regularLevelSetAsLocalGraph
     refine hasFDerivAt_pi.2 ?_
     intro i
     refine j.succAboveCases ?_ ?_ i
-    · simpa [Φ, L, Fin.insertNth_apply_same] using
+    · simpa [Φ, L, Fin.insertNth_apply_same] using!
         ((ContinuousLinearMap.proj (R := ℝ) (ι := Fin (m + 1)) (i := Fin.last m) :
           (Fin (m + 1) → ℝ) →L[ℝ] ℝ).hasFDerivAt)
     · intro k
-      simpa [Φ, L, Fin.insertNth_apply_succAbove] using
+      simpa [Φ, L, Fin.insertNth_apply_succAbove] using!
         ((ContinuousLinearMap.proj (R := ℝ) (ι := Fin (m + 1)) (i := Fin.castSucc k) :
           (Fin (m + 1) → ℝ) →L[ℝ] ℝ).hasFDerivAt)
   have hfDiffAt : DifferentiableAt ℝ f x₀ :=
@@ -789,7 +789,7 @@ theorem regularLevelSetAsLocalGraph
     simpa [hΦAty0] using hfDerivAtX0
   have hfTildeDeriv : HasFDerivAt fTilde ((fderiv ℝ f x₀).comp L) y0 := by
     have hComp : HasFDerivAt (f ∘ Φ) ((fderiv ℝ f x₀).comp L) y0 := hfDerivAtΦy0.comp y0 hΦDeriv
-    simpa [fTilde, Function.comp] using hComp
+    simpa [fTilde, Function.comp] using! hComp
   have hfTildeEq : fderiv ℝ fTilde y0 = ((fderiv ℝ f x₀).comp L) := hfTildeDeriv.fderiv
   have hLlast : L (Pi.single (Fin.last m) (1 : ℝ)) = Pi.single j 1 := by
     ext i

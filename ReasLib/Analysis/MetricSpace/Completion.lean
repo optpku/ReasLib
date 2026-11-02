@@ -597,7 +597,7 @@ lemma FormalLimitRel.reindex (X : Type u) [MetricSpace X]
   have hnK : K ≤ n := le_trans (le_max_right _ _) hn
   have hmN : N ≤ m n := hK n hnK
   have hdist : Dist.dist (z.1 n) (z.1 (m n)) < ε := hN n hnN (m n) hmN
-  simpa [Real.dist_eq, abs_of_nonneg dist_nonneg] using hdist
+  simpa [Real.dist_eq, abs_of_nonneg dist_nonneg] using! hdist
 
 /-- If the formal-limit distance is below `r`, then pointwise distances are eventually below `r`. -/
 lemma FormalLimit.eventually_dist_lt (X : Type u) [MetricSpace X]
@@ -647,8 +647,8 @@ lemma CompletionViaFormalLimits.exists_diagonal_index (X : Type u) [MetricSpace 
     intro n
     have hsmall' :
         completionViaFormalLimitsDist X (u (m n)) (u (m (n + 1))) < r n := by
-      simpa [r] using hsmall n
-    simpa [completionViaFormalLimitsDist, hx n, hx (n + 1)] using hsmall'
+      simpa [r] using! hsmall n
+    simpa [completionViaFormalLimitsDist, hx n, hx (n + 1)] using! hsmall'
   let N1 : ℕ → ℕ := fun n =>
     Classical.choose
       (FormalLimit.eventually_dist_lt (X := X)

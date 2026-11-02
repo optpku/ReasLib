@@ -20,7 +20,7 @@ theorem hasGradientAt_const_mul_norm_sub_sq
     HasGradientAt (fun y ↦ c * ‖y - a‖ ^ 2) ((2 * c) • (x - a)) x := by
   have hsq : HasGradientAt (fun y : E ↦ ‖y - a‖ ^ 2) ((2 : ℝ) • (x - a)) x := by
     rw [hasGradientAt_iff_hasFDerivAt]
-    convert (hasStrictFDerivAt_norm_sq (x - a)).hasFDerivAt.comp x
+    convert! (hasStrictFDerivAt_norm_sq (x - a)).hasFDerivAt.comp x
       ((hasFDerivAt_id x).sub_const a) using 1
     ext y
     simp [InnerProductSpace.toDual_apply_apply, real_inner_smul_left, two_mul]

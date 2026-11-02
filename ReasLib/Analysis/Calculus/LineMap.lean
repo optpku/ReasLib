@@ -34,7 +34,7 @@ lemma segmentPullbackContDiffOn
     simpa [Set.uIcc_of_lt zero_lt_one] using ht
   -- Compose the ambient `C²` function with the affine parametrization of the segment.
   refine hf.comp ?_ hmaps
-  simpa [AffineMap.lineMap_apply_module'] using
+  simpa [AffineMap.lineMap_apply_module'] using!
     (show ContDiffOn ℝ 2 (fun t : ℝ ↦ t • (y - x) + x) (Set.uIcc (0 : ℝ) 1) from by
       fun_prop)
 
@@ -62,7 +62,7 @@ lemma segmentPullbackDerivWithinZero
       (by simp))
   -- Convert the Fréchet derivative into the gradient pairing.
   rw [hderiv.derivWithin hu, ← inner_gradient_left
-    (𝕜 := ℝ) (f := f) (x := x) (y := y - x) hdiff]
+    (𝕜 := ℝ) (f := f) (x := x) (y := y - x)]
 
 omit [CompleteSpace E] in
 /-- The second iterated derivative of an affine line map vanishes. -/
@@ -95,7 +95,7 @@ lemma segmentPullbackIteratedDerivTwo
   have hft : ContDiffAt ℝ 2 f (AffineMap.lineMap x y t) := by
     exact hf.contDiffAt (hU_open.mem_nhds hline_mem)
   have hline : ContDiffAt ℝ 2 (AffineMap.lineMap x y : ℝ → E) t := by
-    simpa [AffineMap.lineMap_apply_module'] using
+    simpa [AffineMap.lineMap_apply_module'] using!
       (show ContDiffAt ℝ 2 (fun s : ℝ ↦ s • (y - x) + x) t from by
         fun_prop)
   have hlineDeriv : deriv (AffineMap.lineMap x y : ℝ → E) t = y - x := by
@@ -110,7 +110,7 @@ lemma segmentPullbackIteratedDerivTwo
             (fun _ ↦ deriv (AffineMap.lineMap x y : ℝ → E) t)
           + fderiv ℝ f (AffineMap.lineMap x y t)
               (iteratedDeriv 2 (AffineMap.lineMap x y : ℝ → E) t) := by
-            simpa using
+            simpa using!
               (iteratedDeriv_vcomp_two (𝕜 := ℝ) (g := f)
                 (f := (AffineMap.lineMap x y : ℝ → E)) (x := t) hft hline)
     _ = iteratedFDeriv ℝ 2 f (AffineMap.lineMap x y t) ![y - x, y - x]

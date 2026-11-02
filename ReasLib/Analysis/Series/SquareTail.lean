@@ -54,10 +54,10 @@ public lemma real_tail_sq_lt_of_ennreal_tail_sq_lt
   have htail_ne_top :
       ∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2) ≠ (⊤ : ENNReal) := ne_top_of_lt htail
   have hb_tsum_ne_top : (∑' n : ℕ, (b n : ENNReal)) ≠ (⊤ : ENNReal) := by
-    simpa [b, ENNReal.ofReal_eq_coe_nnreal (sq_nonneg (a (_ + k)))] using htail_ne_top
+    simpa [b, ENNReal.ofReal_eq_coe_nnreal (sq_nonneg (a (_ + k)))] using! htail_ne_top
   have hb_summable : Summable b := ENNReal.tsum_coe_ne_top_iff_summable.mp hb_tsum_ne_top
   have hsummable : Summable (fun n : ℕ ↦ (a (n + k)) ^ 2) := by
-    simpa [b] using (NNReal.summable_coe.2 hb_summable)
+    simpa [b] using! (NNReal.summable_coe.2 hb_summable)
   have htail_toReal :
       ENNReal.toReal (∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2)) < r := by
     exact (ENNReal.lt_ofReal_iff_toReal_lt htail_ne_top).1 htail
@@ -77,9 +77,9 @@ public lemma summable_shifted_sq_of_ennreal_tail_lt
   have htail_ne_top :
       ∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2) ≠ (⊤ : ENNReal) := ne_top_of_lt htail
   have hb_tsum_ne_top : (∑' n : ℕ, (b n : ENNReal)) ≠ (⊤ : ENNReal) := by
-    simpa [b, ENNReal.ofReal_eq_coe_nnreal (sq_nonneg (a (_ + k)))] using htail_ne_top
+    simpa [b, ENNReal.ofReal_eq_coe_nnreal (sq_nonneg (a (_ + k)))] using! htail_ne_top
   have hb_summable : Summable b := ENNReal.tsum_coe_ne_top_iff_summable.mp hb_tsum_ne_top
-  simpa [b] using (NNReal.summable_coe.2 hb_summable)
+  simpa [b] using! (NNReal.summable_coe.2 hb_summable)
 
 /-- The sum of squares weighted by the normalized difference of endpoint powers is bounded
 by the corresponding sum weighted by partial sums of powers. -/

@@ -109,7 +109,7 @@ theorem hammingNorm_lowerSemicontinuous :
     LowerSemicontinuous (fun x : ι → ℝ ↦ (hammingNorm x : ℝ)) := by
   have hcoord : ∀ i, LowerSemicontinuous (fun x : ι → ℝ ↦ l0Indicator (x i)) := by
     intro i
-    simpa [Function.comp] using l0Indicator_lowerSemicontinuous.comp (continuous_apply i)
+    simpa [Function.comp] using! l0Indicator_lowerSemicontinuous.comp (continuous_apply i)
   have hsum : LowerSemicontinuous (fun x : ι → ℝ ↦ ∑ i, l0Indicator (x i)) :=
     lowerSemicontinuous_sum fun i _ ↦ hcoord i
   simpa [hammingNorm_eq_sum_l0Indicator] using hsum

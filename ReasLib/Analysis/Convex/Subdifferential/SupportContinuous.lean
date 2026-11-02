@@ -16,18 +16,18 @@ theorem LinearMap.continuous_of_support_at_continuousAt {E : Type*}
     (hp : ∀ y, f x + p (y-x) ≤ f y) : Continuous p := by
   apply continuous_of_tendsto_nhds_zero p
   have htplus : Filter.Tendsto (fun z:E => x+z) (𝓝 0) (𝓝 x) := by
-    simpa using ((continuous_const.add continuous_id).tendsto (0:E) :
+    simpa using! ((continuous_const.add continuous_id).tendsto (0:E) :
       Filter.Tendsto (fun z:E => x+z) (𝓝 0) (𝓝 (x+0)))
   have htminus : Filter.Tendsto (fun z:E => x-z) (𝓝 0) (𝓝 x) := by
-    simpa using ((continuous_const.sub continuous_id).tendsto (0:E) :
+    simpa using! ((continuous_const.sub continuous_id).tendsto (0:E) :
       Filter.Tendsto (fun z:E => x-z) (𝓝 0) (𝓝 (x-0)))
   have hplus : Filter.Tendsto (fun z => f (x+z)-f x) (𝓝 (0:E)) (𝓝 0) := by
     have h := (hc.tendsto.comp htplus).sub_const (f x)
-    simpa only [add_zero,sub_self] using h
+    simpa only [add_zero,sub_self] using! h
   have hminus : Filter.Tendsto (fun z => f x-f (x-z)) (𝓝 (0:E)) (𝓝 0) := by
     have h := Filter.Tendsto.const_sub (f x)
       (hc.tendsto.comp htminus)
-    simpa only [sub_zero,sub_self] using h
+    simpa only [sub_zero,sub_self] using! h
   apply hminus.squeeze hplus
   · intro z
     have h := hp (x-z)

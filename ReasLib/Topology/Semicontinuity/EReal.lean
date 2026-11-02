@@ -73,7 +73,7 @@ public theorem exists_isMinOn_univ_of_bounded_real_sublevelSets (f : E → EReal
     EReal.coe_toReal hx₀.ne (hproper.ne_bot x₀)
   let C : Set E := {x | f x ≤ (((f x₀).toReal : ℝ) : EReal)}
   have hC_closed : IsClosed C := by
-    simpa [C] using
+    simpa [C] using!
       h_lsc.isClosed_preimage (((f x₀).toReal : ℝ) : EReal)
   have hC_bounded : Bornology.IsBounded C := by
     simpa [C] using hlevel (f x₀).toReal
@@ -121,7 +121,7 @@ lemma isClosed_realSublevelSet_of_isClosed_realEpigraph {f : X → EReal}
   -- Pull back the real epigraph along the constant-height section map `x ↦ (x, a)`.
   have hcont : Continuous (fun x : X ↦ (x, a)) :=
     continuous_id.prodMk continuous_const
-  simpa [realEpigraph] using hEpi.preimage hcont
+  simpa [realEpigraph] using! hEpi.preimage hcont
 
 /-- A function `f : X → EReal` is lower semicontinuous exactly when its real epigraph is closed. -/
 theorem lowerSemicontinuous_iff_isClosed_real_epigraph (f : X → EReal) :

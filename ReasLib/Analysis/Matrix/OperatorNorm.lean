@@ -44,7 +44,7 @@ theorem induced_l1_opNNNorm_eq_max_column_sum (A : Matrix (Fin m) (Fin n) ℝ) :
       _ ≤ ∑ i : Fin m, ∑ j : Fin n, ‖A i j * x.ofLp j‖₊ := by
         refine Finset.sum_le_sum ?_
         intro i hi
-        simpa [Matrix.mulVec] using
+        simpa [Matrix.mulVec] using!
           nnnorm_sum_le (Finset.univ : Finset (Fin n)) (fun j : Fin n ↦ A i j * x.ofLp j)
       _ = ∑ j : Fin n, (∑ i : Fin m, ‖A i j‖₊) * ‖x.ofLp j‖₊ := by
         rw [Finset.sum_comm]

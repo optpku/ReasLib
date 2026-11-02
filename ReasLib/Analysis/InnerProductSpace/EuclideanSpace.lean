@@ -81,15 +81,15 @@ theorem EuclideanSpace.exists_tendsto_iff_coordinates {ι : Type*} {n : ℕ}
         hHomeo.continuous.continuousAt.tendsto.comp hx
       have hcoord := tendsto_pi_nhds.mp hxfun
       intro k
-      simpa [hHomeo] using hcoord k
+      simpa [hHomeo] using! hcoord k
     · intro hcoord
       have hxfun :
           Filter.Tendsto (fun i => hHomeo (x i)) F (nhds (hHomeo l)) :=
         tendsto_pi_nhds.mpr (by
           intro k
-          simpa [hHomeo] using hcoord k)
+          simpa [hHomeo] using! hcoord k)
       have hx := hHomeo.symm.continuous.continuousAt.tendsto.comp hxfun
-      simpa [hHomeo] using hx
+      simpa [hHomeo] using! hx
   constructor
   · rintro ⟨l, hl⟩ k
     exact ⟨l k, (hlim l).mp hl k⟩

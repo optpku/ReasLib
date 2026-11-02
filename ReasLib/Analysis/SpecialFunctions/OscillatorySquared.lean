@@ -78,7 +78,7 @@ public lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
         (-Real.cos x⁻¹ / x ^ 2) x := by
     have := (Real.hasDerivAt_sin x⁻¹).comp x h_inv
     simpa [Function.comp, div_eq_mul_inv, pow_two, mul_comm, mul_left_comm,
-      mul_assoc] using this
+      mul_assoc] using! this
   have h_mul :
       HasDerivAt (fun y : ℝ => y * Real.sin y⁻¹)
         (Real.sin x⁻¹ - Real.cos x⁻¹ / x) x := by
@@ -86,12 +86,12 @@ public lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
     have hx' : x ≠ 0 := hx
     have := h_id.mul h_sin
     simpa [Function.comp, div_eq_mul_inv, pow_two, mul_comm, mul_left_comm,
-      mul_assoc, sub_eq_add_neg, hx'] using this
+      mul_assoc, sub_eq_add_neg, hx'] using! this
   have h_pow :
       HasDerivAt (fun y : ℝ => (y * Real.sin y⁻¹) ^ 2)
         (2 * (x * Real.sin x⁻¹) *
           (Real.sin x⁻¹ - Real.cos x⁻¹ / x)) x := by
-    simpa using (h_mul.pow 2)
+    simpa using! (h_mul.pow 2)
   have hmain :
       2 * (x * Real.sin x⁻¹) *
           (Real.sin x⁻¹ - Real.cos x⁻¹ / x) =
@@ -123,7 +123,7 @@ public lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
         (2 * Real.sin x⁻¹ *
           (x * Real.sin x⁻¹ - Real.cos x⁻¹)) x :=
     by simpa [hmain] using h_pow
-  simpa [oscillatorySquared] using hfinal
+  simpa [oscillatorySquared] using! hfinal
 
 /-- The squared oscillating function is differentiable on the real line. -/
 public lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared := by

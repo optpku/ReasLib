@@ -322,9 +322,9 @@ lemma value_eq_of_puncturedLimit_and_continuousAt
     have hfxL : dist (f xE) L < ε / 2 := hδ1 xE ⟨hx_pos, hx_dist1⟩
     have hfx0 : dist (f ⟨x0, hx0E⟩) (f xE) < ε / 2 := by
       have hx_dist2' : dist xE ⟨x0, hx0E⟩ < δ2 := by
-        simpa using hx_dist2
+        simpa using! hx_dist2
       have htmp : dist (f xE) (f ⟨x0, hx0E⟩) < ε / 2 := hδ2 (x := xE) hx_dist2'
-      simpa [dist_comm] using htmp
+      simpa [dist_comm] using! htmp
     have hdist_triangle :
         dist (f ⟨x0, hx0E⟩) L ≤
           dist (f ⟨x0, hx0E⟩) (f xE) + dist (f xE) L :=
@@ -428,7 +428,7 @@ theorem limit_along_equiv_sequence_open_continuous
               limitExtension_eq_L_of_eq E f x0 L
                 ⟨x0, mem_union_singleton_self E x0⟩ rfl
             have hx_dist : dist (x : X) x0 < δ := by
-              simpa using hx
+              simpa using! hx
             have hx_pos : (0 : ℝ) < dist (x : X) x0 := dist_pos.2 hx0'
             have hdist_f : dist (f xE) L < ε := hδ xE ⟨hx_pos, hx_dist⟩
             have hdist_g :
@@ -461,7 +461,7 @@ theorem limit_along_equiv_sequence_open_continuous
           let x' : {x : X // x ∈ E ∪ {x0}} := ⟨x.1, hx_union⟩
           have hx_dist' :
               dist x' ⟨x0, mem_union_singleton_self E x0⟩ < δ := by
-            simpa using hx_dist
+            simpa using! hx_dist
           have hdist_g :
               dist (limitExtension E f x0 L x')
                 (limitExtension E f x0 L ⟨x0, mem_union_singleton_self E x0⟩) < ε :=

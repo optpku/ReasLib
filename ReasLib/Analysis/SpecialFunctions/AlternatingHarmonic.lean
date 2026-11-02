@@ -128,7 +128,7 @@ theorem tendsto_sum_range_alternating_harmonic :
         ContinuousAt (fun x : ℝ => Real.log (1 + x) / x) (1 : ℝ) := by
       refine ((Real.continuousAt_log (by norm_num : (1 + (1 : ℝ)) ≠ 0)).comp ?_).div
         continuousAt_id (by norm_num)
-      simpa using (continuousAt_const.add continuousAt_id)
+      simpa using! (continuousAt_const.add continuousAt_id)
     have hNhd :
         Filter.Tendsto
           (fun x : ℝ => Real.log (1 + x) / x)

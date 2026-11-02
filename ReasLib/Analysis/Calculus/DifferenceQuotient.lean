@@ -30,12 +30,12 @@ lemma differentiableAtOn_iff_hasDerivAt {I : Set ℝ} {f : ℝ → ℝ} {c : ℝ
   · rintro ⟨hcI, L, hL⟩
     refine ⟨hcI, L, ?_⟩
     apply (hasDerivAt_iff_tendsto_slope).2
-    simpa [slope_fun_def_field] using hL
+    simpa [slope_fun_def_field] using! hL
   · rintro ⟨hcI, L, hL⟩
     refine ⟨hcI, L, ?_⟩
     have hL' : Tendsto (slope f c) (𝓝[≠] c) (𝓝 L) :=
       (hasDerivAt_iff_tendsto_slope).1 hL
-    simpa [slope_fun_def_field] using hL'
+    simpa [slope_fun_def_field] using! hL'
 
 /-- The selected derivative is the limit of the original punctured quotient. -/
 lemma derivativeAtOn_spec (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ)
@@ -49,7 +49,7 @@ lemma hasDerivAt_derivativeAtOn (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ)
     (h : DifferentiableAtOn I f c) :
     HasDerivAt f (derivativeAtOn I f c h) c := by
   apply hasDerivAt_iff_tendsto_slope.2
-  simpa [slope_fun_def_field] using derivativeAtOn_spec I f c h
+  simpa [slope_fun_def_field] using! derivativeAtOn_spec I f c h
 
 /-- The derivative selected from a difference-quotient limit equals `deriv`. -/
 lemma derivativeAtOn_eq_deriv (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ)

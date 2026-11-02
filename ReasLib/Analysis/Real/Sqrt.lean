@@ -341,7 +341,7 @@ lemma lipschitzWith_sqrt_Ici_one :
         mul_le_mul_of_nonneg_left hrec_le
           (abs_nonneg ((x : ℝ) - (y : ℝ)))
     simpa [hxratio', mul_comm, mul_left_comm, mul_assoc] using h
-  simpa [sx, sy, Real.dist_eq] using hratio'
+  simpa [sx, sy, Real.dist_eq] using! hratio'
 
 /-- There is no Lipschitz constant for the square root on the subtype `[0, ∞)`. -/
 lemma not_exists_lipschitzWith_sqrt_Ici_zero :
@@ -354,7 +354,7 @@ lemma not_exists_lipschitzWith_sqrt_Ici_zero :
   have hK : ∀ x y : Set.Ici (0 : ℝ),
       |Real.sqrt x - Real.sqrt y| ≤ K * |(x : ℝ) - (y : ℝ)| := by
     intro x y
-    simpa [Real.dist_eq, K] using hC.dist_le_mul x y
+    simpa [Real.dist_eq, K] using! hC.dist_le_mul x y
   by_cases hKzero : K = 0
   · have hx := hK ⟨1, by simp⟩ ⟨0, by simp⟩
     have hleft :
@@ -414,8 +414,8 @@ lemma uniformContinuous_sqrt_Ici_zero :
   have hxy' :
       |(x : ℝ) - (y : ℝ)| < (ε / 2) ^ 2 := by
     have : dist (x : ℝ) (y : ℝ) < (ε / 2) ^ 2 := by
-      simpa [Real.dist_eq] using hxy
-    simpa [Real.dist_eq] using this
+      simpa [Real.dist_eq] using! hxy
+    simpa [Real.dist_eq] using! this
   have hx0 : 0 ≤ (x : ℝ) := x.property
   have hy0 : 0 ≤ (y : ℝ) := y.property
   have hineq :=
@@ -441,7 +441,7 @@ lemma uniformContinuous_sqrt_Ici_zero :
           (Real.sqrt (y : ℝ)) =
         |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| := by
     simp [Real.dist_eq]
-  simpa [hdist] using hstrict
+  simpa [hdist] using! hstrict
 
 /-- The square root is uniformly continuous on the closed interval `[0, 1]`. -/
 theorem uniformContinuous_sqrt_Icc :

@@ -201,7 +201,7 @@ include admm admm_kkt in private lemma admm_nhds_prod_eq  : 𝓝 (x₁'' , x₂'
    rw[nhds_prod_eq,nhds_prod_eq]
 
 include admm admm_kkt in private lemma hconverge   : Tendsto (fun n => (x₁ (φ n),  x₂ (φ n), y (φ n)))
-atTop (𝓝 x₁'' ×ˢ 𝓝 x₂'' ×ˢ 𝓝 y''):=by
+    atTop (𝓝 x₁'' ×ˢ 𝓝 x₂'' ×ˢ 𝓝 y''):=by
    have := ((Subseq (admm := admm) (admm_kkt := admm_kkt)) fullrank₁ fullrank₂).hconverge
    rw[(admm_nhds_prod_eq (admm := admm) (admm_kkt := admm_kkt))] at this
    exact this
@@ -257,7 +257,7 @@ include admm admm_kkt in private lemma y_subseq_converge'  : Tendsto (fun n => (
    apply (y_subseq_converge (admm := admm) (admm_kkt := admm_kkt))
 
 include admm admm_kkt in private lemma sub_Seq_converge_zero₁  : Tendsto (fun n => A₁ (e₁ (φ₁ n)) + A₂ (e₂ (φ₁ n)))
-atTop (𝓝 0) := by
+    atTop (𝓝 0) := by
    apply Filter.tendsto_iff_seq_tendsto.1 (Seq_converge_zero₁ (admm := admm) (admm_kkt := admm_kkt))
    apply StrictMono.tendsto_atTop
    have : (fun n => (Int.toNat (φ₁ n))) = (fun n => (φ (n+1))) := by
@@ -651,7 +651,7 @@ private theorem selected_center_tendsto :
     (α := 1 / (τ * ρ)) (β := ρ)
     (div_pos zero_lt_one (mul_pos admm.htau.1 admm.hrho)) admm.hrho
     hpotential (Eventually.of_forall hdual) (Eventually.of_forall (fun n => by
-      simpa only [Real.norm_of_nonneg ((Φ_is_nonneg (admm := admm) (admm_kkt := (admm_kkt₁ (admm := admm) (admm_kkt := admm_kkt) fullrank₁ fullrank₂))) n)] using hsecond n)) hresidual
+      simpa only [Real.norm_of_nonneg ((Φ_is_nonneg (admm := admm) (admm_kkt := (admm_kkt₁ (admm := admm) (admm_kkt := admm_kkt) fullrank₁ fullrank₂))) n)] using! hsecond n)) hresidual
   exact hjoint
 
 include admm admm_kkt in private lemma e₁_converge_zero :

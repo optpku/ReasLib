@@ -91,7 +91,7 @@ theorem uniformLimit_of_uniformlyConvergentDerivatives
     let gIcc : Set.Icc a b → ℝ := fun x => g x
     have h_gIcc_cont : Continuous gIcc := by
       rw [continuousOn_iff_continuous_restrict] at h_cont_g
-      simpa [gIcc] using h_cont_g
+      simpa [gIcc] using! h_cont_g
     let gExt : ℝ → ℝ := Set.IccExtend ha gIcc
     have h_gExt_cont : Continuous gExt :=
       (continuous_IccExtend_iff (a := a) (b := b) (h := ha) (f := gIcc)).2 h_gIcc_cont

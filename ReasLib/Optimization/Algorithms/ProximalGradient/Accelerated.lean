@@ -66,7 +66,7 @@ theorem is_l_smooth_on.accelerated_proximal_gradient_rate (hf : is_l_smooth_on f
   have hc' (n : ℕ) : A (n+1)*B (n+1) ≤ A n := by
     have h := mul_le_mul_of_nonneg_left (hrec n) (show (0 : ℝ) ≤ 2 by norm_num)
     dsimp [A, B]
-    convert h using 1 <;> ring
+    convert! h using 1 <;> ring
   have hgap (n : ℕ) : 0 ≤ g (n+1) := sub_nonneg.mpr (hz (mem_univ _))
   have hb := weighted_potential_le_initial (g:=g) (V:=V) (A:=A) (B:=B)
     (by simp [B, hinit]) hgap hc' hs k
@@ -100,13 +100,13 @@ theorem is_l_smooth_on.accelerated_proximal_gradient_standard_rate_and_tendsto
       Tendsto (fun n => f (x n)+h (x n)) atTop (𝓝 (f z+h z)) := by
   have hrec (n : ℕ) : (1-accelerationWeight (n+1))*a/accelerationWeight (n+1)^2 ≤
       a/accelerationWeight n^2 := by
-    convert mul_le_mul_of_nonneg_right (accelerationWeight_recurrence n) ha.le using 1 <;> ring
+    convert! mul_le_mul_of_nonneg_right (accelerationWeight_recurrence n) ha.le using 1 <;> ring
   have hr (n : ℕ) := hf.accelerated_proximal_gradient_rate hc hh
     (fun _ => ha) (fun _ => hstep) accelerationWeight_pos accelerationWeight_le_one
     accelerationWeight_zero hrec hy hx hv hz n
   constructor
   · intro n
-    convert hr n using 1
+    convert! hr n using 1
     have hd : (n : ℝ)+2 ≠ 0 := by positivity
     try dsimp [accelerationWeight]
     field_simp [ha.ne', hd]

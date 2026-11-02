@@ -48,7 +48,7 @@ lemma uniformContinuous_sq_on_Icc :
   refine ⟨ε / 2, half_pos hε, ?_⟩
   intro x y hxy
   have hxy' : |(x : ℝ) - (y : ℝ)| < ε / 2 := by
-    have : dist (x : ℝ) (y : ℝ) < ε / 2 := by simpa using hxy
+    have : dist (x : ℝ) (y : ℝ) < ε / 2 := by simpa using! hxy
     simpa [Real.dist_eq] using this
   have hbound :=
     abs_sq_sub_sq_le_two_abs_sub (x := x) (y := y)

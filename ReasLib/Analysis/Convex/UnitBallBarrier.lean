@@ -87,7 +87,7 @@ private theorem ballPenShiftedProfile_convexOn :
         ConcaveOn ℝ (oneSubAffine ⁻¹' Set.Ici (0 : ℝ))
           (fun t : ℝ ↦ Real.sqrt (oneSubAffine t)) := by
       -- Compose the standard concavity of `sqrt` with the affine map `t ↦ 1 - t`.
-      simpa [oneSubAffine] using
+      simpa [oneSubAffine] using!
         (Real.strictConcaveOn_sqrt.concaveOn.comp_affineMap oneSubAffine)
     have hsubset : Set.Icc (0 : ℝ) 1 ⊆ oneSubAffine ⁻¹' Set.Ici (0 : ℝ) := by
       intro t ht
@@ -108,7 +108,7 @@ private theorem ballPenShiftedProfile_convexOn :
     simpa [div_eq_mul_inv, one_div, mul_comm, mul_left_comm, mul_assoc] using
       (concaveOn_id (convex_Icc (0 : ℝ) 1)).smul hhalf_nonneg
   -- Negating the concave radical and subtracting the affine term yields a convex profile.
-  simpa [sub_eq_add_neg] using hsqrt.neg.add hhalfIdConcave.neg
+  simpa [sub_eq_add_neg] using! hsqrt.neg.add hhalfIdConcave.neg
 
 /-- The shifted square-root profile `t ↦ -√(1 - t) - t / 2` is monotone on `[0, 1]`. -/
 private theorem ballPenShiftedProfile_monotoneOn :

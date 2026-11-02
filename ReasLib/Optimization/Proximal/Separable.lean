@@ -57,7 +57,7 @@ lemma coordinate_objective_lt_top_of_isMinOn_separable
     -- The properness witness gives a finite function value, and the quadratic term is finite.
     have hw_top : f j (w j) < ⊤ := by
       simpa using hw j
-    simpa [G, z, proximal_objective_apply] using
+    simpa [G, z, proximal_objective_apply] using!
       EReal.add_lt_top (lt_top_iff_ne_top.mp hw_top) (EReal.coe_ne_top _)
   have hz_top : proximal_objective (PiLp.separableSum f) x z < ⊤ := by
     -- Summing the finite coordinate objectives keeps the comparison point finite.

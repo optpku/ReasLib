@@ -903,8 +903,8 @@ lemma intervalPartition_common_refinement {a b : ℝ} (P1 P2 : IntervalPartition
     simp
   have hrange : Set.range points = (s : Set ℝ) := by
     have hrange' : Set.range points = Set.range (s.orderEmbOfFin hk) := by
-      simpa [points] using (Function.Surjective.range_comp hsurj (s.orderEmbOfFin hk))
-    simpa [Finset.range_orderEmbOfFin (s:=s) (h:=hk)] using hrange'
+      simpa [points] using! (Function.Surjective.range_comp hsurj (s.orderEmbOfFin hk))
+    simpa [Finset.range_orderEmbOfFin (s:=s) (h:=hk)] using! hrange'
   have hP1 : IntervalPartition.IsRefinement P1 Q := by
     intro x hx
     rcases hx with ⟨i, rfl⟩

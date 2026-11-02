@@ -59,5 +59,5 @@ theorem PointedCone.isClosed_hull_finset_image {ι E:Type*}
   apply isClosed_biUnion_finset
   intro τ hτ
   have hi : LinearIndependent ℝ (fun i:τ=>V i) := (mem_filter.mp hτ).2
-  simpa only [Set.image_eq_range] using
+  simpa only [Set.image_eq_range] using!
     isClosed_hull_range_of_linearIndependent (fun i:τ=>V i) hi

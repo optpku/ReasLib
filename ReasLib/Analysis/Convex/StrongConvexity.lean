@@ -116,7 +116,7 @@ private theorem toReal_segmentIneq_of_isStronglyConvex
           (((σ / 2) * t * (1 - t) * ‖x - y‖ ^ (2 : ℕ) : ℝ) : EReal)).toReal =
         t * (f x).toReal + (1 - t) * (f y).toReal -
           ((σ / 2) * t * (1 - t) * ‖x - y‖ ^ (2 : ℕ) : ℝ) := by
-    simpa using congrArg EReal.toReal
+    simpa using! congrArg EReal.toReal
       (strongConvexSegmentRhs_coe (f := f) (σ := σ) hf.ne_bot hx hy (t := t))
   -- Convert the finite `EReal` inequality to the real-valued strong-convexity inequality.
   have htoReal :=

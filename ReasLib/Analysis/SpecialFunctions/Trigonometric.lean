@@ -183,7 +183,7 @@ private lemma sin_pi_two_n_add_half (n : ℕ) :
     have harg_eq :
         Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2) =
           Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2 := by
-      simpa [hpi] using
+      simpa [hpi] using!
         (mul_add Real.pi ((2 : ℝ) * (n : ℝ)) (1 / 2))
     exact congrArg Real.sin harg_eq
   calc
@@ -230,12 +230,12 @@ private lemma sin_pi_two_n_add_three_halves (n : ℕ) :
     have hmul :
         Real.pi * (((2 : ℝ) * (n : ℝ) + 1) + 1 / 2) =
           Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2 := by
-      simpa [hpi] using
+      simpa [hpi] using!
         (mul_add Real.pi ((2 : ℝ) * (n : ℝ) + 1) (1 / 2))
     have harg_eq :
         Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2) =
           Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2 := by
-      simpa [hthree] using hmul
+      simpa [hthree] using! hmul
     exact congrArg Real.sin harg_eq
   calc
     Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2))

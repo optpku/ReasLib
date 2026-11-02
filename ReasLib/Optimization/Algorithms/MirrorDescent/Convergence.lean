@@ -182,7 +182,7 @@ theorem is_mirror_c_trajectory.best_value_tendsto_real
     (tendsto_add_atTop_nat 1)
   have hS : Tendsto (fun k => S (k+1)) atTop atTop := htsum.comp (tendsto_add_atTop_nat 1)
   have hlim : Tendsto (fun k => V 0/S (k+1)+C*(Q (k+1)/S (k+1))) atTop (𝓝 0) := by
-    simpa only [mul_zero, add_zero] using
+    simpa only [mul_zero, add_zero] using!
       (hS.const_div_atTop (V 0)).add (hratio.const_mul C)
   have hgap : Tendsto (fun k => B k-F z) atTop (𝓝 0) := by
     apply squeeze_zero' (Eventually.of_forall hB_ge) ?_ hlim

@@ -321,7 +321,7 @@ lemma branch_tendsto_right_of_has_directional_derivative_at
       exact (hcont.eventually <| isOpen_interior.mem_nhds hx).filter_mono nhdsWithin_le_nhds
     exact hinterior.mono fun t ht ↦ interior_subset ht
   have hpos : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 < t := by
-    simpa using (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
+    simpa using! (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
   have hcoe :
       Tendsto (fun t : ℝ ↦ (t : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (0 : EReal)) := by
     exact (continuous_coe_real_ereal.continuousAt.tendsto).mono_left nhdsWithin_le_nhds
@@ -515,7 +515,7 @@ theorem directional_derivative_iSup_eq_iSup_active_indices
     refine Tendsto.finset_sup_nhds_apply ?_
     intro i hi
     rcases hdir i.1 with ⟨ℓ, hℓ⟩
-    simpa [directional_derivative_eq_of_has_directional_derivative_at hℓ] using hℓ
+    simpa [directional_derivative_eq_of_has_directional_derivative_at hℓ] using! hℓ
   have hactiveTendsto' :
       Tendsto
         (fun t : ℝ ↦
@@ -526,7 +526,7 @@ theorem directional_derivative_iSup_eq_iSup_active_indices
         (𝓝 (iSup fun i : A ↦ directional_derivative (f i.1) x d)) := by
     simpa [s, Finset.sup_eq_iSup] using hactiveTendsto
   have hpos : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 < t := by
-    simpa using (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
+    simpa using! (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
   have hiSupEq :
       ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ),
         (⨆ i : ι, f i (x + t • d)) = iSup (fun i : A ↦ f i.1 (x + t • d)) := by

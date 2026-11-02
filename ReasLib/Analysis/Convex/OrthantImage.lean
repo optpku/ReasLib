@@ -191,7 +191,7 @@ private theorem existsNormalizedKernelLimit_of_largeNormSubsequence
       Filter.Tendsto (fun k ↦ f (uSeq (ψ k))) Filter.atTop (nhds (f u)) := by
     exact (LinearMap.continuous_of_finiteDimensional f).continuousAt.tendsto.comp hψ_tendsto
   have hu_kernel : f u = 0 := tendsto_nhds_unique hf_tendsto hfuSeq_tendsto_zero
-  exact ⟨u, ψ, hψ, by simpa [uSeq] using hψ_tendsto, hu_nonneg, hu_kernel, hu_norm⟩
+  exact ⟨u, ψ, hψ, by simpa [uSeq] using! hψ_tendsto, hu_nonneg, hu_kernel, hu_norm⟩
 
 /-- A sequence converging to a unit vector eventually has distance less than one
 from half that vector. -/

@@ -109,7 +109,7 @@ private lemma isClosed_subgradientSupportHalfspace
       (EReal.continuousAt_add (p := (f x, (((g (y - x) : ℝ) : EReal))))
         (Or.inr (EReal.coe_ne_bot _)) (Or.inr (EReal.coe_ne_top _)))
   -- Closedness is the standard `Iic` preimage criterion for lower semicontinuous functions.
-  simpa [φ] using hφ.isClosed_preimage (f y)
+  simpa [φ] using! hφ.isClosed_preimage (f y)
 
 /-- At a point in the effective domain, the continuous-dual subdifferential is the intersection
 of the sets defined by all pointwise affine support inequalities. -/
@@ -312,7 +312,7 @@ lemma limit_support_liminf_lower_bound
     _ ≤ Filter.liminf (fun k ↦ h (b k)) atTop + Filter.liminf v atTop := by
       exact add_le_add hh le_rfl
     _ ≤ Filter.liminf (fun k ↦ h (b k) + v k) atTop := by
-      simpa [v] using
+      simpa [v] using!
         (EReal.le_liminf_add (u := fun k ↦ h (b k)) (v := v) (f := atTop))
 
 /-- Limits of continuous-dual subgradients and their base points preserve the affine support

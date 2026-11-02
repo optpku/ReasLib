@@ -54,7 +54,7 @@ theorem f_proper
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
 /-- A block-separable composite model induces properness of its smooth term. -/
-instance instIsProperExtendedRealFunction
+theorem instIsProperExtendedRealFunction
     (h : IsAlternatingMinimizationCompositeModel f g) :
     IsProperExtendedRealFunction f :=
   h.f_proper

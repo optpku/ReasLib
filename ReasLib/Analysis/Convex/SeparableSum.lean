@@ -76,7 +76,7 @@ instance instFactLowerSemicontinuousSeparableSum
   let e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ E
   let hsum_closed : LowerSemicontinuous (_root_.separableSum f) := Fact.out
   exact ⟨by
-    simpa [Function.comp, PiLp.separableSum, e] using hsum_closed.comp e.continuous⟩
+    simpa [Function.comp, PiLp.separableSum, e] using! hsum_closed.comp e.continuous⟩
 
 /-- A separable sum on a finite L² product is convex whenever the same sum on the dependent product is convex. -/
 instance instFactIsConvexFunctionSeparableSum
@@ -174,7 +174,7 @@ theorem separableSum_closed
     -- Each summand is the pullback of a block penalty along the `i`-th coordinate evaluation map.
     exact (hg_closed i).comp (continuous_apply i)
   -- Apply the `EReal`-specific finite-sum lemma to the coordinate summands.
-  simpa [separableSum] using
+  simpa [separableSum] using!
     lowerSemicontinuous_finset_sum_ereal
       (a := Finset.univ)
       (f := fun i ↦ fun x : ((j : ι) → Ei j) ↦ g i (x i))

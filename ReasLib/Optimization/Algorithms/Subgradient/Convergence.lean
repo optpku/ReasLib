@@ -60,7 +60,7 @@ theorem subgradient_best_value_tendsto {f:E→ℝ} {x g:ℕ→E} {a:ℕ→ℝ} {
   have hS : Tendsto (fun k=>S (k+1)) atTop atTop := hsum.comp (tendsto_add_atTop_nat 1)
   have hlim : Tendsto (fun k=>(‖x 0-z‖^2/S (k+1)+(G:ℝ)^2*(Q (k+1)/S (k+1)))/2)
       atTop (𝓝 0) := by
-    simpa only [mul_zero,add_zero,zero_div] using
+    simpa only [mul_zero,add_zero,zero_div] using!
       ((hS.const_div_atTop (‖x 0-z‖^2)).add (hratio.const_mul ((G:ℝ)^2))).div_const 2
   have hgap : Tendsto (fun k=>B k-f z) atTop (𝓝 0) := by
     apply squeeze_zero' (Eventually.of_forall hB_ge) ?_ hlim

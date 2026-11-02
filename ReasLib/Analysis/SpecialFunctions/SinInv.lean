@@ -48,7 +48,7 @@ lemma continuousOn_sinInv_of_zero_not_mem {s : Set ℝ} (hzero : 0 ∉ s) :
     intro x hx
     have hcont :=
       Real.continuous_sin.continuousAt.comp (continuousAt_inv₀ (hx_ne x hx))
-    simpa [one_div] using hcont.continuousWithinAt
+    simpa [one_div] using! hcont.continuousWithinAt
   apply hsin.congr
   intro x hx
   exact sinInv_of_ne (hx_ne x hx)
@@ -324,12 +324,12 @@ lemma sin_inv_seq_tendsto :
     Filter.tendsto_atTop_add_const_right _ _ h_nat
   have h_inv :
       Tendsto (fun n : ℕ => 1 / ((n : ℝ) + (1 / 2 : ℝ))) atTop (𝓝 (0 : ℝ)) := by
-    simpa [one_div] using (tendsto_inv_atTop_zero.comp h_shift)
+    simpa [one_div] using! (tendsto_inv_atTop_zero.comp h_shift)
   have h_mul :
       Tendsto (fun n : ℕ =>
           ((1 : ℝ) / Real.pi) * (1 / ((n : ℝ) + (1 / 2 : ℝ))))
         atTop (𝓝 (0 : ℝ)) := by
-    simpa using
+    simpa using!
       (tendsto_const_nhds.mul h_inv :
         Tendsto
           (fun n : ℕ =>

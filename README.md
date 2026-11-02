@@ -93,3 +93,19 @@ The current workflow supports parallel books within one scheduler. Independent s
 ## License
 
 ReasLib is licensed under [Apache License 2.0](LICENSE), following ReasBook. Imported formalizations retain their upstream attribution and applicable notices; the original source license is preserved in [LICENSES/ReasBook.LICENSE](LICENSES/ReasBook.LICENSE). The license applies to repository material and does not grant rights to the original textbooks. See [NOTICE](NOTICE) for provenance acknowledgments.
+
+
+## Isolated stacks integration (Lean 4.32.0)
+
+This candidate combines the existing ReasLib public modules with
+optpku/stacks at 15c3fe52db3ef9e5cbc00832ca517adb70910992.
+Lean and mathlib are pinned to 4.32.0. Existing unfinished proofs in stacks
+are retained and must not be interpreted as fully verified mathematics.
+
+Import individual ReasLib modules for normal use. ReasLibStacks is the
+combined umbrella for the original public ReasLib and stacks library.
+The stacks_project modules retain source-facing references and tags.
+Original attribution and licensing are retained; the source README and
+license are also available under docs/stacks/.
+
+Compilation status is recorded separately; this branch is not a main release.

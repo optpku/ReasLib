@@ -250,7 +250,7 @@ lemma gradient_shiftedConjugate
     have hcomp :
         fderiv ℝ (fun z : V ↦ (fun x : E ↦ fStarReal (x + b)) (A.adjoint z)) v =
           (fderiv ℝ (fun x : E ↦ fStarReal (x + b)) (A.adjoint v)).comp AadjMap := by
-      simpa [AadjMap] using (hdiffShifted.hasFDerivAt.comp v AadjMap.hasFDerivAt).fderiv
+      simpa [AadjMap] using! (hdiffShifted.hasFDerivAt.comp v AadjMap.hasFDerivAt).fderiv
     rw [hcomp, fderiv_comp_add_right b]
   have hgradMap :
       (fderiv ℝ fStarReal (A.adjoint v + b)).comp AadjMap =

@@ -246,7 +246,7 @@ theorem memInterior_finiteDomain_finset_sumOn
         x ∈ interior (finite_domain (fun y ↦ s.sum (fun j ↦ f j y))) :=
       ih hconvex_s hx_s
     -- Reduce the insert case to the established two-function interior lemma.
-    simpa [Finset.sum_insert, hi, Pi.add_apply] using
+    simpa [Finset.sum_insert, hi, Pi.add_apply] using!
       memInterior_finiteDomain_add_of_memInteriors hconvex_i htailConvex hx_i htailInterior
 
 end

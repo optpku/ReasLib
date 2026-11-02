@@ -176,7 +176,7 @@ class BlockProximalGradientAssumptions
     is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f)) Lf
 
 /-- Smooth block proximal-gradient assumptions imply the block proximal-gradient problem laws. -/
-instance instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions
+theorem instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
@@ -332,7 +332,7 @@ theorem block_partial_gradient_hasGradientAt
     HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0 := by
 
   rw [hasGradientAt_iff_hasFDerivAt]
-  simpa using h.block_partial_gradient_spec i hx
+  simpa using! h.block_partial_gradient_spec i hx
 
 /-- The blockwise properness assumptions and the domain-compatibility clause force
 `effective_domain f` to be nonempty. -/
@@ -396,7 +396,7 @@ theorem f_proper
   refine ⟨h.f_ne_bot, h.f_effective_domain_nonempty⟩
 
 /-- The smooth term of a block proximal-gradient problem is proper. -/
-instance instIsProperExtendedRealFunctionOfIsBlockProximalGradientProblem
+theorem instIsProperExtendedRealFunctionOfIsBlockProximalGradientProblem
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
@@ -451,7 +451,7 @@ theorem separableSum_proper
 
 /-- The aggregate regularizer `separableSum g` is proper under the block proximal-gradient assumptions.
 -/
-instance instProperSeparableSum
+theorem instProperSeparableSum
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
@@ -474,7 +474,7 @@ theorem separableSum_closed
 
 /-- The aggregate regularizer `separableSum g` is lower semicontinuous under the block proximal-gradient
 assumptions. -/
-instance instFactLowerSemicontinuousSeparableSum
+theorem instFactLowerSemicontinuousSeparableSum
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
@@ -497,7 +497,7 @@ theorem separableSum_convex
 
 /-- The aggregate regularizer `separableSum g` is convex under the block proximal-gradient assumptions.
 -/
-instance instFactIsConvexFunctionSeparableSumOfBlockProximalGradientAssumptions
+theorem instFactIsConvexFunctionSeparableSumOfBlockProximalGradientAssumptions
     {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
     {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}

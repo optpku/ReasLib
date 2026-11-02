@@ -265,7 +265,7 @@ lemma convolution_approx_identity_bound
     rw [MeasureTheory.ae_restrict_iff' hs_meas]
     exact Filter.Eventually.of_forall (fun t ht => by
       have hdist : |(x - t) - x| < δ := by
-        simpa [abs_neg, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using ht
+        simpa [abs_neg, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using! ht
       have hmod_xt : |f (x - t) - f x| < ε := hmod (x - t) x hdist
       have hgt_nonneg : 0 ≤ |g t| := abs_nonneg (g t)
       calc

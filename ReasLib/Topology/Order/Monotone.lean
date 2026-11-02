@@ -622,7 +622,7 @@ theorem monotone_range_ordConnected_iff_continuous {I : Set ℝ} (hI : I.OrdConn
             ContinuousWithinAt Subtype.val Set.univ c)
           (by intro x hx; simp [x.property])
       have hcont_restrict : ContinuousAt (fun x : I => g x) c := by
-        simpa [ContinuousWithinAt, nhdsWithin_univ] using hcomp
+        simpa [ContinuousWithinAt, nhdsWithin_univ] using! hcomp
       have hfg : (fun x : I => g x) = f := by
         funext x; simp [g, x.property]
       simpa [hfg] using hcont_restrict
@@ -686,7 +686,7 @@ theorem monotone_range_ordConnected_iff_continuous {I : Set ℝ} (hI : I.OrdConn
       have hneq : a ≠ g c := by
         intro h
         apply hleft_fail
-        simpa [h, a] using hleft_limit
+        simpa [h, a] using! hleft_limit
       have ha_lt_gc : a < g c := lt_of_le_of_ne ha_le_gc hneq
       obtain ⟨y, hay, hyc⟩ := exists_between ha_lt_gc
       have hy_not : y ∉ Set.range f := by
@@ -749,7 +749,7 @@ theorem monotone_range_ordConnected_iff_continuous {I : Set ℝ} (hI : I.OrdConn
       have hneq : b ≠ g c := by
         intro h
         apply hright_fail
-        simpa [h, b] using hright_limit
+        simpa [h, b] using! hright_limit
       have gc_lt_b : g c < b := lt_of_le_of_ne hgc_le_b hneq.symm
       obtain ⟨y, hyc, hyb⟩ := exists_between gc_lt_b
       have hy_not : y ∉ Set.range f := by
@@ -847,7 +847,7 @@ theorem continuous_inverse_of_strictMono {I : Set ℝ} (hI : I.OrdConnected) {f 
         (Subtype.val : Set.range f → ℝ) ⁻¹' Set.Ioi (f a) := by
       ext y
       change a < (StrictMono.orderIso f hf).symm y ↔ f a < (y : ℝ)
-      simpa using ((StrictMono.orderIso f hf).lt_iff_lt
+      simpa using! ((StrictMono.orderIso f hf).lt_iff_lt
         (x := a) (y := (StrictMono.orderIso f hf).symm y)).symm
     rw [heq]
     exact isOpen_Ioi.preimage continuous_subtype_val
@@ -855,7 +855,7 @@ theorem continuous_inverse_of_strictMono {I : Set ℝ} (hI : I.OrdConnected) {f 
         (Subtype.val : Set.range f → ℝ) ⁻¹' Set.Iio (f a) := by
       ext y
       change (StrictMono.orderIso f hf).symm y < a ↔ (y : ℝ) < f a
-      simpa using ((StrictMono.orderIso f hf).lt_iff_lt
+      simpa using! ((StrictMono.orderIso f hf).lt_iff_lt
         (x := (StrictMono.orderIso f hf).symm y) (y := a)).symm
     rw [heq]
     exact isOpen_Iio.preimage continuous_subtype_val

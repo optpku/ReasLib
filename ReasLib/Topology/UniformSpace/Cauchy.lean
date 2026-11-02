@@ -15,7 +15,7 @@ theorem UniformContinuousOn.comp_cauchySeq {α β ι : Type*}
   have hmem : Filter.map u Filter.atTop ≤ Filter.principal s :=
     Filter.le_principal_iff.mpr
       (show u ⁻¹' s ∈ Filter.atTop from Filter.Eventually.of_forall hu)
-  simpa only [Filter.map_map, Function.comp_def] using hc.map_of_le hf hmem
+  simpa only [Filter.map_map, Function.comp_def] using! hc.map_of_le hf hmem
 
 /-- A complete subspace of a separated uniform space is closed, and a closed subspace of a
 complete uniform space is complete. -/

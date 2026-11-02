@@ -64,7 +64,7 @@ theorem setLIntegral_sum_mul_indicator {X : Type*} [MeasurableSpace X]
           = (a k : ENNReal) *
               (∫⁻ x in Ω, Set.indicator (E k) (fun _ => (1 : ENNReal)) x
                 ∂μ) := by
-                  simpa using
+                  simpa using!
                     (MeasureTheory.lintegral_const_mul (a k : ENNReal)
                       ((measurable_one.indicator (hE_meas k))))
       _ = (a k : ENNReal) * μ (E k) := by

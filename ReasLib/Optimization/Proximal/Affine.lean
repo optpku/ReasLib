@@ -399,6 +399,6 @@ public theorem proximal_mapping_scaling_translation
     rw [Set.mem_image]
     exact ⟨S u, (hmem_transport u).mp hu, hTS u⟩
   · rintro ⟨z, hz, rfl⟩
-    exact (hmem_transport (T z)).mpr (by simpa [hST z] using hz)
+    exact (hmem_transport (T z)).mpr (by simpa [hST z] using! hz)
 
 end

@@ -155,7 +155,7 @@ lemma support_function_eq_support_function_closure (A : Set E) :
     rintro _ ⟨y, hyA, rfl⟩
     let f : E → EReal := fun z ↦ (inner ℝ x z : EReal)
     have hf_cont : Continuous f := by
-      simpa [f, InnerProductSpace.toDualMap_apply_apply] using
+      simpa [f, InnerProductSpace.toDualMap_apply_apply] using!
         (continuous_coe_real_ereal.comp (toDualMap ℝ E x).continuous)
     have hsubset : f '' A ⊆ Set.Iic (sSup (f '' A)) := by
       rintro _ ⟨z, hzA, rfl⟩
@@ -187,7 +187,7 @@ lemma support_function_eq_support_function_convexHull (A : Set E) :
     rintro _ ⟨y, hyA, rfl⟩
     have hconv :
         ConvexOn ℝ (Set.univ : Set E) (fun z : E ↦ inner ℝ x z) := by
-      simpa [InnerProductSpace.toDualMap_apply_apply] using
+      simpa [InnerProductSpace.toDualMap_apply_apply] using!
         LinearMap.convexOn (toDualMap ℝ E x).toLinearMap
           (convex_univ : Convex ℝ (Set.univ : Set E))
     obtain ⟨z, hzA, hzmax⟩ :=

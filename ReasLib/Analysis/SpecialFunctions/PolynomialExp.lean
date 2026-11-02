@@ -19,10 +19,10 @@ public lemma Polynomial.tendsto_div_exp_mul_atTop
   have hScale : Filter.Tendsto (fun x : ℝ => c * x) Filter.atTop Filter.atTop := by
     refine (Filter.tendsto_const_mul_atTop_of_pos (f := fun x : ℝ => x) (r := c)
       (l := Filter.atTop) hc).2 ?_
-    simpa using (Filter.tendsto_id : Filter.Tendsto (fun x : ℝ => x) Filter.atTop Filter.atTop)
+    simpa using! (Filter.tendsto_id : Filter.Tendsto (fun x : ℝ => x) Filter.atTop Filter.atTop)
   have hComp : Filter.Tendsto (fun x : ℝ => Q.eval (c * x) / Real.exp (c * x))
       Filter.atTop (nhds 0) := by
-    simpa [Function.comp] using hQ.comp hScale
+    simpa [Function.comp] using! hQ.comp hScale
   have hEqFun :
       (fun x : ℝ => Q.eval (c * x) / Real.exp (c * x))
         = (fun x : ℝ => P.eval x / Real.exp (c * x)) := by

@@ -27,7 +27,7 @@ theorem ConvexOn.strongConvexOn_add_quadratic (hf : ConvexOn ℝ s f) (m : ℝ) 
   apply strongConvexOn_iff_convex.mpr
   have h := (hf.sub (((m • innerSL ℝ z).toLinearMap).concaveOn hf.1)).add_const
     (m / 2 * ‖z‖ ^ 2)
-  convert h using 1
+  convert! h using 1
   ext u
   change f u + m / 2 * ‖u-z‖^2 - m / 2 * ‖u‖^2 =
     f u - (m • innerSL ℝ z) u + m / 2 * ‖z‖^2
@@ -39,7 +39,7 @@ theorem ConvexOn.strongConvexOn_add_quadratic (hf : ConvexOn ℝ s f) (m : ℝ) 
 private lemma hasFDerivAt_sub_quadratic {x : E} {fx' : E →L[ℝ] ℝ}
     (hf : HasFDerivAt f fx' x) (m : ℝ) :
     HasFDerivAt (fun u ↦ f u - m / 2 * ‖u‖ ^ 2) (fx' - m • innerSL ℝ x) x := by
-  convert hf.sub ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (m / 2)) using 1
+  convert! hf.sub ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (m / 2)) using 1
   ext v
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
   ring

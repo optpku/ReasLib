@@ -19,5 +19,5 @@ theorem ContDiffAt.continuousAt_gradient
     [InnerProductSpace 𝕜 E] [CompleteSpace E]
     {n : WithTop ℕ∞} {f : E → 𝕜} {x : E}
     (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) : ContinuousAt (gradient f) x := by
-  simpa only [gradient, Function.comp_def] using
+  simpa only [gradient, Function.comp_def] using!
     (toDual 𝕜 E).symm.continuous.continuousAt.comp (hf.continuousAt_fderiv hn)

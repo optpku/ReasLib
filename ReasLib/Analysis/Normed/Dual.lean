@@ -68,14 +68,14 @@ public theorem dualNorm_isGreatest_on_closedBall (y : Module.Dual ℝ E) :
         refine mem_closedBall_zero_iff.mpr ?_
         simpa using (mem_closedBall_zero_iff.mp hu_mem)
       have hu_le : y u ≤ y x := by
-        simpa using hx_max hu_mem
+        simpa using! hx_max hu_mem
       have hneg_u_le : y (-u) ≤ y x := by
-        simpa using hx_max hneg_u_mem
+        simpa using! hx_max hneg_u_mem
       have hu_abs_le : |y u| ≤ y x := by
         refine abs_le.2 ⟨?_, hu_le⟩
         have hneg : -(y u) ≤ y x := by
-          simpa using hneg_u_le
-        simpa using neg_le_neg hneg
+          simpa using! hneg_u_le
+        simpa using! neg_le_neg hneg
       have hz_decomp : ‖z‖ • u = z := by
         dsimp [u]
         rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hz), one_smul]

@@ -23,7 +23,7 @@ noncomputable section
 public theorem Matrix.IsSymm.isHermitian_of_real {ι : Type*} {X : Matrix ι ι ℝ}
     (hX : X.IsSymm) : X.IsHermitian := by
   -- Over `ℝ`, Hermitian matrices are exactly symmetric matrices because conjugation is trivial.
-  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using hX
+  simpa [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial] using! hX
 
 variable {n : ℕ}
 

@@ -44,7 +44,7 @@ private theorem block_subgradient {E F : Type*}
     (x := WithLp.toLp 2 (x,y)) hf
   have hsnd := (WithLp.sndL 2 ℝ E F).comp_mem_frechetSubdifferentialAt
     (x := WithLp.toLp 2 (x,y)) hg
-  convert add_mem_frechetSubdifferentialAt hfst hsnd using 1
+  convert! add_mem_frechetSubdifferentialAt hfst hsnd using 1
 
 private theorem add_smooth_subgradient {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {f g : X → ℝ} {x u v : X}
@@ -52,7 +52,7 @@ private theorem add_smooth_subgradient {X : Type*} [NormedAddCommGroup X]
     u+v ∈ innerProductFrechetSubdifferentialAt (f+g) x := by
   change toDualMap ℝ X (u+v) ∈ frechetSubdifferentialAt (f+g) x
   apply hg.hasFDerivAt.mem_frechetSubdifferentialAt_add_iff.mpr
-  simpa only [map_add,toDual_apply_eq_toDualMap_apply,add_sub_cancel_right] using hu
+  simpa only [map_add,toDual_apply_eq_toDualMap_apply,add_sub_cancel_right] using! hu
 
 private lemma l2_norm_le_coordinate_sum {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -195,7 +195,7 @@ theorem IsOrbit.descent_with_block_steps {c d : ℕ → ℝ}
           (mem_univ (z (k+1)).fst))
     rw [(hd _).hasGradientAt.hasFDerivAt.fderiv,toDual_apply_apply] at hm
     have hp := proximal_descent_of_quadratic_upper_model hc (horbit.1 k) hm
-    convert hp using 1
+    convert! hp using 1
   have h₂ : H (z (k+1)) + g (z (k+1)).snd ≤
       H (WithLp.toLp 2 ((z (k+1)).fst,(z k).snd)) + g (z k).snd -
         ((1/d k-(L:ℝ))/2)*‖(z (k+1)).snd-(z k).snd‖^2 := by
@@ -207,7 +207,7 @@ theorem IsOrbit.descent_with_block_steps {c d : ℕ → ℝ}
           (mem_univ (z (k+1)).snd))
     rw [(hd _).hasGradientAt.hasFDerivAt.fderiv,toDual_apply_apply] at hm
     have hp := proximal_descent_of_quadratic_upper_model hdpos (horbit.2 k) hm
-    convert hp using 1
+    convert! hp using 1
   dsimp [objective]
   nlinarith [h₁,h₂]
 
@@ -339,7 +339,7 @@ theorem IsOrbit.tendsto_values_subseq_of_block_steps {c d : ℕ → ℝ} {m : �
     apply tendsto_value_of_eventually_mem_prox_of_scaled_center_bound hf hx
       (Eventually.of_forall (fun n => lt_of_lt_of_le hm (hc (α n-1)))) ha₁
     filter_upwards [hα.tendsto_atTop.eventually_ge_atTop 1] with n hn
-    simpa only [Nat.sub_add_cancel hn] using horbit.1 (α n-1)
+    simpa only [Nat.sub_add_cancel hn] using! horbit.1 (α n-1)
   have hhybrid : Tendsto (fun n => WithLp.toLp 2 ((z (α n)).fst,(z (α n-1)).snd))
       atTop (𝓝 p) := by
     exact ((WithLp.prod_continuous_toLp 2 E F).tendsto (p.fst,p.snd)).comp (hx.prodMk_nhds hyp)
@@ -350,7 +350,7 @@ theorem IsOrbit.tendsto_values_subseq_of_block_steps {c d : ℕ → ℝ} {m : �
       (Eventually.of_forall (fun n => lt_of_lt_of_le hm (hd (α n-1)))) ha₂
     filter_upwards [hα.tendsto_atTop.eventually_ge_atTop 1] with n hn
     simpa only [Nat.sub_add_cancel hn,WithLp.fst,WithLp.snd,WithLp.ofLp_toLp]
-      using horbit.2 (α n-1)
+      using! horbit.2 (α n-1)
   exact ⟨hfv,hgv,(hfv.add hgv).add ((hH.continuous.tendsto p).comp hconv)⟩
 
 /- Vanishing steps force convergence of both nonsmooth block values along a
@@ -551,7 +551,7 @@ theorem IsOrbit.geometric_tail_of_tendsto_of_block_steps
   obtain ⟨β,hβ,hbound⟩ := horbit.exists_frechet_subgradient_bound_of_block_steps hH hLip hm hc hd
   have hstep : Tendsto (fun k => ‖z (k+1)-z k‖) atTop (𝓝 0) := by
     have hh := (hp.comp (tendsto_add_atTop_nat 1)).sub hp
-    simpa only [sub_self,norm_zero] using hh.norm
+    simpa only [sub_self,norm_zero] using! hh.norm
   have hvalue : Tendsto (fun n => objective f g H (z n)) atTop (𝓝 (objective f g H p)) := by
     simpa only [Function.comp_def,Function.id_def] using
       (horbit.tendsto_values_subseq_of_block_steps hH hLip hm hc hd hf hg hstep

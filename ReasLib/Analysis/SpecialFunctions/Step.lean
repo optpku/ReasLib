@@ -90,27 +90,27 @@ lemma stepPartition_sums {ε : ℝ} (hε : 0 < ε ∧ ε < 1) :
     have hle : lowerTag stepFunctionExample P ⟨0, by change 0 < 3; decide⟩ ≤ 1 := by
       have : sInf (stepFunctionExample '' I0) ≤ 1 := by
         exact csInf_le (hbelow I0) hleft_mem
-      simpa [lowerTag, I0] using this
+      simpa [lowerTag, I0] using! this
     have hge : 1 ≤ lowerTag stepFunctionExample P ⟨0, by change 0 < 3; decide⟩ := by
       have : 1 ≤ sInf (stepFunctionExample '' I0) := by
         refine le_csInf hleft_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         simp [hleft_const x hx]
-      simpa [lowerTag, I0] using this
+      simpa [lowerTag, I0] using! this
     exact le_antisymm hle hge
   have hupp0 : upperTag stepFunctionExample P ⟨0, by change 0 < 3; decide⟩ = 1 := by
     have hge : 1 ≤ upperTag stepFunctionExample P ⟨0, by change 0 < 3; decide⟩ := by
       have : 1 ≤ sSup (stepFunctionExample '' I0) := by
         exact le_csSup (habove I0) hleft_mem
-      simpa [upperTag, I0] using this
+      simpa [upperTag, I0] using! this
     have hle : upperTag stepFunctionExample P ⟨0, by change 0 < 3; decide⟩ ≤ 1 := by
       have : sSup (stepFunctionExample '' I0) ≤ 1 := by
         refine csSup_le hleft_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         exact (stepFunctionExample_bounds x).2
-      simpa [upperTag, I0] using this
+      simpa [upperTag, I0] using! this
     exact le_antisymm hle hge
   have hmidIcc1 : (1 - ε / 2 : ℝ) ∈ I1 := by
     have h1 : 1 - ε ≤ (1 - ε / 2 : ℝ) := by linarith [hε.1]
@@ -142,27 +142,27 @@ lemma stepPartition_sums {ε : ℝ} (hε : 0 < ε ∧ ε < 1) :
     have hle : lowerTag stepFunctionExample P ⟨1, by change 1 < 3; decide⟩ ≤ 0 := by
       have : sInf (stepFunctionExample '' I1) ≤ 0 := by
         exact csInf_le (hbelow I1) hmid_mem0
-      simpa [lowerTag, I1] using this
+      simpa [lowerTag, I1] using! this
     have hge : 0 ≤ lowerTag stepFunctionExample P ⟨1, by change 1 < 3; decide⟩ := by
       have : 0 ≤ sInf (stepFunctionExample '' I1) := by
         refine le_csInf hmid_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         exact (stepFunctionExample_bounds x).1
-      simpa [lowerTag, I1] using this
+      simpa [lowerTag, I1] using! this
     exact le_antisymm hle hge
   have hupp1 : upperTag stepFunctionExample P ⟨1, by change 1 < 3; decide⟩ = 1 := by
     have hge : 1 ≤ upperTag stepFunctionExample P ⟨1, by change 1 < 3; decide⟩ := by
       have : 1 ≤ sSup (stepFunctionExample '' I1) := by
         exact le_csSup (habove I1) hmid_mem1
-      simpa [upperTag, I1] using this
+      simpa [upperTag, I1] using! this
     have hle : upperTag stepFunctionExample P ⟨1, by change 1 < 3; decide⟩ ≤ 1 := by
       have : sSup (stepFunctionExample '' I1) ≤ 1 := by
         refine csSup_le hmid_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         exact (stepFunctionExample_bounds x).2
-      simpa [upperTag, I1] using this
+      simpa [upperTag, I1] using! this
     exact le_antisymm hle hge
   have hright_const : ∀ x ∈ I2, stepFunctionExample x = 0 := by
     intro x hx
@@ -196,27 +196,27 @@ lemma stepPartition_sums {ε : ℝ} (hε : 0 < ε ∧ ε < 1) :
     have hle : lowerTag stepFunctionExample P ⟨2, by change 2 < 3; decide⟩ ≤ 0 := by
       have : sInf (stepFunctionExample '' I2) ≤ 0 := by
         exact csInf_le (hbelow I2) hright_mem
-      simpa [lowerTag, I2] using this
+      simpa [lowerTag, I2] using! this
     have hge : 0 ≤ lowerTag stepFunctionExample P ⟨2, by change 2 < 3; decide⟩ := by
       have : 0 ≤ sInf (stepFunctionExample '' I2) := by
         refine le_csInf hright_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         exact (stepFunctionExample_bounds x).1
-      simpa [lowerTag, I2] using this
+      simpa [lowerTag, I2] using! this
     exact le_antisymm hle hge
   have hupp2 : upperTag stepFunctionExample P ⟨2, by change 2 < 3; decide⟩ = 0 := by
     have hge : 0 ≤ upperTag stepFunctionExample P ⟨2, by change 2 < 3; decide⟩ := by
       have : 0 ≤ sSup (stepFunctionExample '' I2) := by
         exact le_csSup (habove I2) hright_mem
-      simpa [upperTag, I2] using this
+      simpa [upperTag, I2] using! this
     have hle : upperTag stepFunctionExample P ⟨2, by change 2 < 3; decide⟩ ≤ 0 := by
       have : sSup (stepFunctionExample '' I2) ≤ 0 := by
         refine csSup_le hright_nonempty ?_
         intro y hy
         rcases hy with ⟨x, hx, rfl⟩
         simp [hright_const x hx]
-      simpa [upperTag, I2] using this
+      simpa [upperTag, I2] using! this
     exact le_antisymm hle hge
   have hdelta0 : P.delta ⟨0, by change 0 < 3; decide⟩ = 1 - ε := by
     change P.points 1 - P.points 0 = 1 - ε

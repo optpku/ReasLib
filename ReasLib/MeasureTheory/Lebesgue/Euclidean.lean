@@ -177,7 +177,7 @@ private lemma rationalFunctionSet_countable_dense :
     dsimp [Qfun]
     exact Set.countable_univ_pi (fun _ => Set.countable_range (fun q : ℚ => (q : ℝ)))
   have hDenseRangeRat : Dense (Set.range (fun q : ℚ => (q : ℝ))) := by
-    simpa using Rat.denseRange_cast
+    simpa using! Rat.denseRange_cast
   have hQfunDense : Dense Qfun := by
     dsimp [Qfun]
     exact dense_pi Set.univ (fun _ _ => hDenseRangeRat)

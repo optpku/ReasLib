@@ -180,7 +180,7 @@ theorem is_convex_function_finset_nonneg_weighted_sum {ι : Type v} (s : Finset 
       have hcombo := hg hx_mem hy_mem ht hu htu
       let z : E := t • x + u • y
       have hz_top : g z ≠ ⊤ := by
-        exact ne_top_of_le_ne_top (EReal.coe_ne_top _) (by simpa [z] using hcombo)
+        exact ne_top_of_le_ne_top (EReal.coe_ne_top _) (by simpa [z] using! hcombo)
       have hcombo_real :
           (g z).toReal ≤ t * (g x).toReal + u * (g y).toReal := by
         exact EReal.toReal_le_toReal
@@ -526,7 +526,7 @@ theorem is_convex_function_iff_segment_ineq [IsProperExtendedRealFunction f] :
       have hweighted_toReal :
           ((a : EReal) * f x + (1 - a : EReal) * f y).toReal =
             a * (f x).toReal + (1 - a) * (f y).toReal := by
-        simpa using congrArg EReal.toReal hweighted_eq
+        simpa using! congrArg EReal.toReal hweighted_eq
       have htoReal :
           (f (a • x + (1 - a) • y)).toReal ≤
             a * (f x).toReal + (1 - a) * (f y).toReal :=
@@ -637,7 +637,7 @@ theorem is_convex_function_sub_pairing
     simpa using LinearMap.concaveOn η hconvexToReal.1
   have hshiftConvexToReal :
       ConvexOn ℝ (effective_domain h) (fun z ↦ (h z).toReal - η z) := by
-    simpa [Pi.sub_apply] using hconvexToReal.sub hpairConcave
+    simpa [Pi.sub_apply] using! hconvexToReal.sub hpairConcave
   have hrewrite :
       Set.EqOn
         (fun z ↦ ((h z - (η z : EReal)).toReal))
@@ -704,4 +704,4 @@ theorem ConcaveOn.finset_sum
       intro h
       have hiConc := h i (Finset.mem_insert_self i s)
       have hsConc := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-      simpa [Finset.sum_insert hi] using hiConc.add hsConc
+      simpa [Finset.sum_insert hi] using! hiConc.add hsConc

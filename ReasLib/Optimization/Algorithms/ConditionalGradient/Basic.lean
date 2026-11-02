@@ -50,7 +50,7 @@ instance IsConditionalGradientProblem.of_facts (f : E → EReal) (C : Set E)
   f_toReal_differentiableOn_effective_domain := facts.out.2.2.2.2.2.2.2
 
 /-- The objective of a conditional-gradient problem is a proper extended-real-valued function. -/
-@[instance]
+-- The feasible set is not inferred from the objective; apply this theorem explicitly.
 theorem IsConditionalGradientProblem.isProperExtendedRealFunction
     {f : E → EReal} {C : Set E} (h : IsConditionalGradientProblem f C) :
     IsProperExtendedRealFunction f where

@@ -279,11 +279,11 @@ lemma tailInfSequenceEReal_monotone (x : ℕ → ℝ) : Monotone (tailInfSequenc
 /-- Extended-real tail suprema converge to their infimum. -/
 lemma tendsto_tailSupSequenceEReal (x : ℕ → ℝ) :
     Filter.Tendsto (tailSupSequenceEReal x) Filter.atTop (nhds (limsupSequenceEReal x)) := by
-  simpa [limsupSequenceEReal] using tendsto_atTop_iInf (tailSupSequenceEReal_antitone x)
+  simpa [limsupSequenceEReal] using! tendsto_atTop_iInf (tailSupSequenceEReal_antitone x)
 
 /-- Extended-real tail infima converge to their supremum. -/
 lemma tendsto_tailInfSequenceEReal (x : ℕ → ℝ) :
     Filter.Tendsto (tailInfSequenceEReal x) Filter.atTop (nhds (liminfSequenceEReal x)) := by
-  simpa [liminfSequenceEReal] using tendsto_atTop_iSup (tailInfSequenceEReal_monotone x)
+  simpa [liminfSequenceEReal] using! tendsto_atTop_iSup (tailInfSequenceEReal_monotone x)
 
 end Real

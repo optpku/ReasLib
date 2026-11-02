@@ -84,10 +84,10 @@ lemma FormalPowerSeriesCenteredAt.ofReal_abs_sub_le_radius_of_summable
     have hsNormMul : Summable (fun n : ℕ => ‖f.coeff n * (x - a) ^ n‖) := hs.norm
     simpa [norm_mul, norm_pow] using hsNormMul
   have hsRadius : Summable (fun n : ℕ => ‖p n‖ * (r : ℝ) ^ n) := by
-    simpa [p, r, FormalMultilinearSeries.ofScalars_norm, Real.norm_eq_abs] using hsNorm
+    simpa [p, r, FormalMultilinearSeries.ofScalars_norm, Real.norm_eq_abs] using! hsNorm
   have hleRadius : (r : ENNReal) ≤ p.radius := p.le_radius_of_summable_norm (r := r) hsRadius
   have hcoer : ENNReal.ofReal |x - a| = (r : ENNReal) := by
-    simpa [r] using (ENNReal.ofReal_eq_coe_nnreal hAbsNonneg)
+    simpa [r] using! (ENNReal.ofReal_eq_coe_nnreal hAbsNonneg)
   have hleRadius' : ENNReal.ofReal |x - a| ≤ p.radius := by
     rw [hcoer]
     exact hleRadius
@@ -117,7 +117,7 @@ theorem FormalPowerSeriesCenteredAt.converges_absolutely_inside_radius {a x : �
     let r : NNReal := ⟨|x - a|, abs_nonneg (x - a)⟩
     let p : FormalMultilinearSeries ℝ ℝ ℝ := FormalMultilinearSeries.ofScalars ℝ f.coeff
     have hcoer : ENNReal.ofReal |x - a| = (r : ENNReal) := by
-      simpa [r] using (ENNReal.ofReal_eq_coe_nnreal (abs_nonneg (x - a)))
+      simpa [r] using! (ENNReal.ofReal_eq_coe_nnreal (abs_nonneg (x - a)))
     have hRadiusEq : f.radiusOfConvergence = p.radius := by
       simpa [p] using FormalPowerSeriesCenteredAt.radiusOfConvergence_eq_ofScalarsRadius f
     have hr : (r : ENNReal) < p.radius := by
@@ -128,7 +128,7 @@ theorem FormalPowerSeriesCenteredAt.converges_absolutely_inside_radius {a x : �
     have hsNorm : Summable (fun n : ℕ => ‖p n‖ * (r : ℝ) ^ n) :=
       p.summable_norm_mul_pow hr
     have hsNorm' : Summable (fun n : ℕ => ‖f.coeff n‖ * ‖x - a‖ ^ n) := by
-      simpa [p, r, FormalMultilinearSeries.ofScalars_norm, Real.norm_eq_abs] using hsNorm
+      simpa [p, r, FormalMultilinearSeries.ofScalars_norm, Real.norm_eq_abs] using! hsNorm
     simpa [Real.norm_eq_abs, abs_mul, abs_pow] using hsNorm'
 
 /-- The partial sums converge uniformly on every strict centered compact subinterval, and the sum is continuous inside the convergence radius. -/
@@ -252,7 +252,7 @@ lemma FormalPowerSeriesCenteredAt.differentiableOn
       {x : ℝ | ENNReal.ofReal |x - a| < f.radiusOfConvergence} := by
   let p : FormalMultilinearSeries ℝ ℝ ℝ := FormalMultilinearSeries.ofScalars ℝ f.coeff
   have hpPos : 0 < p.radius := by
-    simpa [p] using hRpos
+    simpa [p] using! hRpos
   have hShifted : HasFPowerSeriesOnBall (fun x : ℝ => p.sum (x - a)) p a p.radius := by
     simpa [zero_add] using (p.hasFPowerSeriesOnBall hpPos).comp_sub a
   have hDiffOnBall : DifferentiableOn ℝ (fun x : ℝ => p.sum (x - a)) (EMetric.ball a p.radius) :=
@@ -262,7 +262,7 @@ lemma FormalPowerSeriesCenteredAt.differentiableOn
     exact FormalPowerSeriesCenteredAt.sum_eq f x
   have hBallEq : EMetric.ball a p.radius =
       {x : ℝ | ENNReal.ofReal |x - a| < f.radiusOfConvergence} := by
-    simpa [p] using
+    simpa [p] using!
       FormalPowerSeriesCenteredAt.eball_eq (a := a) f
   rw [hRewriteP, hBallEq] at hDiffOnBall
   exact hDiffOnBall
@@ -816,7 +816,7 @@ lemma limsup_mul_const_rpow {u : ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c) :
       ENNReal.ofReal c * Filter.limsup b Filter.atTop ≤
         Filter.limsup (fun n => b n * a n) Filter.atTop := by
       have h := ENNReal.le_limsup_mul (u := b) (v := a) (f := Filter.atTop)
-      simpa [hliminf_a, mul_comm, mul_left_comm, mul_assoc] using h
+      simpa [hliminf_a, mul_comm, mul_left_comm, mul_assoc] using! h
     have hge : Filter.limsup (fun n => b n * a n) Filter.atTop ≤
         ENNReal.ofReal c * Filter.limsup b Filter.atTop := by
       have hne_top : Filter.limsup a Filter.atTop ≠ ⊤ := by
@@ -830,7 +830,7 @@ lemma limsup_mul_const_rpow {u : ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c) :
         simpa [hlimsup_a] using hcne
       have h := ENNReal.limsup_mul_le' (u := b) (v := a) (f := Filter.atTop)
         (h := Or.inr hne_top) (h' := Or.inr hne_zero)
-      simpa [hlimsup_a, mul_comm, mul_left_comm, mul_assoc] using h
+      simpa [hlimsup_a, mul_comm, mul_left_comm, mul_assoc] using! h
     calc
       Filter.limsup (fun n : ℕ =>
           ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
@@ -907,7 +907,7 @@ lemma limsup_scaled_real {a : ℕ → ℝ} {x x0 : ℝ} {R : ENNReal}
         ENNReal.toReal S < ENNReal.toReal (S + 1) := by
       have htoReal_add :
           ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
-        simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+        simpa using! (ENNReal.toReal_add hS_ne_top (by simp))
       rw [htoReal_add]
       linarith
     exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto
@@ -1029,7 +1029,7 @@ theorem power_series_radius_by_limsup {a : ℕ → ℝ} {x0 : ℝ} {R : ENNReal}
           ENNReal.toReal S < ENNReal.toReal (S + 1) := by
         have htoReal_add :
             ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
-          simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+          simpa using! (ENNReal.toReal_add hS_ne_top (by simp))
         rw [htoReal_add]
         linarith
       exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto
@@ -1099,7 +1099,7 @@ theorem power_series_radius_by_limsup {a : ℕ → ℝ} {x0 : ℝ} {R : ENNReal}
         have hn_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
         simpa only [Real.rpow_natCast] using
           (Real.lt_rpow_inv_iff_of_pos (by norm_num : (0 : ℝ) ≤ 1)
-            (norm_nonneg _) hn_pos).mp (by simpa only [one_div] using h')
+            (norm_nonneg _) hn_pos).mp (by simpa only [one_div] using! h')
       simpa using hpow
     intro hsum
     have hlim :

@@ -29,9 +29,9 @@ theorem mem_innerProductLimitingSubdifferentialAt_iff [CompleteSpace H] :
     change Tendsto q atTop (𝓝 (toDual ℝ H v)) at hq
     refine ⟨u,hu,hfu,fun n => (toDual ℝ H).symm (q n),?_,?_⟩
     · have h := (toDual ℝ H).symm.continuous.continuousAt.tendsto.comp hq
-      simpa using h
+      simpa using! h
     · intro n
       change toDual ℝ H ((toDual ℝ H).symm (q n)) ∈ frechetSubdifferentialAt f (u n)
-      simpa using hm n
+      simpa using! hm n
 end InnerProduct
 

@@ -42,7 +42,7 @@ theorem sum_subdifferential_subset_subdifferential_finset_sumOn
         sum_subdifferential_subset_subdifferential_add
           (f i) (fun y ↦ s.sum (fun j ↦ f j y)) x hmem
     -- Rewrite the insert-step sum into a binary pointwise sum before applying the two-term rule.
-    simpa [Finset.sum_insert, hi, Pi.add_apply] using hsum
+    simpa [Finset.sum_insert, hi, Pi.add_apply] using! hsum
 
 end
 
@@ -579,7 +579,7 @@ private theorem zero_mem_intrinsicInterior_effectiveDomain_zeroCaseValue
     le_antisymm hD_le hW_le
   rw [mem_intrinsicInterior, hspan_D_aff]
   refine ⟨⟨(0 : E), by simp [Submodule.mem_toAffineSubspace]⟩, ?_, rfl⟩
-  simpa [D, Submodule.mem_toAffineSubspace] using hW_zero
+  simpa [D, Submodule.mem_toAffineSubspace] using! hW_zero
 
 omit [FiniteDimensional ℝ E] in
 /-- A subgradient of the displacement infimum at zero yields opposite subgradients of the two
@@ -745,7 +745,7 @@ private theorem mem_sum_subdifferential_of_mem_subdifferential_add_underQualific
       exact
         (mem_subdifferential_sub_pairing_iff
           (fun z ↦ f₁ z + f₂ z) g (0 : Module.Dual ℝ E) x).2
-          (by simpa [Pi.add_apply] using hg)
+          (by simpa [Pi.add_apply] using! hg)
     simpa [hshift_fun] using hshifted
   rcases exists_split_subgradients_of_zero_mem_sum_underQualification
       (fun z ↦ f₁ z - (g z : EReal)) f₂ x

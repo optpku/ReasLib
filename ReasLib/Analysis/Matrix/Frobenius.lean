@@ -41,10 +41,10 @@ namespace Matrix
         inner ℝ (frobeniusToLp A) (frobeniusToLp B)
     exact inner_conj_symm (frobeniusToLp A) (frobeniusToLp B)
   · intro A B C
-    simpa [frobeniusToLp] using
+    simpa [frobeniusToLp] using!
       inner_add_left (frobeniusToLp A) (frobeniusToLp B) (frobeniusToLp C)
   · intro A B r
-    simpa [frobeniusToLp] using
+    simpa [frobeniusToLp] using!
       inner_smul_left (frobeniusToLp A) (frobeniusToLp B) r
 
 namespace Norms.Frobenius

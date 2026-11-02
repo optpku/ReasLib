@@ -29,7 +29,7 @@ public theorem mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset {s :
     intro z hz
     exact hεs <| Metric.closedBall_subset_ball (half_lt_self hε) <| by
       change (⟨z, hz.2⟩ : affineSpan ℝ s) ∈ Metric.closedBall y (ε / 2)
-      simpa using hz.1
+      simpa using! hz.1
   · rintro ⟨hx, ε, hε, hεs⟩
     refine mem_intrinsicInterior.2 ?_
     refine ⟨⟨x, hx⟩, ?_, rfl⟩
@@ -37,7 +37,7 @@ public theorem mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset {s :
       Filter.mem_of_superset (Metric.closedBall_mem_nhds _ hε) fun y hy ↦
         hεs <| by
           refine ⟨?_, y.property⟩
-          simpa using hy
+          simpa using! hy
 
 end
 
@@ -62,10 +62,10 @@ public theorem combo_intrinsicInterior_closure_mem_intrinsicInterior [FiniteDime
   let φ := AffineIsometryEquiv.constVSub ℝ y'
   let T := φ '' A
   have hTpre : Convex ℝ (φ.symm ⁻¹' A) := by
-    simpa [A, Function.comp_def] using
+    simpa [A, Function.comp_def] using!
       hC.affine_preimage (((affineSpan ℝ C).subtype.comp φ.symm.toAffineEquiv.toAffineMap))
   have hT_eq : T = φ.symm ⁻¹' A := by
-    simpa [T] using (φ.toEquiv.image_eq_preimage_symm A)
+    simpa [T] using! (φ.toEquiv.image_eq_preimage_symm A)
   have hT : Convex ℝ T := by
     rw [hT_eq]
     exact hTpre

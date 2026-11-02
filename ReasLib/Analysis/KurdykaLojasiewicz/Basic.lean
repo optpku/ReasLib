@@ -64,5 +64,5 @@ theorem HasKLAtEReal.hasKLAt_of_finite_band {X : Type*} [TopologicalSpace X]
   intro y hy
   have hgt : a < R y := by rw [←hb',←hxval];exact hy.2.1
   have hh := hineq y hy.1 (R y) (hfinite y hgt)
-    (by simpa only [hxval] using hy.2)
-  simpa only [hxval] using hh
+    (by simpa only [hxval] using! hy.2)
+  simpa only [hxval] using! hh

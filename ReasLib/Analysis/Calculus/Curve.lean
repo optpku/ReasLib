@@ -39,7 +39,7 @@ theorem differentiable_comp_coordinate_curve
   refine ⟨?_, ?_⟩
   · exact fderiv_comp_deriv t (hf _) (hγ t)
   · rw [deriv_pi (fun j => hx j t)]
-    simpa only [coordinate_basis_eq_single] using
+    simpa only [coordinate_basis_eq_single] using!
       (LinearMap.pi_apply_eq_sum_univ
         (fderiv ℝ f (fun j => x j t)).toLinearMap (fun j => deriv (x j) t))
 
@@ -55,9 +55,9 @@ theorem HasDerivAt.mem_posTangentConeAt {E : Type*} [NormedAddCommGroup E]
   have htw : Tendsto t atTop (𝓝[>] (0:ℝ)) :=
     tendsto_nhdsWithin_iff.mpr ⟨ht,Eventually.of_forall hpos⟩
   have hd : Tendsto (fun n => γ (t n)-x) atTop (𝓝 0) := by
-    simpa only [h0,sub_self] using (hγ.continuousAt.tendsto.comp ht).sub_const x
+    simpa only [h0,sub_self] using! (hγ.continuousAt.tendsto.comp ht).sub_const x
   have hm : ∀ᶠ n in atTop, x + (γ (t n)-x) ∈ F := by
-    simpa only [add_sub_cancel] using htw.eventually hF
+    simpa only [add_sub_cancel] using! htw.eventually hF
   have hs := hγ.tendsto_slope_zero_right.comp htw
   have hprod : Tendsto (fun n : ℕ => ((n:ℝ)+1).toNNReal • (γ (t n)-x))
       atTop (𝓝 v) := by

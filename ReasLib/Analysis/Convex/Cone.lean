@@ -23,4 +23,4 @@ public theorem isCone_iff_smul_mem :
     exact hS hx
   · intro hS
     rintro ⟨a, ha⟩ x hx
-    simpa [NNReal.smul_def] using hS ha hx
+    simpa [NNReal.smul_def] using! hS ha hx

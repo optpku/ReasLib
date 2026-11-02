@@ -115,4 +115,4 @@ theorem ConcaveOn.source0_finset_sum
       intro h
       have hiConc := h i (Finset.mem_insert_self i s)
       have hsConc := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-      simpa [Finset.sum_insert hi] using hiConc.add hsConc
+      simpa [Finset.sum_insert hi] using! hiConc.add hsConc

@@ -53,7 +53,7 @@ theorem subdifferential_nonempty_at_relativeInterior_point
       let translate : P →ᵃ[ℝ] E :=
         (AffineEquiv.vaddConst ℝ x).toAffineMap.comp P.subtype.toAffineMap
       -- The finite-valued convex restriction transports along the translation `v ↦ x + v`.
-      simpa [P, domP, φ, translate, Function.comp, add_comm] using
+      simpa [P, domP, φ, translate, Function.comp, add_comm] using!
         (convexOn_toReal_of_is_convex_function hconv hne_bot_dom).comp_affineMap translate
     obtain ⟨L, hLne, hLsup⟩ := supportAtGraphPoint_of_convexEpigraph hφ_convex hzero_dom
     have ha : L (0, (1 : ℝ)) < 0 :=

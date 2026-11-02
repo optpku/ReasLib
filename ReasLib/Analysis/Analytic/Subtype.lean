@@ -229,7 +229,7 @@ lemma iteratedDerivWithin_subtype_series
         (fun n : ℕ =>
           (p.iteratedFDerivSeries k n (fun _ : Fin n => x - a)) (fun _ : Fin k => (1 : ℝ)))
         ((iteratedFDerivWithin ℝ k g E x) (fun _ : Fin k => (1 : ℝ))) := by
-    simpa [evalOnes, Function.comp] using
+    simpa [evalOnes, Function.comp] using!
       hHasSumMultilin.map evalOnes evalOnes.continuous
   have hTerm :
       (fun n : ℕ =>

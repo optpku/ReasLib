@@ -46,11 +46,11 @@ lemma tendstoUniformly_seriesPartialSum_tsum
     TendstoUniformly (fun N => seriesPartialSum f N)
       (fun x => ∑' n, f (n + 1) x) Filter.atTop := by
   have hsum' : Summable (fun n => supNorm ⟨f (n + 1), hbounded (n + 1)⟩) := by
-    simpa [Function.comp] using (Summable.comp_injective hsum Nat.succ_injective)
+    simpa [Function.comp] using! (Summable.comp_injective hsum Nat.succ_injective)
   have hbound :
       ∀ n x, ‖f (n + 1) x‖ ≤ supNorm ⟨f (n + 1), hbounded (n + 1)⟩ := by
     intro n x
-    simpa only [Real.norm_eq_abs] using
+    simpa only [Real.norm_eq_abs] using!
       abs_le_supNorm ⟨f (n + 1), hbounded (n + 1)⟩ x
   have hunif :
       TendstoUniformly (fun N x => ∑ n ∈ Finset.range N, f (n + 1) x)

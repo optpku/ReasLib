@@ -144,7 +144,7 @@ theorem IsLocalMinOn.neg_mem_frechetNormalCone {f : E → ℝ} {C : Set E} {x : 
   have hz := hlocal.zero_mem_frechetSubdifferential
     ⟨f x,by rw [extendedIndicator_of_mem hx,zero_add]⟩
   have h := hf.mem_frechetSubdifferential_add_real_iff.mp hz
-  simpa only [zero_sub] using h
+  simpa only [zero_sub] using! h
 
 /- Limiting stationarity of a smooth function constrained to an arbitrary set
 is exactly membership of its negative derivative in the norm-sequential normal

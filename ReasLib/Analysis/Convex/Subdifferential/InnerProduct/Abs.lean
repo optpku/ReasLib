@@ -39,5 +39,5 @@ theorem innerProductSubdifferentialAt_abs (x : ℝ) :
       · simpa [Real.sign_of_pos hp] using (hasDerivAt_abs_pos hp).hasGradientAt
     ext z
     rw [mem_innerProductSubdifferentialWithinAt_iff,
-      subdifferentialWithinAt_eq_singleton (by simp) (by simpa only [Real.norm_eq_abs] using (convexOn_norm (s:=(univ:Set ℝ)) convex_univ)) hd.hasFDerivAt]
+      subdifferentialWithinAt_eq_singleton (by simp) (by simpa only [Real.norm_eq_abs] using! (convexOn_norm (s:=(univ:Set ℝ)) convex_univ)) hd.hasFDerivAt]
     exact (toDualMap ℝ ℝ).injective.eq_iff

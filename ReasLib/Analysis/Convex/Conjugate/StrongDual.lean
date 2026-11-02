@@ -68,7 +68,7 @@ theorem conjugateFunctionStrongDual_closedConvex (f : E → EReal) :
     intro x c
     constructor
     · have hEvalCont : Continuous (fun y : StrongDual ℝ E ↦ y x) := by
-        simpa using (ContinuousLinearMap.apply ℝ ℝ x).continuous
+        simpa using! (ContinuousLinearMap.apply ℝ ℝ x).continuous
       have hCont : Continuous (fun y : StrongDual ℝ E ↦ (((y x - c : ℝ) : EReal))) := by
         exact (continuous_coe_real_ereal.comp (hEvalCont.sub continuous_const))
       exact hCont.lowerSemicontinuous

@@ -36,7 +36,7 @@ theorem exists_real_has_directional_derivative_at_of_convex_interior_point
     convexOn_toReal_of_is_convex_function hconvex (fun y _ ↦ hNeBot y)
   have hconvLine : ConvexOn ℝ S g := by
     -- Restrict the ambient convex function to the affine line through `x` in direction `d`.
-    simpa [g, S] using hconvReal.comp_affineMap line
+    simpa [g, S] using! hconvReal.comp_affineMap line
   have hzeroInterior : (0 : ℝ) ∈ interior S := by
     -- Pull the interior membership of `x` back to the parameter value `t = 0`.
     have hzeroPre : (0 : ℝ) ∈ line ⁻¹' interior (effective_domain f) := by
@@ -86,7 +86,7 @@ theorem value_ge_value_add_directional_derivative_at_interior_finite_domain
     convexOn_toReal_of_is_convex_function hconvex (fun z _ ↦ hneBot z)
   have hconvLine : ConvexOn ℝ S g := by
     -- Restrict the convex finite-valued function to the line segment from `x` to `y`.
-    simpa [g, S] using hconvReal.comp_affineMap line
+    simpa [g, S] using! hconvReal.comp_affineMap line
   have hzeroInterior : (0 : ℝ) ∈ interior S := by
     -- Pull the interior membership of `x` back along the affine line map.
     have hzeroPre : (0 : ℝ) ∈ line ⁻¹' interior (effective_domain f) := by

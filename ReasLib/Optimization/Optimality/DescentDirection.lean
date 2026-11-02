@@ -92,7 +92,7 @@ public theorem exists_strict_decrease_along_descent_direction
   have hnegEvent : ∀ᶠ t in 𝓝[>] (0 : ℝ), q t < 0 := by
     simpa [q] using hqTendsto.eventually (isOpen_Iio.mem_nhds hℓneg)
   have hnegMem : {t : ℝ | q t < 0} ∈ 𝓝[>] (0 : ℝ) := by
-    simpa [q] using hnegEvent
+    simpa [q] using! hnegEvent
   obtain ⟨εq, hεq_pos, hεq⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hnegMem
   refine ⟨min εq εdom, lt_min hεq_pos hεdom_pos, ?_⟩
   intro t ht
