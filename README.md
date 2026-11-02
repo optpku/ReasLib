@@ -2,40 +2,81 @@
 
 English | [简体中文](README.zh-CN.md)
 
-ReasLib is a Lean library of reusable mathematical definitions and results, developed from formalized mathematics and integrated with the Lean formalization of the [Stacks Project](https://github.com/optpku/stacks). It includes analysis, optimization, algebra, topology, and algebraic geometry.
+Formalizing a textbook produces checked proofs, but its declarations often remain tied to local notation, assumptions, and representations. ReasLib develops a shared Lean library from existing formalizations: reusable interfaces retain a connection to their source specifications and proofs. The library also includes mathematical modules from the Lean formalization of the [Stacks Project](https://github.com/optpku/stacks).
 
-The repository also retains integrated textbook source files in `Books/` and source-facing Stacks files in `stacks_project/`. Reusable library modules live in `ReasLib/`.
+Two related tools support this direction:
 
-## Current status
+| Tool | Role |
+|---|---|
+| [M2F](https://github.com/imathwy/M2F) | Formalizes mathematical literature in Lean. |
+| [LIFT](https://github.com/wl-ma/LIFT) | Develops reusable Lean interfaces from formalized mathematics, coupling library integration with recovery of source specifications. |
 
-- Lean: **4.32.0**, pinned in [lean-toolchain](lean-toolchain).
-- mathlib: revision `81a5d257c8e410db227a6665ed08f64fea08e997`, pinned in [lakefile.lean](lakefile.lean).
-- The Stacks integration includes **unfinished proofs**. Compilation of a module containing `sorry` does not establish the affected statements. Consult the source before relying on a result.
+ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](https://github.com/optpku/ReasBook); independent textbook completion projects are maintained in [ReasLibSources](https://github.com/wl-ma/ReasLibSources).
 
-## Using the library
+[Books](#books) · [Library modules](#library-modules) · [Experiments](#experiments) · [Provenance](#provenance) · [Contributing](#contributing) · [License](#license)
 
-Import a specific module to keep dependencies narrow, for example:
+| Current snapshot | Status |
+|---|---|
+| Toolchain | Lean **4.32.0**, pinned mathlib revision |
+| Textbook source trees | **3 books** in `Books/` |
+| Shared library | **26,103 Lean modules** in `ReasLib/` |
+| Stacks source correspondence | **20,813 files** in `stacks_project/` |
+| Library entry | `import ReasLib` |
 
-```lean
-import ReasLib.Optimization
-```
+The Stacks integration includes **unfinished proofs**. A module containing `sorry` can compile without establishing the affected statements; inspect the source before relying on a result. File counts describe repository modules, not counts of completed theorems or complete coverage of the original texts.
 
-The unified entry point imports the public ReasLib modules:
+## Books
+
+Browse the integrated textbook source trees alongside the pinned upstream inputs. The integrated copies include later changes and are not necessarily identical to the original inputs.
+
+| Book | Author / edition year | Resources |
+|---|---|---|
+| Introduction to Real Analysis, Volume I | Jiri Lebl, 2025 | [Integrated source](Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025) · [Upstream](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0/ReasBook/Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025) |
+| First-Order Methods in Optimization | Amir Beck, 2017 | [Integrated source](Books/FirstOrderMethodsOptimization_Beck_2017) · [Upstream](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0/ReasBook/Books/FirstOrderMethodsOptimization_Beck_2017) |
+| Analysis II | Terence Tao, 2022 | [Integrated source](Books/Analysis2_Tao_2022) · [Upstream](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0/ReasBook/Books/Analysis2_Tao_2022) |
+
+## Library modules
+
+| Area | Content and Lean source |
+|---|---|
+| Analysis and calculus | [Analysis modules](ReasLib/Analysis/) · [Calculus](ReasLib/Analysis/Calculus/) · [Convex analysis](ReasLib/Analysis/Convex/) |
+| Optimization | [Topic entry](ReasLib/Optimization.lean) · [Algorithms](ReasLib/Optimization/Algorithms/) · [Proximal mappings](ReasLib/Optimization/Proximal/) · [Algorithm guide](docs/algorithms.md) |
+| Algebra and linear algebra | [Algebra](ReasLib/Algebra/) · [Ring theory](ReasLib/RingTheory/) · [Linear algebra](ReasLib/LinearAlgebra/) |
+| Algebraic geometry and category theory | [Algebraic geometry](ReasLib/AlgebraicGeometry/) · [Category theory](ReasLib/CategoryTheory/) |
+| Topology and measure theory | [Topology](ReasLib/Topology/) · [Measure theory](ReasLib/MeasureTheory/) |
+| Stacks source entries | [Chapter-organized source checks](stacks_project/) · [Attribution and source terms](ATTRIBUTION.md) |
+
+Use the unified entry to import the library, or import an individual module to keep dependencies narrower:
 
 ```lean
 import ReasLib
+-- or: import ReasLib.Optimization
 ```
 
-Browse [ReasLib/](ReasLib/) for mathematical modules, including [optimization](ReasLib/Optimization/) and [analysis](ReasLib/Analysis/). The [optimization guide](docs/algorithms.md) and [subdifferential guide](docs/subdifferential.md) describe selected interfaces. [ReasLibStacks.lean](ReasLibStacks.lean) remains available as a compatibility entry point.
+[ReasLibStacks.lean](ReasLibStacks.lean) remains available as a compatibility entry point. The [subdifferential guide](docs/subdifferential.md) describes selected interfaces. Files in `stacks_project/` connect library declarations to Stacks Project entries and include source-facing checks; they are distinct from the reusable modules in `ReasLib/`.
 
-## Source material
+## Experiments
 
-- [ReasBook](https://github.com/optpku/ReasBook): integrated textbook formalizations are in [Books/](Books/). The original source revision is recorded in [NOTICE](NOTICE).
-- [optpku/stacks](https://github.com/optpku/stacks): integrated source, public modules and source-facing references. See [Stacks source information](docs/stacks/README.md) and [attribution](ATTRIBUTION.md).
-- [Optlib integration](OPTLIB_MERGE.md): optimization library integration and provenance.
+Historical experiment reports, raw logs, and acceptance records are maintained separately from this library. The source tree and its current toolchain should be evaluated on their own version and scope.
 
-Formalized source material may be modified to integrate with the library. Its original authorship and applicable notices remain in place.
+## Provenance
+
+| Component | Pinned record |
+|---|---|
+| Textbook formalizations | [ReasBook](https://github.com/optpku/ReasBook), source revision [`f9674e6`](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0) |
+| Optimization integration | [Optlib](https://github.com/optsuite/optlib/tree/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3); see [integration notes](OPTLIB_MERGE.md) |
+| Stacks formalization | [optpku/stacks](https://github.com/optpku/stacks), source revision `15c3fe52db3ef9e5cbc00832ca517adb70910992` |
+| Lean | [lean-toolchain](lean-toolchain): `leanprover/lean4:v4.32.0` |
+| mathlib | `81a5d257c8e410db227a6665ed08f64fea08e997`, pinned in [lakefile.lean](lakefile.lean) |
+
+Imported formalizations retain their source attribution and applicable notices. The Stacks Project text has separate terms described in [ATTRIBUTION.md](ATTRIBUTION.md); textbook authorship is separate from formalization and integration authorship.
+
+## Contributing
+
+1. Identify the mathematical source and existing declarations before adding or changing a result.
+2. Preserve source attribution and record the relevant source revision.
+3. Validate changed modules and affected consumers with the pinned toolchain before submitting changes.
 
 ## License
 
-Project code is licensed under [Apache License 2.0](LICENSE). Imported material retains its applicable attribution and license terms; see [NOTICE](NOTICE), [ATTRIBUTION.md](ATTRIBUTION.md), and [LICENSES/](LICENSES/). The original Stacks Project text has separate terms described in the attribution file.
+ReasLib code is licensed under [Apache License 2.0](LICENSE). Imported material retains its applicable attribution and license terms; see [NOTICE](NOTICE), [ATTRIBUTION.md](ATTRIBUTION.md), and [LICENSES/](LICENSES/). The license applies to repository material and does not grant rights to the original textbooks.
