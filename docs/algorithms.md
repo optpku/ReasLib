@@ -63,9 +63,9 @@ q=1-\frac{2amL}{m+L}\in[0,1),\qquad
 
 通用分析内容继续放在 `Analysis`：强制性见 `Analysis.Normed.Coercive`，函数对称性见 `Analysis.FunctionSymmetry`，Huber 函数见 `Analysis.SpecialFunctions.Huber`，通用递推估计见 `Analysis.SpecificLimits.QuadraticRecurrence` 与 `Analysis.SpecificLimits.DiminishingRecurrence`。
 
-标量近端公式分别在 `Proximal.Scalar.Linear`、`AbsoluteValue`、`Cubic`、`LogBarrier` 中实现，区间指示函数的近端公式在 `Proximal.Indicator`。这里 `Scalar` 表示变量属于 `ℝ`；`Proximal.RealValued` 表示一般空间上实值目标函数的近端结果。目录迁移保留原公共声明名称、数学陈述、证明、署名和来源记录，文件对应关系见[迁移记录](integration/optimization-layout.json)。
+标量近端公式分别在 `Proximal.Scalar.Linear`、`AbsoluteValue`、`Cubic`、`LogBarrier` 中实现，区间指示函数的近端公式在 `Proximal.Indicator`。这里 `Scalar` 表示变量属于 `ℝ`；`Proximal.RealValued` 表示一般空间上实值目标函数的近端结果。目录迁移保留原公共声明名称、数学陈述、证明、署名和来源记录。
 
-优化目录内部按数学职责组织，完整导入仍使用 `ReasLib.Optimization`。重命名后的旧路径不提供转发模块；声明名称、数学陈述和证明保留，模块拆分与声明归属见[内部组织记录](integration/optimization-internal-layout.json)。
+优化目录内部按数学职责组织，完整导入仍使用 `ReasLib.Optimization`。重命名后的旧路径不提供转发模块；声明名称、数学陈述和证明保留。
 
 | 内容 | 直接模块（相对于 `ReasLib.Optimization`） |
 | --- | --- |
