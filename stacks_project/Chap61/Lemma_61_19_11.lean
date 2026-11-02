@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 import StacksCheckRecall
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.ReductionComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ReductionComparison
 
 /-!
 # Lemma 61.19.11

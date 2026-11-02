@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Reduction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.ProEtaleComparison
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic

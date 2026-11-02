@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Constructible.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Constructible.Closure
 import StacksCheckRecall
 
 /-!

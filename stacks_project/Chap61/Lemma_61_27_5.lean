@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Derived.ConstructibleTensor
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Derived.ConstructibleTensor
 import StacksCheckRecall
 
 @[expose] public section

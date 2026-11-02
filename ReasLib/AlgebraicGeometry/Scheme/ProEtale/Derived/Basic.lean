@@ -19,7 +19,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GeneratedSubobject
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Completeness
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Reduction
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.IdealPower
 

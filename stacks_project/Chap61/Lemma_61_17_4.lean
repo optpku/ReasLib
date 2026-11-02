@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.SmallToBigAbelianComparison
 import StacksCheckRecall
 
 /-!

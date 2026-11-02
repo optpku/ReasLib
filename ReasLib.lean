@@ -5158,10 +5158,10 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.ChosenPresentation.Limit
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Cohomology
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.SmallEtale
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Thickening
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Constructible.Closure
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Derived.ConstructibleReduction
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Derived.ConstructibleTensor
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.ReductionComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Constructible.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Derived.ConstructibleReduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Derived.ConstructibleTensor
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ReductionComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.AffineIndEtaleLowerShriek
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation.ChangeOfUniverse

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Reduction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProEtaleComparison
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude

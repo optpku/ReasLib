@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Derived.ConstructibleReduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Derived.ConstructibleReduction
 import StacksCheckRecall
 
 /-!

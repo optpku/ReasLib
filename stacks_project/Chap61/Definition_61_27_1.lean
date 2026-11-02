@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Constructible
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Constructible
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 import StacksCheckRecall

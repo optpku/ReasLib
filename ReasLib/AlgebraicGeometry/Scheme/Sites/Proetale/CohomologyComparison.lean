@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.IsomorphismClasses
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.SmallToBigAbelianComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Injective
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.DerivedSections

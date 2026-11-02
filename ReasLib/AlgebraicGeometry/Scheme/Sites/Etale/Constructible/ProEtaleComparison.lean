@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Constructible
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Constructible
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProEtaleComparison
 

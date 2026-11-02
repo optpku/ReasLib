@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ProEtale.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Reduction
 
 /-!
 # Derived reduction of pro-étale module complexes modulo ideal powers
