@@ -39,11 +39,15 @@ Browse the integrated textbook source trees alongside the pinned upstream inputs
 
 | Area | Content and Lean source |
 |---|---|
-| Analysis and calculus | [Analysis modules](ReasLib/Analysis/) · [Calculus](ReasLib/Analysis/Calculus/) · [Convex analysis](ReasLib/Analysis/Convex/) |
-| Optimization | [Topic entry](ReasLib/Optimization.lean) · [Algorithms](ReasLib/Optimization/Algorithms/) · [Proximal mappings](ReasLib/Optimization/Proximal/) · [Algorithm guide](docs/algorithms.md) |
-| Algebra and linear algebra | [Algebra](ReasLib/Algebra/) · [Ring theory](ReasLib/RingTheory/) · [Linear algebra](ReasLib/LinearAlgebra/) |
-| Algebraic geometry and category theory | [Algebraic geometry](ReasLib/AlgebraicGeometry/) · [Category theory](ReasLib/CategoryTheory/) |
-| Topology and measure theory | [Topology](ReasLib/Topology/) · [Measure theory](ReasLib/MeasureTheory/) |
+| Calculus | [Mixed derivatives](ReasLib/Analysis/Calculus/Clairaut.lean) · [Iterated derivatives](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [Interval partitions and Darboux sums](ReasLib/Analysis/OneVariable/Darboux.lean) |
+| Convex analysis | [Convex sets](ReasLib/Analysis/Convex/Set.lean) · [Segments](ReasLib/Analysis/Convex/Segment.lean) · [Cones](ReasLib/Analysis/Convex/Cone.lean) · [Intrinsic interiors](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel conjugates](ReasLib/Analysis/Convex/Conjugate.lean) |
+| Optimization | [Topic entry](ReasLib/Optimization.lean) · [Problems](ReasLib/Optimization/Problems/) · [Proximal mappings](ReasLib/Optimization/Proximal/) · [Algorithms](ReasLib/Optimization/Algorithms/) · [Applications](ReasLib/Optimization/Applications/) · [Guarantees and imports](docs/algorithms.md) |
+| Matrices and quadratic functions | [Generalized diagonal matrices](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [Positive-definite inner products](ReasLib/Analysis/Matrix/PosDef.lean) · [Quadratic-affine functions](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
+| Metric and normed spaces | [Contractions](ReasLib/Analysis/MetricSpace/Contraction.lean) · [Finite-dimensional ℓp norms](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [Half-spaces](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
+| Order and real sequences | [Nonnegative orthant](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [Positive orthant](ReasLib/Analysis/Order/PositiveOrthant.lean) · [Liminf and limsup](ReasLib/Analysis/Order/LiminfLimsup.lean) · [Median sets](ReasLib/Order/Median.lean) |
+| Measure theory | [Lebesgue measure](ReasLib/MeasureTheory/Lebesgue.lean) · [Measurable functions](ReasLib/MeasureTheory/MeasurableFunction.lean) |
+| Topology | [Cocountable topology](ReasLib/Topology/Cocountable.lean) |
+| Algebra and algebraic geometry | [Algebra](ReasLib/Algebra/) · [Ring theory](ReasLib/RingTheory/) · [Algebraic geometry](ReasLib/AlgebraicGeometry/) · [Category theory](ReasLib/CategoryTheory/) |
 | Stacks source entries | [Chapter-organized source checks](stacks_project/) · [Attribution and source terms](ATTRIBUTION.md) |
 
 Use the unified entry to import the library, or import an individual module to keep dependencies narrower:

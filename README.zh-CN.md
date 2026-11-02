@@ -39,11 +39,15 @@ Stacks 整合内容包含**尚未完成的证明**。含 `sorry` 的模块即使
 
 | 主题 | 内容与源码 |
 |---|---|
-| 分析与微积分 | [分析模块](ReasLib/Analysis/) · [微积分](ReasLib/Analysis/Calculus/) · [凸分析](ReasLib/Analysis/Convex/) |
-| 优化 | [主题入口](ReasLib/Optimization.lean) · [算法](ReasLib/Optimization/Algorithms/) · [近端映射](ReasLib/Optimization/Proximal/) · [算法指南](docs/algorithms.md) |
-| 代数与线性代数 | [代数](ReasLib/Algebra/) · [环论](ReasLib/RingTheory/) · [线性代数](ReasLib/LinearAlgebra/) |
-| 代数几何与范畴论 | [代数几何](ReasLib/AlgebraicGeometry/) · [范畴论](ReasLib/CategoryTheory/) |
-| 拓扑与测度论 | [拓扑](ReasLib/Topology/) · [测度论](ReasLib/MeasureTheory/) |
+| 微积分 | [混合导数交换](ReasLib/Analysis/Calculus/Clairaut.lean) · [迭代导数](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [区间分割与 Darboux 和](ReasLib/Analysis/OneVariable/Darboux.lean) |
+| 凸分析 | [凸集](ReasLib/Analysis/Convex/Set.lean) · [线段](ReasLib/Analysis/Convex/Segment.lean) · [锥](ReasLib/Analysis/Convex/Cone.lean) · [相对内部与凸组合](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel 共轭](ReasLib/Analysis/Convex/Conjugate.lean) |
+| 优化 | [统一入口](ReasLib/Optimization.lean) · [问题模型](ReasLib/Optimization/Problems/) · [近端映射](ReasLib/Optimization/Proximal/) · [算法](ReasLib/Optimization/Algorithms/) · [应用](ReasLib/Optimization/Applications/) · [算法保证与导入说明](docs/algorithms.md) |
+| 矩阵与二次函数 | [广义对角矩阵](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [正定矩阵诱导内积](ReasLib/Analysis/Matrix/PosDef.lean) · [二次仿射函数](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
+| 度量与赋范空间 | [压缩映射](ReasLib/Analysis/MetricSpace/Contraction.lean) · [有限维 ℓp 范数](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [半空间](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
+| 序与实数列 | [非负正交象限](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [正正交象限](ReasLib/Analysis/Order/PositiveOrthant.lean) · [上极限与下极限](ReasLib/Analysis/Order/LiminfLimsup.lean) · [中位数集合](ReasLib/Order/Median.lean) |
+| 测度论 | [Lebesgue 测度](ReasLib/MeasureTheory/Lebesgue.lean) · [可测函数](ReasLib/MeasureTheory/MeasurableFunction.lean) |
+| 拓扑 | [余可数拓扑](ReasLib/Topology/Cocountable.lean) |
+| 代数与代数几何 | [代数](ReasLib/Algebra/) · [环论](ReasLib/RingTheory/) · [代数几何](ReasLib/AlgebraicGeometry/) · [范畴论](ReasLib/CategoryTheory/) |
 | Stacks 来源条目 | [按章节组织的来源检查](stacks_project/) · [署名及来源条款](ATTRIBUTION.md) |
 
 可通过统一入口导入定理库，也可按需导入单个模块以缩小依赖范围：
